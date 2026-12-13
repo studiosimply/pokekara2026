@@ -112,6 +112,14 @@ body.nograde .gb{display:none}
 .zl p.hide{opacity:0}
 .phone.zooming .zl{display:block}
 .phone.zooming{outline:2px solid var(--accent);outline-offset:-2px}
+/* 「大きく」: 動画の枠を画面いっぱいに広げる。上のボタンと下の前・次は出したまま */
+body.big .top{position:fixed;left:0;right:0;top:0;z-index:51;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+body.big .screen{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top));bottom:calc(62px + env(safe-area-inset-bottom));z-index:50;background:#000;padding:4px;min-height:0;height:auto}
+body.big .transport{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--bg);padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+body.big .transport button,body.big .transport a{min-height:44px}
+body.big{overflow:hidden}
+body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--bg)}
+#bigBtn[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -119,7 +127,7 @@ body.nograde .gb{display:none}
   <div class="stage">
     <div class="top">
       <h1>ポケカラ 2026</h1>
-      <div class="zbtn"><button type="button" id="zoomReset" hidden>元の大きさ</button><button type="button" id="zoomBtn" aria-pressed="false" title="公式ページを拡大・縮小">&#128269; 拡大・縮小</button></div>
+      <div class="zbtn"><button type="button" id="zoomReset" hidden>元の大きさ</button><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#9974; 大きく</button><button type="button" id="zoomBtn" aria-pressed="false" title="公式ページを拡大・縮小">&#128269; 拡大・縮小</button></div>
     </div>
     <div class="screen"><div class="phone"><div class="zl" id="zl"><p id="zhint">2本指で拡大・縮小<br>1本指で移動</p></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
@@ -153,7 +161,7 @@ body.nograde .gb{display:none}
   <h3>全投稿</h3>
   <p>2026年に投稿した全曲を、新しい順に並べたものです。ランキングではありません。</p>
   <h3>動画の拡大・縮小</h3>
-  <p>上の「&#128269; 拡大・縮小」を押すと、2本の指で動画のページを拡大・縮小、1本の指で動かせます(2回続けてタップすると元に戻ります)。終わったら「完了」を押すと、拡大したまま再生ボタンを押せます。「元の大きさ」で戻ります。</p>
+  <p>上の「&#9974; 大きく」を押すと、動画の枠が画面いっぱいに広がります(「&#10005; 小さく」で戻ります)。上の「&#128269; 拡大・縮小」を押すと、2本の指で動画のページを拡大・縮小、1本の指で動かせます(2回続けてタップすると元に戻ります)。終わったら「完了」を押すと、拡大したまま再生ボタンを押せます。「元の大きさ」で戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
@@ -313,6 +321,10 @@ zl.addEventListener("gesturestart", e => e.preventDefault());
 const setZoomMode = on => { phone.classList.toggle("zooming", on); $("zoomBtn").setAttribute("aria-pressed", on); $("zoomBtn").innerHTML = on ? "完了" : "&#128269; 拡大・縮小"; pts.clear(); g = null; tap = null; $("zhint").classList.toggle("hide", !on); };
 $("zoomBtn").onclick = () => setZoomMode(!phone.classList.contains("zooming"));
 $("zoomReset").onclick = () => { Z = 1; X = Y = 0; fit(); };
+// 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
+const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#10005; 小さく" : "&#9974; 大きく"; };
+$("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
 new ResizeObserver(fit).observe(phone);
 fit();
 

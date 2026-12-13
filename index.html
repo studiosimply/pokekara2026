@@ -101,17 +101,8 @@ aside .head #count{flex:1;min-width:0}
 .gb{display:inline-block;min-width:22px;margin-right:5px;padding:0 4px;border:1px solid currentColor;border-radius:4px;font-size:10px;font-weight:800;line-height:14px;text-align:center;letter-spacing:.02em;vertical-align:1px;color:#f2c94c}
 .gb.gA{color:#c77dff}.gb.gB{color:#7aa2ff}
 body.nograde .gb{display:none}
-/* 公式ページの拡大・縮小。iframeの中の指の動きはこのページから受け取れないので、
-   「拡大・縮小」を押している間だけ透明な板を上に重ねてピンチ・移動を受け取る */
 .zbtn{margin-left:auto;display:flex;gap:6px}
 .zbtn button{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
-#zoomBtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-#zoomReset[hidden]{display:none}
-.zl{position:absolute;inset:0;z-index:2;display:none;touch-action:none;cursor:grab}
-.zl p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;line-height:1.4;text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .4s}
-.zl p.hide{opacity:0}
-.phone.zooming .zl{display:block}
-.phone.zooming{outline:2px solid var(--accent);outline-offset:-2px}
 /* 「大きく」: 動画の枠を画面いっぱいに広げる。上のボタンと下の前・次は出したまま */
 body.big .top{position:fixed;left:0;right:0;top:0;z-index:51;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
 body.big .screen{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top));bottom:calc(62px + env(safe-area-inset-bottom));z-index:50;background:#000;padding:4px;min-height:0;height:auto}
@@ -127,9 +118,9 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
   <div class="stage">
     <div class="top">
       <h1>ポケカラ 2026</h1>
-      <div class="zbtn"><button type="button" id="zoomReset" hidden>元の大きさ</button><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#9974; 大きく</button><button type="button" id="zoomBtn" aria-pressed="false" title="公式ページを拡大・縮小">&#128269; 拡大・縮小</button></div>
+      <div class="zbtn"><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#128269; 大きく</button></div>
     </div>
-    <div class="screen"><div class="phone"><div class="zl" id="zl"><p id="zhint">2本指で拡大・縮小<br>1本指で移動</p></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="phone"><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -160,8 +151,8 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
   <p>ポケカラのAIが歌を採点した結果が高い順です。曲の下の「AI 95%」がその採点です。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順に並べ、30曲で区切っています。採点しない形で投稿した曲は入っていません。</p>
   <h3>全投稿</h3>
   <p>2026年に投稿した全曲を、新しい順に並べたものです。ランキングではありません。</p>
-  <h3>動画の拡大・縮小</h3>
-  <p>上の「&#9974; 大きく」を押すと、動画の枠が画面いっぱいに広がります(「&#10005; 小さく」で戻ります)。上の「&#128269; 拡大・縮小」を押すと、2本の指で動画のページを拡大・縮小、1本の指で動かせます(2回続けてタップすると元に戻ります)。終わったら「完了」を押すと、拡大したまま再生ボタンを押せます。「元の大きさ」で戻ります。</p>
+  <h3>動画を大きく</h3>
+  <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がります。「&#128269; 小さく」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
@@ -266,67 +257,16 @@ const phone = document.querySelector(".phone");
 const DPR = 2;
 f.style.width = 375 * DPR + "px";
 f.style.height = 667 * DPR + "px";
-// Z = 拡大率(1〜4倍)、X,Y = ずらす量(枠の中のピクセル)
-let Z = 1, X = 0, Y = 0;
 function fit() {
   const k = Math.min(phone.clientWidth / 375, phone.clientHeight / 667) / DPR;
-  const w = 375 * DPR * k, h = 667 * DPR * k;
-  Z = Math.min(4, Math.max(1, Z));
-  X = Math.min(0, Math.max(phone.clientWidth - w * Z, X));
-  Y = Math.min(0, Math.max(phone.clientHeight - h * Z, Y));
-  f.style.transform = `translate(${X}px, ${Y}px) scale(${k * Z})`;
-  $("zoomReset").hidden = Z === 1;
+  f.style.transform = `scale(${k})`;
 }
-// 点(px,py)を動かさずに拡大率をzにする
-function zoomAt(z, px, py) { const c = Math.min(4, Math.max(1, z)); X = px - (px - X) * c / Z; Y = py - (py - Y) * c / Z; Z = c; fit(); }
-const zl = $("zl"), pts = new Map();
-let g = null, lastTap = 0, tap = null;
-const local = e => { const r = phone.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-function gesture() {
-  const a = [...pts.values()];
-  if (a.length >= 2) {
-    const [p, q] = a;
-    g = {d: Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, m: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], Z, X, Y};
-  } else if (a.length === 1) g = {m: a[0], Z, X, Y};
-  else g = null;
-}
-zl.addEventListener("pointerdown", e => {
-  try { zl.setPointerCapture(e.pointerId); } catch (_) {} pts.set(e.pointerId, local(e)); gesture();
-  $("zhint").classList.add("hide");
-  // 指1本で動かさずに離したら「タップ」。タップが2回続いたら元の大きさに戻す
-  tap = pts.size === 1 ? {p: local(e), t: Date.now()} : null;
-});
-zl.addEventListener("pointermove", e => {
-  if (!pts.has(e.pointerId) || !g) return;
-  pts.set(e.pointerId, local(e));
-  if (tap && Math.hypot(local(e)[0] - tap.p[0], local(e)[1] - tap.p[1]) > 10) tap = null;
-  const a = [...pts.values()];
-  if (a.length >= 2 && g.d) {
-    const [p, q] = a, m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    const c = Math.min(4, Math.max(1, g.Z * Math.hypot(p[0] - q[0], p[1] - q[1]) / g.d));
-    Z = c; X = m[0] - (g.m[0] - g.X) * c / g.Z; Y = m[1] - (g.m[1] - g.Y) * c / g.Z; fit();
-  } else if (a.length === 1 && !g.d) {
-    X = g.X + a[0][0] - g.m[0]; Y = g.Y + a[0][1] - g.m[1]; fit();
-  }
-});
-const up = e => {
-  pts.delete(e.pointerId); gesture();
-  if (e.type === "pointerup" && tap && Date.now() - tap.t < 300) { if (Date.now() - lastTap < 350) { Z = 1; X = Y = 0; fit(); lastTap = 0; } else lastTap = Date.now(); }
-  tap = null;
-};
-zl.addEventListener("pointerup", up); zl.addEventListener("pointercancel", up);
-zl.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = local(e); zoomAt(Z * Math.exp(-e.deltaY / 300), px, py); }, {passive: false});
-// iPhoneのSafariでページ全体が拡大されないようにする(拡大・縮小モードの間だけ)
-zl.addEventListener("gesturestart", e => e.preventDefault());
-const setZoomMode = on => { phone.classList.toggle("zooming", on); $("zoomBtn").setAttribute("aria-pressed", on); $("zoomBtn").innerHTML = on ? "完了" : "&#128269; 拡大・縮小"; pts.clear(); g = null; tap = null; $("zhint").classList.toggle("hide", !on); };
-$("zoomBtn").onclick = () => setZoomMode(!phone.classList.contains("zooming"));
-$("zoomReset").onclick = () => { Z = 1; X = Y = 0; fit(); };
-// 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
-const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#10005; 小さく" : "&#9974; 大きく"; };
-$("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
 new ResizeObserver(fit).observe(phone);
 fit();
+// 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
+const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; };
+$("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
 
 setList(saved.list in DATA.lists ? saved.list : 0, saved.idx || 0);
 

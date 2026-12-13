@@ -76,6 +76,7 @@ aside .head #count{flex:1;min-width:0}
 #help h3{font-size:14px;margin:12px 0 2px;color:var(--accent)}
 #help p{margin:0}
 #help .x{display:block;margin:14px auto 0;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 28px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.playing:not(.on) b::before{content:"♪ ";color:var(--accent)}
 </style>
 </head>
 <body>
@@ -126,6 +127,7 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}"); } catch (e) {}
 const save = o => { try { localStorage.setItem("pk_share", JSON.stringify(o)); } catch (e) {} };
 
+let view = 0;
 const TABS = ["応援の割合", "応援の合計", "全投稿"];
 DATA.lists.forEach((l, k) => {
   const b = document.createElement("button");
@@ -134,25 +136,37 @@ DATA.lists.forEach((l, k) => {
   b.innerHTML = `<b></b><small></small>`;
   b.querySelector("b").textContent = TABS[k] || l.name;
   b.querySelector("small").textContent = k < 2 ? (n === 20 ? "上位20" : `上位20(${n}曲)`) : `${n}曲`;
-  b.onclick = () => { if (+sel.value !== k) setList(k, 0); };
+  b.onclick = () => { if (view !== k) showList(k); };
   $("tabs").appendChild(b);
 });
 
-function setList(k, idx) {
-  L = DATA.lists[k]; sel.value = k;
-  [...$("tabs").children].forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); });
-  $("count").textContent = L.note;
+// タブは一覧の表示だけを切り替える。再生中の曲は、一覧の曲をタップするまでそのまま
+function showList(k) {
+  view = k;
+  [...$("tabs").children].forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); b.classList.toggle("playing", j === +sel.value); });
+  $("count").textContent = DATA.lists[k].note;
   ol.innerHTML = "";
-  L.items.forEach((it, j) => {
+  DATA.lists[k].items.forEach((it, j) => {
     const li = document.createElement("li");
     li.innerHTML = `<span class="r"></span><div style="min-width:0"><div class="n"></div><div class="d"></div></div><span class="v"></span>`;
     li.querySelector(".r").textContent = it.rank;
     li.querySelector(".n").textContent = it.title;
     li.querySelector(".d").textContent = [it.artist, it.date].filter(Boolean).join("・");
     li.querySelector(".v").textContent = it.stat;
-    li.onclick = () => go(j);
+    li.onclick = () => { if (view !== +sel.value) { sel.value = view; L = DATA.lists[view]; } go(j); };
     ol.appendChild(li);
   });
+  markCur();
+  if (view === +sel.value) revealCur(); else ol.scrollTop = 0;
+}
+function markCur() {
+  const same = view === +sel.value;
+  [...ol.children].forEach((li, k) => li.classList.toggle("cur", same && k === i));
+  [...$("tabs").children].forEach((b, j) => b.classList.toggle("playing", j === +sel.value));
+}
+function setList(k, idx) {
+  L = DATA.lists[k]; sel.value = k;
+  showList(k);
   go(Math.min(idx || 0, L.items.length - 1));
 }
 
@@ -173,8 +187,8 @@ function go(j) {
   $("sub").textContent = [it.artist, it.date, it.stat, `${i + 1} / ${n}`].filter(Boolean).join("・");
   $("open").href = it.url;
   document.title = it.title + " - ポケカラ 2026";
-  [...ol.children].forEach((li, k) => li.classList.toggle("cur", k === i));
-  revealCur();
+  markCur();
+  if (view === +sel.value) revealCur();
   save({list: +sel.value, idx: i});
 }
 

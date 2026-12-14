@@ -128,8 +128,9 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
 .phone{transform-origin:50% 32.1%;transition:transform .35s ease,clip-path .35s ease}
 body.inrow .phone{z-index:40;transition:none;border-color:transparent}
 body.inrow .cue{display:none}
-.away{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:none;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;pointer-events:none}
-body.inrow .away{display:block}
+.away{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;cursor:pointer;touch-action:manipulation}
+.away small{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--text)}
+body.inrow .away{display:flex}
 .ps{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
 .ps::before{content:"\25B6"}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
@@ -144,7 +145,7 @@ body.inrow li.cur .ps::before{content:""}
       <h1>ポケカラ 2026</h1>
       <div class="zbtn"><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#128269; 大きく</button></div>
     </div>
-    <div class="screen"><div class="away">&#9654; は下の一覧の<br>ピンクの丸をタップ</div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="away" id="away" role="button"><span>&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small>再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -160,7 +161,7 @@ body.inrow li.cur .ps::before{content:""}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.05.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.05.01</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -182,7 +183,7 @@ body.inrow li.cur .ps::before{content:""}
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.05.00</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.05.01</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <script>
@@ -256,7 +257,11 @@ function hideCue() { cue.hidden = true; clearTimeout(cueT); }
 const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
 function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
-window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) { hideCue(); setRow(false); showPtip(); } }, 0));
+// 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
+const tapped = () => { hideCue(); setRow(false); showPtip(); };
+window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
+// iPhoneのSafariは公式ページをタップしても合図が来ないので、上の空いた場所のタップで戻す
+$("away").onclick = tapped;
 // 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
 const scr = document.querySelector(".screen");
 let inrow = false, placeQ = 0;

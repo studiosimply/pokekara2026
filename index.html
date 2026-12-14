@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.10.01">
+<meta name="app-version" content="ver. 0.11.02">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -129,6 +129,9 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
 body.big .top .hint{display:none}
 body.big .bigt{display:block}
 body.big .screen{bottom:calc(98px + env(safe-area-inset-bottom))}
+/* 大きく表示中もタブを動画と曲名の間に出す。押しても今の曲はそのまま。次に 前/次 を押すとその一覧の1位へ */
+body.big .tabs{position:fixed;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom));z-index:51;margin:0;padding:6px calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));background:var(--bg)}
+body.big .screen{bottom:calc(98px + var(--tabh, 44px) + env(safe-area-inset-bottom))}
 #bigBtn[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
 /* 一覧の行の再生ボタン: 公式ページの枠を丸く切り抜いて ▶ の所だけを拡大し、選んだ曲の行の左の丸に重ねる
    (本物の公式ページなので押せば再生される。押されたら枠を上の元の場所へ戻す。位置は place() で計算) */
@@ -174,7 +177,7 @@ body.inrow li.cur .ps::before{content:""}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.10.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.11.02</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -192,11 +195,11 @@ body.inrow li.cur .ps::before{content:""}
   <h3>再生のしかた</h3>
   <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>動画を大きく</h3>
-  <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。「&#128269; 小さく」で元に戻ります。</p>
+  <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「&#128269; 小さく」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.10.01</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.11.02</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -210,6 +213,13 @@ try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}"); } catch (e) 
 const save = o => { try { localStorage.setItem("pk_share", JSON.stringify(o)); } catch (e) {} };
 
 let view = 0;
+let pend = -1; // 大きく表示中に押したタブ。次に 前/次 を押したとき、その一覧の1位へ移る(-1 = なし)
+// 大きく表示中の曲名。タブを押して pend があるときは、その一覧の1位(前/次で移る先)を出す
+function bigTitle() {
+  const M = pend >= 0 ? DATA.lists[pend] : L, it = M && M.items[pend >= 0 ? 0 : i]; if (!it) return;
+  $("bigt").innerHTML = "";
+  [["b", M.unit ? it.rank + M.unit : "#" + it.rank], ["span", it.title], ["small", it.artist || ""]].forEach(([t, x]) => { const e = document.createElement(t); e.textContent = x; $("bigt").appendChild(e); });
+}
 const TABS = ["応援の割合", "応援の合計", "AI採点", "全投稿"];
 DATA.lists.forEach((l, k) => {
   const b = document.createElement("button");
@@ -218,7 +228,7 @@ DATA.lists.forEach((l, k) => {
   b.innerHTML = `<b></b><small></small>`;
   b.querySelector("b").textContent = TABS[k] || l.name;
   b.querySelector("small").textContent = k < 3 ? (n === 30 ? "上位30" : `上位30(${n}曲)`) : `${n}曲`;
-  b.onclick = () => { if (view !== k) showList(k); };
+  b.onclick = () => { if (document.body.classList.contains("big")) { pend = k === +sel.value ? -1 : k; bigTitle(); } if (view !== k) showList(k); };
   $("tabs").appendChild(b);
 });
 
@@ -250,6 +260,7 @@ function markCur() {
   [...$("tabs").children].forEach((b, j) => b.classList.toggle("playing", j === +sel.value));
 }
 function setList(k, idx) {
+  pend = -1;
   L = DATA.lists[k]; sel.value = k;
   showList(k);
   go(Math.min(idx || 0, L.items.length - 1));
@@ -317,7 +328,7 @@ function go(j) {
   if (document.activeElement === f) { f.blur(); window.focus(); }
   $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;
   $("title").textContent = it.title;
-  $("bigt").innerHTML = ""; [["b", $("rank").textContent], ["span", it.title], ["small", it.artist || ""]].forEach(([t, x]) => { const e = document.createElement(t); e.textContent = x; $("bigt").appendChild(e); });
+  bigTitle();
   $("sub").textContent = [it.artist, it.date, it.stat].filter(Boolean).join("・");
   $("open").href = it.url;
   document.title = it.title + " - ポケカラ 2026";
@@ -328,11 +339,12 @@ function go(j) {
 
 // 1回目: 公式ページを読み直して曲の頭へ / 2秒以内に2回目: 前の曲へ
 function back() {
+  if (pend >= 0) return setList(pend, 0);
   const now = Date.now();
   if (now - lastBack < 2000) { lastBack = 0; go(i - 1); }
   else { lastBack = now; go(i); }
 }
-const next = () => go(i + 1);
+const next = () => pend >= 0 ? setList(pend, 0) : go(i + 1);
 
 $("prev").onclick = back;
 $("next").onclick = next;
@@ -356,8 +368,9 @@ function fit() {
 new ResizeObserver(() => { fit(); placeSoon(); }).observe(phone);
 fit();
 // 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
-const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; placeSoon(); };
+const setBig = on => { document.body.classList.toggle("big", on); if (on) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; placeSoon(); };
 $("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
+window.addEventListener("resize", () => { if (document.body.classList.contains("big")) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
 
 setList(saved.list in DATA.lists ? saved.list : 0, saved.idx || 0);

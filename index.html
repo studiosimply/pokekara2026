@@ -161,7 +161,7 @@ body.inrow li.cur .ps::before{content:""}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.05.02</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.05.03</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -183,7 +183,7 @@ body.inrow li.cur .ps::before{content:""}
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.05.02</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.05.03</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <script>
@@ -265,8 +265,9 @@ $("away").onclick = tapped;
 // 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
 const scr = document.querySelector(".screen");
 let inrow = false, placeQ = 0;
-function setRow(on) { inrow = on; place(); }
-function place() {
+function setRow(on) { inrow = on; place(true); }
+// anim: 動画がタップされて上へ戻るときだけ動かして見せる。タブの切り替えやスクロールで外れるときは、すっと元へ戻す
+function place(anim) {
   const li = ol.children[i], b = document.body;
   let vis = false;
   if (inrow && li && view === +sel.value && !b.classList.contains("big")) {
@@ -281,10 +282,15 @@ function place() {
       phone.style.clipPath = `circle(${rp}px at 50% 32.1%)`;
     }
   }
+  const was = b.classList.contains("inrow");
   b.classList.toggle("inrow", vis);
-  if (!vis) { phone.style.transform = ""; phone.style.clipPath = ""; }
+  if (!vis) {
+    if (was && !anim) phone.style.transition = "none";
+    phone.style.transform = ""; phone.style.clipPath = "";
+    if (was && !anim) { void phone.offsetWidth; phone.style.transition = ""; }
+  }
 }
-const placeSoon = () => { cancelAnimationFrame(placeQ); placeQ = requestAnimationFrame(place); };
+const placeSoon = () => { cancelAnimationFrame(placeQ); placeQ = requestAnimationFrame(() => place()); };
 ol.addEventListener("scroll", placeSoon, {passive: true});
 window.addEventListener("resize", placeSoon);
 function go(j) {

@@ -38,7 +38,15 @@ body{overscroll-behavior:none}
 .top{display:flex;align-items:center;gap:10px}
 .top h1{font-size:16px;margin:0;font-weight:600;color:var(--sub);white-space:nowrap}
 .screen{flex:1 1 0;min-height:0;display:flex;justify-content:center}
-.phone{position:relative;height:100%;aspect-ratio:375/667;max-width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.phone{position:relative;container-type:size;height:100%;aspect-ratio:375/667;max-width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+/* 公式ページの再生ボタンが小さく気づかれにくいので、その真上に光る輪と案内を重ねる。
+   公式ページはどの曲も同じ並びなので、ボタンは枠の横の真ん中・上から約32%の位置にある。
+   指の操作は下の公式ページへそのまま通す(pointer-events:none) */
+.cue{position:absolute;left:50%;top:31.7%;z-index:2;width:0;height:0;pointer-events:none;transition:opacity .3s}
+.cue[hidden]{display:block;opacity:0}
+.cue i{position:absolute;left:0;top:0;width:19cqw;height:19cqw;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--accent);animation:cue 1.4s ease-out infinite}
+.cue b{position:absolute;left:0;top:12cqw;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:clamp(10px,4.3cqw,15px);font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+@keyframes cue{0%{transform:translate(-50%,-50%) scale(.85);opacity:1}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
 /* 公式ページはスマホ1台分の大きさで表示し、枠に合わせて縮小する(大きさはスクリプトで設定) */
 iframe{position:absolute;left:0;top:0;width:375px;height:667px;border:0;display:block;background:#000;transform-origin:0 0}
 .transport{display:flex;gap:8px}
@@ -120,7 +128,7 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
       <h1>ポケカラ 2026</h1>
       <div class="zbtn"><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#128269; 大きく</button></div>
     </div>
-    <div class="screen"><div class="phone"><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -151,6 +159,8 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
   <p>ポケカラのAIが歌を採点した結果が高い順です。曲の下の「AI 95%」がその採点です。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順に並べ、30曲で区切っています。採点しない形で投稿した曲は入っていません。</p>
   <h3>全投稿</h3>
   <p>2026年に投稿した全曲を、新しい順に並べたものです。ランキングではありません。</p>
+  <h3>再生のしかた</h3>
+  <p>動画の真ん中の「▶」をタップすると流れます。曲が変わるたびに、押す場所をピンクの輪でお知らせします。</p>
   <h3>動画を大きく</h3>
   <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がります。「&#128269; 小さく」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
@@ -219,11 +229,18 @@ function revealCur() {
   else if (bot > ol.scrollTop + ol.clientHeight) ol.scrollTop = bot - ol.clientHeight;
 }
 
+// 再生ボタンの目印。曲が変わるたびに出し、動画の場所がタップされたら消す
+// (別サイトの中のタップは直接わからないので、このページから操作の中心が動画に移ったこと=blurで見分ける)
+const cue = $("cue"); let cueT = 0;
+function showCue() { cue.hidden = false; clearTimeout(cueT); cueT = setTimeout(hideCue, 15000); }
+function hideCue() { cue.hidden = true; clearTimeout(cueT); }
+window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) hideCue(); }, 0));
 function go(j) {
   const n = L.items.length;
   i = (j + n) % n;
   const it = L.items[i];
   f.src = it.url;
+  showCue();
   $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;
   $("title").textContent = it.title;
   $("sub").textContent = [it.artist, it.date, it.stat].filter(Boolean).join("・");

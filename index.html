@@ -64,7 +64,7 @@ iframe{position:absolute;left:0;top:0;width:375px;height:667px;border:0;display:
 aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 aside .head{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+li{display:grid;grid-template-columns:44px 40px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 @media (hover:hover){li:hover{background:#252532}}
 li.cur{background:linear-gradient(90deg,rgba(255,95,162,.22),transparent)}
 li .r{font-weight:700;color:var(--sub);text-align:right}
@@ -87,7 +87,7 @@ footer a{color:var(--sub)}
   aside{flex:none;border-left:none;border-top:1px solid var(--line)}
   ol{flex:none;height:162px}
   aside .head{padding:6px 14px;font-size:12px}
-  li{height:54px;padding:8px 14px;grid-template-columns:36px 1fr auto}
+  li{height:54px;padding:4px 12px;gap:8px;grid-template-columns:44px 34px 1fr auto}
   footer{padding:5px 14px calc(5px + env(safe-area-inset-bottom))}
 }
 .tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--accent)}
@@ -122,6 +122,19 @@ body.big .transport button,body.big .transport a{min-height:44px}
 body.big{overflow:hidden}
 body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--bg)}
 #bigBtn[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+/* 一覧の行の再生ボタン: 公式ページの枠を丸く切り抜いて ▶ の所だけを拡大し、選んだ曲の行の左の丸に重ねる
+   (本物の公式ページなので押せば再生される。押されたら枠を上の元の場所へ戻す。位置は place() で計算) */
+.screen{position:relative}
+.phone{transform-origin:50% 32.1%;transition:transform .35s ease,clip-path .35s ease}
+body.inrow .phone{z-index:40;transition:none;border-color:transparent}
+body.inrow .cue{display:none}
+.away{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:none;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;pointer-events:none}
+body.inrow .away{display:block}
+.ps{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
+.ps::before{content:"\25B6"}
+li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
+li.cur .ps::before{content:"\266A"}
+body.inrow li.cur .ps::before{content:""}
 </style>
 </head>
 <body>
@@ -131,7 +144,7 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
       <h1>ポケカラ 2026</h1>
       <div class="zbtn"><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#128269; 大きく</button></div>
     </div>
-    <div class="screen"><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="away">&#9654; は下の一覧の<br>ピンクの丸をタップ</div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -147,7 +160,7 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.02.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.05.00</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -163,13 +176,13 @@ body.big::before{content:"";position:fixed;inset:0;z-index:49;background:var(--b
   <h3>全投稿</h3>
   <p>2026年に投稿した全曲を、新しい順に並べたものです。ランキングではありません。</p>
   <h3>再生のしかた</h3>
-  <p>動画の真ん中の「▶」をタップすると流れます。曲が変わるたびに、押す場所をピンクの輪でお知らせします。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
+  <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>動画を大きく</h3>
   <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がります。「&#128269; 小さく」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.02.00</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.05.00</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <script>
@@ -202,7 +215,7 @@ function showList(k) {
   ol.innerHTML = "";
   DATA.lists[k].items.forEach((it, j) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span class="r"></span><div style="min-width:0"><div class="n"></div><div class="d"></div></div><span class="v"></span>`;
+    li.innerHTML = `<span class="ps" aria-hidden="true"></span><span class="r"></span><div style="min-width:0"><div class="n"></div><div class="d"></div></div><span class="v"></span>`;
     li.querySelector(".r").textContent = it.rank;
     li.querySelector(".n").textContent = it.title;
     const d = li.querySelector(".d");
@@ -214,6 +227,7 @@ function showList(k) {
   });
   markCur();
   if (view === +sel.value) revealCur(); else ol.scrollTop = 0;
+  placeSoon();
 }
 function markCur() {
   const same = view === +sel.value;
@@ -242,13 +256,38 @@ function hideCue() { cue.hidden = true; clearTimeout(cueT); }
 const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
 function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
-window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) { hideCue(); showPtip(); } }, 0));
+window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) { hideCue(); setRow(false); showPtip(); } }, 0));
+// 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
+const scr = document.querySelector(".screen");
+let inrow = false, placeQ = 0;
+function setRow(on) { inrow = on; place(); }
+function place() {
+  const li = ol.children[i], b = document.body;
+  let vis = false;
+  if (inrow && li && view === +sel.value && !b.classList.contains("big")) {
+    const s = li.querySelector(".ps").getBoundingClientRect(), o = ol.getBoundingClientRect();
+    vis = s.width > 0 && s.top >= o.top - 1 && s.bottom <= o.bottom + 1;
+    if (vis) {
+      const r = scr.getBoundingClientRect(), w = phone.offsetWidth, h = phone.offsetHeight;
+      const px = r.left + phone.offsetLeft + w * 0.5, py = r.top + phone.offsetTop + h * 0.321;
+      // 公式の ▶ は中心が上から32.1%・半径が幅の約7%(750x1334で測定)。白い縁まで見える大きさで切り抜き、丸いっぱいに拡大
+      const rp = w * 0.074, k = (s.width / 2 - 2) / rp;
+      phone.style.transform = `translate(${s.left + s.width / 2 - px}px,${s.top + s.height / 2 - py}px) scale(${k})`;
+      phone.style.clipPath = `circle(${rp}px at 50% 32.1%)`;
+    }
+  }
+  b.classList.toggle("inrow", vis);
+  if (!vis) { phone.style.transform = ""; phone.style.clipPath = ""; }
+}
+const placeSoon = () => { cancelAnimationFrame(placeQ); placeQ = requestAnimationFrame(place); };
+ol.addEventListener("scroll", placeSoon, {passive: true});
+window.addEventListener("resize", placeSoon);
 function go(j) {
   const n = L.items.length;
   i = (j + n) % n;
   const it = L.items[i];
   f.src = it.url;
-  showCue(); resetPtip();
+  showCue(); resetPtip(); inrow = true; placeSoon();
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   if (document.activeElement === f) { f.blur(); window.focus(); }
   $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;
@@ -288,10 +327,10 @@ function fit() {
   const k = Math.min(phone.clientWidth / 375, phone.clientHeight / 667) / DPR;
   f.style.transform = `scale(${k})`;
 }
-new ResizeObserver(fit).observe(phone);
+new ResizeObserver(() => { fit(); placeSoon(); }).observe(phone);
 fit();
 // 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
-const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; };
+const setBig = on => { document.body.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; placeSoon(); };
 $("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
 

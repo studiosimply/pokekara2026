@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.19.03">
+<meta name="app-version" content="ver. 0.20.00">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -183,6 +183,31 @@ body.vall aside .head #count{flex:1 0 100%}
 body.vall #gradeBtn{margin-left:auto}
 #art{max-width:8.5em}
 #art.on{border-color:var(--accent);color:var(--accent)}
+/* セレクトボックスの選択肢はボトムシートで出す(Androidの標準の選択画面が野暮ったいため)。
+   選択肢の元は <select> のまま。上に透明のボタン(.selhit)を重ね、押したらシートを開く */
+.sz{position:relative}
+.selw{position:relative;display:inline-flex;flex:none}
+.selw.v3{display:none}
+body.vall .selw.v3{display:inline-flex}
+.selhit{position:absolute;inset:0;z-index:1;margin:0;padding:0;border:none;border-radius:999px;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.selhit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:300;visibility:hidden;transition:visibility 0s .22s}
+.sheet.on{visibility:visible;transition:none}
+.sheet .sbg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .22s}
+.sheet.on .sbg{opacity:1}
+.spanel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(255,95,162,.45);border-bottom:none;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .22s ease-out}
+.sheet.on .spanel{transform:none}
+.spanel::before{content:"";flex:none;width:38px;height:4px;margin:8px auto 0;border-radius:2px;background:#4a4a5e}
+.shead{flex:none;display:flex;align-items:center;padding:8px 12px 6px 20px}
+.shead b{flex:1;font-size:15px;color:var(--text)}
+.sx{background:none;border:none;color:var(--sub);font:inherit;font-size:18px;line-height:1;padding:8px 10px;cursor:pointer}
+.sopts{overflow:auto;overscroll-behavior:contain;padding:2px 10px 12px}
+.sopt{display:flex;align-items:center;width:100%;min-height:48px;margin:0;padding:0 14px;border:none;border-radius:12px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sopt.on{color:var(--accent);font-weight:700;background:rgba(255,95,162,.12)}
+.sopt.on::after{content:"\2713";margin-left:auto;padding-left:10px}
+.sopt:disabled{color:#5c5c70;cursor:default}
+.sopt:disabled::after{content:"絞り込み中は選べません";margin-left:auto;padding-left:10px;font-size:11px}
+.sopt:not(:disabled):active{background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -190,7 +215,7 @@ body.vall #gradeBtn{margin-left:auto}
   <div class="stage">
     <div class="top">
       <h1>ポケカラ 2026</h1>
-      <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select></label>
+      <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select><button type="button" class="selhit" data-for="sz" data-title="画面の大きさ" aria-label="画面の大きさを選ぶ"></button></label>
     </div>
     <div class="screen"><div class="away" id="away" role="button"><span>&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small>再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
@@ -207,9 +232,9 @@ body.vall #gradeBtn{margin-left:auto}
   </div>
   <aside>
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
-    <div class="head"><span id="count"></span><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
+    <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.19.03</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.20.00</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -233,7 +258,7 @@ body.vall #gradeBtn{margin-left:auto}
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.19.03</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.20.00</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -476,6 +501,39 @@ function resort() {
 }
 setList(saved.list in DATA.lists ? saved.list : 0, saved.idx || 0);
 
+// ボトムシート: .selhit を押したら、その <select> の選択肢をシートで出す。選んだら change を送る
+const sheet = document.createElement("div");
+sheet.className = "sheet";
+sheet.innerHTML = '<div class="sbg"></div><div class="spanel" role="dialog" aria-modal="true"><div class="shead"><b></b><button type="button" class="sx" aria-label="閉じる">&#10005;</button></div><div class="sopts" role="listbox"></div></div>';
+document.body.appendChild(sheet);
+let sheetFrom = null;
+function openSheet(s, btn) {
+  sheetFrom = btn;
+  sheet.querySelector("b").textContent = btn.dataset.title;
+  const box = sheet.querySelector(".sopts"); box.innerHTML = "";
+  [...s.options].forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sopt" + (o.value === s.value ? " on" : ""); b.disabled = o.disabled;
+    b.textContent = o.textContent; b.setAttribute("role", "option"); b.setAttribute("aria-selected", o.value === s.value);
+    b.onclick = () => { closeSheet(); if (s.value !== o.value) { s.value = o.value; s.dispatchEvent(new Event("change")); } };
+    box.appendChild(b);
+  });
+  sheet.classList.add("on");
+  const cur = box.querySelector(".on");
+  box.scrollTop = cur ? cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2 : 0;
+  (cur || box.querySelector(".sopt:not(:disabled)")).focus({preventScroll: true});
+}
+function closeSheet() {
+  if (!sheet.classList.contains("on")) return;
+  sheet.classList.remove("on");
+  if (sheetFrom) sheetFrom.focus({preventScroll: true});
+  sheetFrom = null;
+}
+sheet.querySelector(".sbg").onclick = closeSheet;
+sheet.querySelector(".sx").onclick = closeSheet;
+// シートを開いている間のキーはシートだけで使う(Escで閉じる。前/次の曲などは動かさない)
+window.addEventListener("keydown", e => { if (!sheet.classList.contains("on")) return; e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); closeSheet(); } }, true);
+document.querySelectorAll(".selhit").forEach(b => { const s = $(b.dataset.for); s.tabIndex = -1; b.onclick = () => { if (b.dataset.for === "sz") $("szw").classList.remove("hey"); openSheet(s, b); }; });
 $("helpBtn").onclick = () => $("help").showModal();
 // AI評価バッジの表示・非表示(この端末に覚えておく)
 const setGrade = on => { document.body.classList.toggle("nograde", !on); $("gradeBtn").setAttribute("aria-pressed", on); try { localStorage.setItem("pk_grade", on ? "1" : "0"); } catch (e) {} };

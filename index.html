@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.17.01">
+<meta name="app-version" content="ver. 0.17.04">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -158,6 +158,11 @@ body.noscr:not(.inrow) .phone{visibility:hidden}
 body.noscr .cue,body.noscr .ptip,body.noscr .away,body.noscr .tip{display:none}
 body.noscr aside{flex:1 1 0;min-height:0;border-left:none;border-top:1px solid var(--line)}
 body.noscr ol{flex:1 1 auto;height:auto}
+/* 画面なしでは丸の中に動画を映さない(小窓の動画は不気味なため)。公式ページは透明にして丸の位置に置いたままなので、タップは公式の ▶ に届く。
+   丸にはこちらで ▶ を描き、再生が始まったら(タップのblurで判定。iPhoneでは来ない) ♪ にする */
+body.noscr .phone{opacity:0}
+body.noscr.inrow li.cur .ps::before{content:"\25B6";font-size:15px;margin-left:3px}
+body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:14px;margin-left:0}
 .upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .upd.on{display:flex}
 .upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -176,7 +181,7 @@ body.noscr ol{flex:1 1 auto;height:auto}
   <div class="stage">
     <div class="top">
       <h1>ポケカラ 2026</h1>
-      <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128250; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select></label>
+      <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select></label>
     </div>
     <div class="screen"><div class="away" id="away" role="button"><span>&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small>再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
@@ -195,7 +200,7 @@ body.noscr ol{flex:1 1 auto;height:auto}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.04</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -213,13 +218,13 @@ body.noscr ol{flex:1 1 auto;height:auto}
   <h3>再生のしかた</h3>
   <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>画面の大きさ</h3>
-  <p>上のピンクの「&#128250; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
+  <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
   <h3>画面なし</h3>
-  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生と一時停止は、選んだ曲の左のピンクの丸の中(公式の「▶」)をタップします。「小さい画面」で元に戻ります。</p>
+  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生と一時停止は、選んだ曲の左のピンクの丸(▶)をタップします。画面なしの間は動画は映りません。「小さい画面」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.01</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.04</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -303,8 +308,14 @@ const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
 function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
-const tapped = () => { hideCue(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
+const tapped = () => { hideCue(); if (document.body.classList.contains("noscr")) { document.body.classList.add("np"); return; } setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
+// blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる
+// (まだタップを待っている間だけ。小さい画面では行に重ねている間、画面なしでは ♪ になる前)
+setInterval(() => {
+  const waiting = document.body.classList.contains("noscr") ? !document.body.classList.contains("np") : inrow;
+  if (waiting && document.visibilityState === "visible" && document.activeElement === f) tapped();
+}, 500);
 // iPhoneのSafariは公式ページをタップしても合図が来ないので、上の空いた場所のタップで戻す
 $("away").onclick = tapped;
 // 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
@@ -343,7 +354,7 @@ function go(j) {
   i = (j + n) % n;
   const it = L.items[i];
   f.src = it.url;
-  showCue(); resetPtip(); inrow = true; placeSoon();
+  showCue(); resetPtip(); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   if (document.activeElement === f) { f.blur(); window.focus(); }
   $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;

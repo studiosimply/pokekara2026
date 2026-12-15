@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.17.04">
+<meta name="app-version" content="ver. 0.17.05">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -158,11 +158,11 @@ body.noscr:not(.inrow) .phone{visibility:hidden}
 body.noscr .cue,body.noscr .ptip,body.noscr .away,body.noscr .tip{display:none}
 body.noscr aside{flex:1 1 0;min-height:0;border-left:none;border-top:1px solid var(--line)}
 body.noscr ol{flex:1 1 auto;height:auto}
-/* 画面なしでは丸の中に動画を映さない(小窓の動画は不気味なため)。公式ページは透明にして丸の位置に置いたままなので、タップは公式の ▶ に届く。
-   丸にはこちらで ▶ を描き、再生が始まったら(タップのblurで判定。iPhoneでは来ない) ♪ にする */
-body.noscr .phone{opacity:0}
-body.noscr.inrow li.cur .ps::before{content:"\25B6";font-size:15px;margin-left:3px}
-body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:14px;margin-left:0}
+/* 画面なしの丸は小さい画面と同じ動き(再生前は公式の ▶ を丸に重ねて見せる)。違うのは、再生のタップのあと:
+   小さい画面は動画を上へ戻すが、画面なしは公式ページを丸の中に置いたまま透明にし(小窓の動画は不気味なため)、丸に ♪ を出す。
+   透明でもタップは公式ページに届くので、丸のタップで一時停止・再開できる */
+body.noscr.np .phone{opacity:0}
+body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:13px}
 .upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .upd.on{display:flex}
 .upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -200,7 +200,7 @@ body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:14px;margin-lef
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.04</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.05</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -220,11 +220,11 @@ body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:14px;margin-lef
   <h3>画面の大きさ</h3>
   <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
   <h3>画面なし</h3>
-  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生と一時停止は、選んだ曲の左のピンクの丸(▶)をタップします。画面なしの間は動画は映りません。「小さい画面」で元に戻ります。</p>
+  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生は、選んだ曲の左のピンクの丸の中の「▶」をタップします。再生が始まると動画は見えなくなり、丸が「♪」になります。もう一度丸をタップすると一時停止・再開できます。「小さい画面」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.04</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.05</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

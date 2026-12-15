@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.17.05">
+<meta name="app-version" content="ver. 0.17.06">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -200,7 +200,7 @@ body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:13px}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.05</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.06</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -224,7 +224,7 @@ body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:13px}
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.05</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.06</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -308,7 +308,8 @@ const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
 function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
-const tapped = () => { hideCue(); if (document.body.classList.contains("noscr")) { document.body.classList.add("np"); return; } setRow(false); showPtip(); };
+// np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
+const tapped = () => { hideCue(); document.body.classList.add("np"); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
 // blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる
 // (まだタップを待っている間だけ。小さい画面では行に重ねている間、画面なしでは ♪ になる前)
@@ -406,7 +407,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && document.b
 const setNoscr = on => {
   if (on && document.body.classList.contains("big")) setBig(false);
   document.body.classList.toggle("noscr", on);
-  if (on) inrow = true;
+  // 画面なしへ: 丸に重ねる(再生中なら np で透明・♪)。画面なしから戻る: 再生中なら動画を上の枠へ、まだなら丸に ▶ のまま
+  inrow = on || (inrow && !document.body.classList.contains("np"));
   fit(); placeSoon(); if (view === +sel.value) revealCur();
 };
 // 画面の大きさ(画面なし/小さい画面/大きい画面)。画面なし・小さい画面はこの端末に覚える(大きい画面は開き直すと小さい画面)

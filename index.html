@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.15.00">
+<meta name="app-version" content="ver. 0.17.01">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,17 +38,17 @@ body{overscroll-behavior:none}
 .stage{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px;gap:10px}
 .top{display:flex;align-items:center;gap:10px}
 .top h1{font-size:16px;margin:0;font-weight:600;color:var(--sub);white-space:nowrap}
-.screen{flex:1 1 0;min-height:0;display:flex;justify-content:center}
-.phone{position:relative;container-type:size;height:100%;aspect-ratio:375/553;max-width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.screen{flex:1 1 0;min-height:0;display:flex;justify-content:center;align-items:center;container-type:size}
+.phone{position:relative;container-type:size;height:min(100%,100cqw * 494 / 375);aspect-ratio:375/494;max-width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
 /* 公式ページの再生ボタンが小さく気づかれにくいので、その真上に光る輪と案内を重ねる。
    公式ページはどの曲も同じ並びなので、ボタンは枠の横の真ん中・上から約32%の位置にある。
    指の操作は下の公式ページへそのまま通す(pointer-events:none) */
-.cue{position:absolute;left:50%;top:38.2%;z-index:2;width:0;height:0;pointer-events:none;transition:opacity .3s}
+.cue{position:absolute;left:50%;top:42.8%;z-index:2;width:0;height:0;pointer-events:none;transition:opacity .3s}
 .cue[hidden]{display:block;opacity:0}
 .cue i{position:absolute;left:0;top:0;width:19cqw;height:19cqw;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--accent);animation:cue 1.4s ease-out infinite}
 .cue b{position:absolute;left:0;top:12cqw;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:clamp(10px,4.3cqw,15px);font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 /* 再生を始めた直後(動画がタップされた直後)に、一時停止のしかたを4秒だけ出す。指の操作は通す */
-.ptip{position:absolute;left:50%;top:calc(38.2% + 12cqw);z-index:2;transform:translateX(-50%);padding:4px 12px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(10px,4cqw,14px);font-weight:600;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.ptip{position:absolute;left:50%;top:calc(42.8% + 12cqw);z-index:2;transform:translateX(-50%);padding:4px 12px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(10px,4cqw,14px);font-weight:600;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
 .ptip.on{opacity:1}
 @keyframes cue{0%{transform:translate(-50%,-50%) scale(.85);opacity:1}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
 /* 公式ページはスマホ1台分の大きさで表示し、枠に合わせて縮小する(大きさはスクリプトで設定) */
@@ -132,13 +132,12 @@ body.big .screen{bottom:calc(98px + env(safe-area-inset-bottom))}
 /* 大きく表示中もタブを動画と曲名の間に出す。押しても今の曲はそのまま。次に 前/次 を押すとその一覧の1位へ */
 body.big .tabs{position:fixed;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom));z-index:51;margin:0;padding:6px calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));background:var(--bg)}
 body.big .screen{bottom:calc(98px + var(--tabh, 44px) + env(safe-area-inset-bottom))}
-/* 公式ページの下(「素敵な歌声」とフォローの帯)は切り落とし、上から83%(375×553)だけを見せて動画を大きくする(小さく・大きく共通)。
-   ▶ の位置は公式ページの高さ667に対して上から31.7%(輪)・32.1%(中心の実測)なので、見せる高さ553では 38.2%・38.7% になる */
-#bigBtn[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+/* 公式ページの下(説明文・「素敵な歌声」・フォローの帯)は切り落とし、上から494px(375×494。説明文の上端が496)だけを見せて動画を大きくする(小さく・大きく共通)。
+   ▶ の位置は公式ページの高さ667に対して上から31.7%(輪)・32.1%(中心の実測)なので、見せる高さ494では 42.8%・43.3% になる */
 /* 一覧の行の再生ボタン: 公式ページの枠を丸く切り抜いて ▶ の所だけを拡大し、選んだ曲の行の左の丸に重ねる
    (本物の公式ページなので押せば再生される。押されたら枠を上の元の場所へ戻す。位置は place() で計算) */
 .screen{position:relative}
-.phone{transform-origin:50% 38.7%;transition:transform .35s ease,clip-path .35s ease}
+.phone{transform-origin:50% 43.3%;transition:transform .35s ease,clip-path .35s ease}
 body.inrow .phone{z-index:40;transition:none;border-color:transparent}
 body.inrow .cue{display:none}
 .away{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;cursor:pointer;touch-action:manipulation}
@@ -149,10 +148,27 @@ body.inrow .away{display:flex}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
 li.cur .ps::before{content:"\266A";font-size:13px}
 body.inrow li.cur .ps::before{content:""}
+/* 画面なし: 動画の枠をなくし、その分だけ一覧を広げる。公式ページは消すと再生できないので、選んだ曲の行の丸に重ねたままにする
+   (丸の中の ▶ で再生、もう一度タップで一時停止。行が見えないときは見えなくするだけで、音は止まらない) */
+body.noscr .app{display:flex;flex-direction:column;overflow:hidden}
+body.noscr .stage{flex:none}
+body.noscr .screen{flex:none;height:0;min-height:0}
+body.noscr .phone{position:absolute;left:0;top:0;height:222px}
+body.noscr:not(.inrow) .phone{visibility:hidden}
+body.noscr .cue,body.noscr .ptip,body.noscr .away,body.noscr .tip{display:none}
+body.noscr aside{flex:1 1 0;min-height:0;border-left:none;border-top:1px solid var(--line)}
+body.noscr ol{flex:1 1 auto;height:auto}
 .upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .upd.on{display:flex}
 .upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .upd button.x{padding:7px 9px;background:transparent;color:var(--sub);font-weight:400}
+/* 画面の大きさ(画面なし/小さい画面/大きい画面)のセレクトボックス。見落とされないよう、ピンクの細い枠とピンクの文字にし、
+   一度も選んだことのない端末では、開いたときに3回だけ軽く光らせる(localStorage pk_szseen) */
+.sz{margin-left:auto;display:flex;align-items:center;gap:4px;padding:1px 1px 1px 9px;border:1px solid rgba(255,95,162,.7);border-radius:999px;background:transparent;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sz select{-webkit-appearance:none;appearance:none;margin:0;padding:4px 22px 4px 6px;border:none;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23ff5fa2'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sz select option{background:#fff;color:#121218}
+.sz.hey{animation:szhey 1.8s ease-in-out 3}
+@keyframes szhey{0%,100%{box-shadow:0 0 0 0 rgba(255,95,162,0)}50%{box-shadow:0 0 8px rgba(255,95,162,.6)}}
 </style>
 </head>
 <body>
@@ -160,7 +176,7 @@ body.inrow li.cur .ps::before{content:""}
   <div class="stage">
     <div class="top">
       <h1>ポケカラ 2026</h1>
-      <div class="zbtn"><button type="button" id="bigBtn" aria-pressed="false" title="動画の枠を画面いっぱいに">&#128269; 大きく</button></div>
+      <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128250; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select></label>
     </div>
     <div class="screen"><div class="away" id="away" role="button"><span>&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small>再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
@@ -179,7 +195,7 @@ body.inrow li.cur .ps::before{content:""}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.15.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.17.01</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -196,12 +212,14 @@ body.inrow li.cur .ps::before{content:""}
   <p>2026年に投稿した全曲を、新しい順に並べたものです。ランキングではありません。</p>
   <h3>再生のしかた</h3>
   <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
-  <h3>動画を大きく</h3>
-  <p>上の「&#128269; 大きく」を押すと、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「&#128269; 小さく」で元に戻ります。</p>
+  <h3>画面の大きさ</h3>
+  <p>上のピンクの「&#128250; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
+  <h3>画面なし</h3>
+  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生と一時停止は、選んだ曲の左のピンクの丸の中(公式の「▶」)をタップします。「小さい画面」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B の順です。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.15.00</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.17.01</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -285,7 +303,7 @@ const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
 function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
-const tapped = () => { hideCue(); setRow(false); showPtip(); };
+const tapped = () => { hideCue(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
 // iPhoneのSafariは公式ページをタップしても合図が来ないので、上の空いた場所のタップで戻す
 $("away").onclick = tapped;
@@ -302,11 +320,11 @@ function place(anim) {
     vis = s.width > 0 && s.top >= o.top - 1 && s.bottom <= o.bottom + 1;
     if (vis) {
       const r = scr.getBoundingClientRect(), w = phone.offsetWidth, h = phone.offsetHeight;
-      const px = r.left + phone.offsetLeft + w * 0.5, py = r.top + phone.offsetTop + h * 0.387;
-      // 公式の ▶ は中心が公式ページの上から32.1%(見せる高さ553では38.7%)・半径が幅の約7%(750x1334で測定)。白い縁まで見える大きさで切り抜き、丸いっぱいに拡大
+      const px = r.left + phone.offsetLeft + w * 0.5, py = r.top + phone.offsetTop + h * 0.433;
+      // 公式の ▶ は中心が公式ページの上から32.1%(見せる高さ494では43.3%)・半径が幅の約7%(750x1334で測定)。白い縁まで見える大きさで切り抜き、丸いっぱいに拡大
       const rp = w * 0.074, k = (s.width / 2 - 2) / rp;
       phone.style.transform = `translate(${s.left + s.width / 2 - px}px,${s.top + s.height / 2 - py}px) scale(${k})`;
-      phone.style.clipPath = `circle(${rp}px at 50% 38.7%)`;
+      phone.style.clipPath = `circle(${rp}px at 50% 43.3%)`;
     }
   }
   const was = b.classList.contains("inrow");
@@ -362,18 +380,39 @@ const DPR = 2;
 f.style.width = 375 * DPR + "px";
 f.style.height = 667 * DPR + "px";
 function fit() {
-  // 公式ページの上から553(=667×0.83)だけを見せる(下は .phone の overflow:hidden で切れる)
-  const H = 553;
+  // 公式ページの上から494だけを見せる(その下の説明文・「素敵な歌声」・フォローの帯は .phone の overflow:hidden で切れる)
+  const H = 494;
   const k = Math.min(phone.clientWidth / 375, phone.clientHeight / H) / DPR;
   f.style.transform = `scale(${k})`;
 }
 new ResizeObserver(() => { fit(); placeSoon(); }).observe(phone);
 fit();
 // 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
-const setBig = on => { document.body.classList.toggle("big", on); if (on) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").innerHTML = on ? "&#128269; 小さく" : "&#128269; 大きく"; fit(); placeSoon(); };
-$("bigBtn").onclick = () => setBig(!document.body.classList.contains("big"));
+const setBig = on => { document.body.classList.toggle("big", on); if (on) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); fit(); placeSoon(); };
 window.addEventListener("resize", () => { if (document.body.classList.contains("big")) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setBig(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setMode("small"); });
+// 画面なし。公式ページは選んだ曲の行の丸に重ねたままにする
+const setNoscr = on => {
+  if (on && document.body.classList.contains("big")) setBig(false);
+  document.body.classList.toggle("noscr", on);
+  if (on) inrow = true;
+  fit(); placeSoon(); if (view === +sel.value) revealCur();
+};
+// 画面の大きさ(画面なし/小さい画面/大きい画面)。画面なし・小さい画面はこの端末に覚える(大きい画面は開き直すと小さい画面)
+const setMode = m => {
+  if (m !== "big" && document.body.classList.contains("big")) setBig(false);
+  if (m !== "none" && document.body.classList.contains("noscr")) setNoscr(false);
+  if (m === "big") setBig(true); else if (m === "none") setNoscr(true);
+  $("sz").value = m;
+  try { localStorage.setItem("pk_screen", m === "none" ? "none" : "small"); } catch (e) {}
+};
+$("sz").onchange = () => {
+  setMode($("sz").value); $("sz").blur();
+  $("szw").classList.remove("hey"); try { localStorage.setItem("pk_szseen", "1"); } catch (e) {}
+};
+let m0 = "small";
+try { const ps = localStorage.getItem("pk_screen"); m0 = (ps ? ps === "none" : localStorage.getItem("pk_noscr") === "1") ? "none" : "small"; if (localStorage.getItem("pk_szseen") !== "1") $("szw").classList.add("hey"); } catch (e) {}
+setMode(m0);
 
 setList(saved.list in DATA.lists ? saved.list : 0, saved.idx || 0);
 

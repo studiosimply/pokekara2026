@@ -4,29 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.20.01">
+<meta name="app-version" content="ver. 0.20.02">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ポケカラ 2026 ベスト20 | SiMPLY♡</title>
-<meta name="description" content="2026年にポケカラへ投稿した245曲から、他のユーザーからの応援が多かった曲のランキング(上位30)をスマホで聴けます。アカウント不要。">
+<title>ポケカラ 2026 ベスト30 | SiMPLY♡</title>
+<meta name="description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。応援の割合・応援の合計・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <link rel="canonical" href="https://studiosimply.github.io/pokekara2026/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ポケカラ 2026 ベスト20">
-<meta property="og:title" content="ポケカラ 2026 ベスト20 | SiMPLY♡">
-<meta property="og:description" content="2026年にポケカラへ投稿した245曲から、他のユーザーからの応援が多かった曲のランキング(上位30)をスマホで聴けます。アカウント不要。">
+<meta property="og:site_name" content="ポケカラ 2026 ベスト30">
+<meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
+<meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。応援の割合・応援の合計・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
 <meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pokekara Best 20 / 2026年、たくさん聴いてくれてありがとうございました!">
+<meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ポケカラ 2026 ベスト20 | SiMPLY♡">
-<meta name="twitter:description" content="2026年にポケカラへ投稿した245曲から、他のユーザーからの応援が多かった曲のランキング(上位30)をスマホで聴けます。アカウント不要。">
+<meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
+<meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。応援の割合・応援の合計・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
@@ -234,7 +234,7 @@ body.vall .selw.v3{display:inline-flex}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.20.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.20.02</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -258,7 +258,7 @@ body.vall .selw.v3{display:inline-flex}
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.20.01</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.20.02</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

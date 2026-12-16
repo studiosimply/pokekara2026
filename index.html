@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.20.00">
+<meta name="app-version" content="ver. 0.20.01">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -234,7 +234,7 @@ body.vall .selw.v3{display:inline-flex}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.20.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.20.01</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -248,7 +248,7 @@ body.vall .selw.v3{display:inline-flex}
   <h3>AI採点(上位30)</h3>
   <p>ポケカラのAIが歌を採点した結果が高い順です。曲の下の「AI 95%」がその採点です。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順に並べ、30曲で区切っています。採点しない形で投稿した曲は入っていません。</p>
   <h3>全投稿</h3>
-  <p>2026年に投稿した全曲です。ランキングではありません。最初は新しい順に並んでいます。一覧の上の「新しい順」の所で、古い順・曲名順・歌手名順に並べ替えられます。「A→ん」は、英字の名前が先(A→Z)、日本語の名前がそのあと(あ→ん。漢字は読みで)です。「ん→A」はその逆です。同じ曲名・同じ歌手の中は新しい順です。その左の「歌手: すべて」で、ひとりの歌手の曲だけに絞り込めます(かっこの中は曲数)。絞り込んでいるときは、歌手名順は選べません。選んだ並び順と絞り込みはこの端末に覚えておきます。</p>
+  <p>2026年に投稿した全曲です。ランキングではありません。最初は新しい順に並んでいます。一覧の上の「新しい順」の所で、古い順・曲名順・歌手名順に並べ替えられます。「A→ん」は、英字の名前が先(A→Z)、日本語の名前がそのあと(あ→ん。漢字は読みで)です。「ん→A」はその逆です。同じ曲名・同じ歌手の中は新しい順です。その左の「歌手: すべて」で、ひとりの歌手の曲だけに絞り込めます(かっこの中は曲数)。絞り込むと曲名 A→ん の順になります(ほかの順にも変えられます。歌手名順は選べません)。絞り込みをやめると元の並び順に戻ります。選んだ並び順と絞り込みはこの端末に覚えておきます。</p>
   <h3>再生のしかた</h3>
   <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>画面の大きさ</h3>
@@ -258,7 +258,7 @@ body.vall .selw.v3{display:inline-flex}
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.20.00</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.20.01</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -472,9 +472,9 @@ const skey = (it, f) => (f === "t" ? (it.ty || it.title) : (it.ay || it.artist |
 const ARTS = [...new Set(ORIG.map(it => it.artist).filter(Boolean))].sort((a, b) => coll.compare(skey({ay: ORIG.find(x => x.artist === a).ay, artist: a}, "a"), skey({ay: ORIG.find(x => x.artist === b).ay, artist: b}, "a")));
 ARTS.forEach(a => { const o = document.createElement("option"); o.value = a; o.textContent = `${a}(${ORIG.filter(x => x.artist === a).length})`; $("art").appendChild(o); });
 const TAB3 = () => $("tabs").children[3] && ($("tabs").children[3].querySelector("small").textContent = af ? `${ALL.items.length}/${ORIG.length}曲` : `${ORIG.length}曲`);
-// 絞り込み中は歌手名順を選べない(選んでいたら新しい順で見せ、絞り込みを外すと元の歌手名順に戻る)
+// 絞り込み中の並び順は別に覚える(sf、pk_sortf)。歌手を選ぶたびに曲名 A→ん から。歌手名順は選べない。絞り込みを外すと元の並び順(sm)に戻る
 function sortAll() {
-  const m = af && sm[0] === "a" ? "new" : sm;
+  const m = af ? (sf[0] === "a" ? "t" : sf) : sm;
   [...$("sort").options].forEach(o => o.disabled = !!af && o.value[0] === "a");
   $("sort").value = m;
   const cur = L === ALL ? ALL.items[i] : null, f = m[0], dir = m.endsWith("_r") ? -1 : 1;
@@ -488,11 +488,13 @@ function sortAll() {
 }
 let sm = "new"; try { sm = localStorage.getItem("pk_sort") || "new"; } catch (e) {}
 if (![...$("sort").options].some(o => o.value === sm)) sm = "new";
+let sf = "t"; try { sf = localStorage.getItem("pk_sortf") || "t"; } catch (e) {}
+if (![...$("sort").options].some(o => o.value === sf)) sf = "t";
 try { af = localStorage.getItem("pk_art") || ""; } catch (e) {}
 if (!ARTS.includes(af)) af = "";
 $("art").value = af; sortAll();
-$("art").onchange = () => { af = $("art").value; try { localStorage.setItem("pk_art", af); } catch (e) {} resort(); };
-$("sort").onchange = () => { sm = $("sort").value; try { localStorage.setItem("pk_sort", sm); } catch (e) {} resort(); };
+$("art").onchange = () => { af = $("art").value; sf = "t"; try { localStorage.setItem("pk_art", af); localStorage.setItem("pk_sortf", sf); } catch (e) {} resort(); };
+$("sort").onchange = () => { const v = $("sort").value; if (af) sf = v; else sm = v; try { localStorage.setItem(af ? "pk_sortf" : "pk_sort", v); } catch (e) {} resort(); };
 function resort() {
   sortAll();
   if (L === ALL && i >= 0) { save({list: 3, idx: i}); $("rank").textContent = "#" + ALL.items[i].rank; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.32.03">
+<meta name="app-version" content="ver. 0.33.01">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.32.03">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.33.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.32.03">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.33.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff}
@@ -55,6 +55,8 @@ body{overscroll-behavior:none}
 /* 公式ページはスマホ1台分の大きさで表示し、枠に合わせて縮小する(大きさはスクリプトで設定) */
 iframe{position:absolute;left:0;top:0;width:375px;height:667px;border:0;display:block;background:#000;transform-origin:0 0}
 .transport{display:flex;gap:8px}
+/* 前/公式で開く/次 のボタンは「大きい画面」のときだけ出す(ver. 0.33.00〜。小さい画面・画面なしでは一覧を広く見せるため外した。曲は一覧から選ぶ) */
+body:not(.big) .transport{display:none}
 .transport button,.transport a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;white-space:nowrap;padding:0 8px}
 .transport button:active{background:#2a2a3a}
 .info{display:flex;align-items:center;gap:12px;min-width:0}
@@ -91,7 +93,7 @@ footer a{color:var(--sub)}
   /* 縦の短い画面(ブラウザのバーが多いときなど)では、前/次のボタンが一覧に隠れないよう、一覧を3行(162px)まで縮める(ver. 0.32.03〜)。
      .stage は中身より小さくならない(min-height:auto)ので、足りない分は一覧が縮む */
   aside{flex:0 1 auto;min-height:0;border-left:none;border-top:1px solid var(--line)}
-  ol{flex:0 1 216px;height:216px;min-height:162px}
+  ol{flex:0 1 270px;height:270px;min-height:162px}
   .transport button,.transport a{min-height:40px;font-size:14px} /* スマホでは前/次などのボタンを少し低く(46→40px。ver. 0.32.03〜) */
   aside .head{padding:6px 14px;font-size:12px}
   li{height:54px;padding:4px 12px;gap:5px;grid-template-columns:44px 26px 1fr auto}
@@ -263,7 +265,7 @@ li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・�
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.32.03</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.33.01</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -281,15 +283,15 @@ li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・�
   <h3>再生のしかた</h3>
   <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>画面の大きさ</h3>
-  <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
+  <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きい画面のときだけ、下に「前」「公式で開く」「次」のボタンが出ます(小さい画面・画面なしでは、一覧の曲をタップして選びます)。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
   <h3>画面なし</h3>
   <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生は、選んだ曲の左のピンクの丸の中の「▶」をタップします。再生が始まると動画は見えなくなり、丸が「♪」になります。もう一度丸をタップすると一時停止・再開できます。「小さい画面」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <h3>聴いた曲の数</h3>
-  <p>一覧の上の細いバーと「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま30秒たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
+  <p>一覧の上の細いバーと「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.32.03</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.33.01</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -414,9 +416,9 @@ function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add(
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
 // np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
-// 聴いた曲: ▶ のタップから同じ曲を選んだまま30秒たったら数える(公式ページの中の再生時間はこちらからわからないため)
+// 聴いた曲: ▶ のタップから同じ曲を選んだまま2分たったら数える(ver. 0.33.01〜。前は30秒)(公式ページの中の再生時間はこちらからわからないため)
 let hT = 0;
-const heardSoon = () => { const it = L && L.items[i]; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (L.items[i] === it) heardAdd(it); }, 30000); };
+const heardSoon = () => { const it = L && L.items[i]; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (L.items[i] === it) heardAdd(it); }, 120000); };
 const tapped = () => { hideCue(); document.body.classList.add("np"); heardSoon(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
 // blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる

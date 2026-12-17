@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.33.02">
+<meta name="app-version" content="ver. 0.34.04">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.33.02">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.34.04">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,10 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.33.02">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.34.04">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
-:root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff}
+:root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
@@ -99,7 +99,9 @@ footer a{color:var(--sub)}
   li{height:54px;padding:4px 12px;gap:5px;grid-template-columns:44px 26px 1fr auto}
   footer{padding:5px 14px calc(5px + env(safe-area-inset-bottom))}
 }
-.tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--accent)}
+.tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--accent);position:relative}
+/* タブの下のピンクの線を「聴いた曲」のプログレスバーにする: 聴いた割合(--hp)だけ左から青(マークの地の色)を太さ3pxで重ねる(ver. 0.34.00〜) */
+.tabs::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:var(--hp,0%);background:var(--heard);border-radius:0 2px 2px 0;transition:width .4s;pointer-events:none}
 .tabs button{flex:1;min-width:0;background:rgba(255,255,255,.04);color:#c4c4d4;border:1px solid #8a8aa3;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 4px 6px;cursor:pointer;font:inherit;line-height:1.25;touch-action:manipulation}
 .tabs button b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs button small{display:block;font-size:11px;opacity:.85}
@@ -232,13 +234,11 @@ body.vall .selw.v3{display:inline-flex}
 .sopt:not(:disabled):active{background:rgba(255,255,255,.08)}
 /* 見出しの前の SiMPLY♡ のマーク(tools/logo/mark96.webp を円で切り抜いたもの。ver. 0.31.00〜) */
 .top h1 .mark{width:22px;height:22px;border-radius:50%;margin-right:4px;vertical-align:-6px} /* h1 の display は変えない(個人用の横向きで h1 を隠しているため) */
-/* 聴いた曲の数(ver. 0.32.00〜)。バーはどのタブでも同じ長さ76px(幅360pxのスマホで「245/245曲」まで収まる長さ)、塗りは左上のマークの地の青 #016df3(ver. 0.33.02〜)。説明文の下に細いバーと「12/245曲 聴きました」。各行の日付の前に、聴く前は○・聴いた後はピンクの●(ver. 0.32.01〜。前は✓) */
+/* 聴いた曲の数(ver. 0.32.00〜)。バーはタブの下の線(.tabs::after。ver. 0.34.00〜)。説明文の下に細いバーと「12/245曲 聴きました」。各行の日付の前に、聴く前は○・聴いた後はピンクの●(ver. 0.32.01〜。前は✓) */
 .hd{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--sub);white-space:nowrap}
-.hd .bar{flex:none;width:76px;height:4px;border-radius:2px;background:#33334a;overflow:hidden}
-.hd .bar i{display:block;height:100%;width:0;background:#016df3;border-radius:2px;transition:width .4s}
 .hd b{color:var(--text);font-weight:700}
-.hk{display:inline-block;width:7px;height:7px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;margin-right:5px;vertical-align:1px}
-li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・日付)と同じ色(ver. 0.32.02〜) */
+.hk{display:inline-block;width:7px;height:7px;box-sizing:border-box;border:1px solid var(--heard);border-radius:50%;margin-right:5px;vertical-align:1px}
+li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同じ青(ver. 0.34.01〜。0.32.02〜0.34.00 は横の文字と同じ色) */
 </style>
 </head>
 <body>
@@ -265,7 +265,7 @@ li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・�
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.33.02</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.34.04</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -289,9 +289,9 @@ li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・�
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <h3>聴いた曲の数</h3>
-  <p>一覧の上の細いバーと「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
+  <p>タブのすぐ下の線に左から伸びる青と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.33.02</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.34.04</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -346,10 +346,10 @@ const HTOTAL = new Set(DATA.lists[3].items.map(hid)).size;
 let heard = new Set();
 try { heard = new Set(JSON.parse(localStorage.getItem("pk_heard") || "[]")); } catch (e) {}
 const hdEl = document.createElement("div"); hdEl.className = "hd";
-hdEl.innerHTML = '<span class="bar"><i></i></span><span></span>';
+hdEl.innerHTML = '<span></span>';
 function heardUI() {
   const n = [...heard].length;
-  hdEl.firstChild.firstChild.style.width = (100 * n / HTOTAL) + "%";
+  $("tabs").style.setProperty("--hp", (100 * n / HTOTAL) + "%");
   hdEl.lastChild.innerHTML = `<b>${n}</b>/${HTOTAL}曲 聴きました`;
 }
 function heardAdd(it) {

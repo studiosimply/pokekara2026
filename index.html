@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.31.01">
+<meta name="app-version" content="ver. 0.32.02">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.31.01">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.32.02">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.31.01">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.32.02">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff}
@@ -227,6 +227,13 @@ body.vall .selw.v3{display:inline-flex}
 .sopt:not(:disabled):active{background:rgba(255,255,255,.08)}
 /* 見出しの前の SiMPLY♡ のマーク(tools/logo/mark96.webp を円で切り抜いたもの。ver. 0.31.00〜) */
 .top h1 .mark{width:22px;height:22px;border-radius:50%;margin-right:4px;vertical-align:-6px} /* h1 の display は変えない(個人用の横向きで h1 を隠しているため) */
+/* 聴いた曲の数(ver. 0.32.00〜)。説明文の下に細いバーと「12/245曲 聴きました」。各行の日付の前に、聴く前は○・聴いた後はピンクの●(ver. 0.32.01〜。前は✓) */
+.hd{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--sub);white-space:nowrap}
+.hd .bar{flex:1;min-width:40px;max-width:180px;height:4px;border-radius:2px;background:#33334a;overflow:hidden}
+.hd .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .4s}
+.hd b{color:var(--text);font-weight:700}
+.hk{display:inline-block;width:7px;height:7px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;margin-right:5px;vertical-align:1px}
+li.heard .hk{background:currentColor} /* ○●とも横の文字(歌手名・日付)と同じ色(ver. 0.32.02〜) */
 </style>
 </head>
 <body>
@@ -253,7 +260,7 @@ body.vall .selw.v3{display:inline-flex}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.31.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.32.02</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -275,9 +282,11 @@ body.vall .selw.v3{display:inline-flex}
   <h3>画面なし</h3>
   <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生は、選んだ曲の左のピンクの丸の中の「▶」をタップします。再生が始まると動画は見えなくなり、丸が「♪」になります。もう一度丸をタップすると一時停止・再開できます。「小さい画面」で元に戻ります。</p>
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
-  <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲には付いていません。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
+  <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
+  <h3>聴いた曲の数</h3>
+  <p>一覧の上の細いバーと「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま30秒たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
   <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.31.01</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.32.02</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -326,10 +335,32 @@ function statEl(el, s) {
   if (!m) { el.textContent = s; return; }
   el.innerHTML = "<span></span><span></span>"; el.children[0].textContent = m[1]; el.children[1].textContent = m[2];
 }
+// 聴いた曲(この端末に覚える localStorage pk_heard。曲のIDの並び)。全投稿の数のうち何曲聴いたかを説明文の下に出す(ver. 0.32.00〜)
+const hid = it => it.url.split("/").pop();
+const HTOTAL = new Set(DATA.lists[3].items.map(hid)).size;
+let heard = new Set();
+try { heard = new Set(JSON.parse(localStorage.getItem("pk_heard") || "[]")); } catch (e) {}
+const hdEl = document.createElement("div"); hdEl.className = "hd";
+hdEl.innerHTML = '<span class="bar"><i></i></span><span></span>';
+function heardUI() {
+  const n = [...heard].length;
+  hdEl.firstChild.firstChild.style.width = (100 * n / HTOTAL) + "%";
+  hdEl.lastChild.innerHTML = `<b>${n}</b>/${HTOTAL}曲 聴きました`;
+}
+function heardAdd(it) {
+  if (!it) return;
+  const id = hid(it);
+  if (heard.has(id)) return;
+  heard.add(id);
+  try { localStorage.setItem("pk_heard", JSON.stringify([...heard])); } catch (e) {}
+  ol.querySelectorAll(`li[data-u="${id}"]`).forEach(li => li.classList.add("heard"));
+  heardUI();
+}
 function showList(k) {
   view = k;
   [...$("tabs").children].forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); b.classList.toggle("playing", j === +sel.value); });
   $("count").textContent = k === 3 && af ? `2026年に投稿した全曲より「${af}」の${DATA.lists[3].items.length}曲` : DATA.lists[k].note;
+  $("count").appendChild(hdEl); heardUI();
   document.body.classList.toggle("vall", k === 3);
   ol.innerHTML = "";
   DATA.lists[k].items.forEach((it, j) => {
@@ -338,6 +369,8 @@ function showList(k) {
     li.querySelector(".r").textContent = it.rank;
     li.querySelector(".n").textContent = it.title;
     const d = li.querySelector(".d");
+    li.dataset.u = hid(it); if (heard.has(hid(it))) li.classList.add("heard");
+    d.appendChild(Object.assign(document.createElement("span"), {className: "hk", title: "○ まだ聴いていない曲 / ● 聴いた曲"}));
     d.appendChild(gbEl(it, false));
     d.appendChild(document.createTextNode([it.artist, it.date].filter(Boolean).join("・")));
     statEl(li.querySelector(".v"), it.stat);
@@ -378,7 +411,10 @@ function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add(
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
 // np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
-const tapped = () => { hideCue(); document.body.classList.add("np"); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
+// 聴いた曲: ▶ のタップから同じ曲を選んだまま30秒たったら数える(公式ページの中の再生時間はこちらからわからないため)
+let hT = 0;
+const heardSoon = () => { const it = L && L.items[i]; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (L.items[i] === it) heardAdd(it); }, 30000); };
+const tapped = () => { hideCue(); document.body.classList.add("np"); heardSoon(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
 // blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる
 // (まだタップを待っている間だけ。小さい画面では行に重ねている間、画面なしでは ♪ になる前)
@@ -425,6 +461,7 @@ function go(j) {
   i = (j + n) % n;
   const it = L.items[i];
   f.src = it.url;
+  clearTimeout(hT); hT = 0;
   showCue(); resetPtip(); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   if (document.activeElement === f) { f.blur(); window.focus(); }
@@ -586,6 +623,11 @@ sheet.querySelector(".sx").onclick = closeSheet;
 window.addEventListener("keydown", e => { if (!sheet.classList.contains("on")) return; e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); closeSheet(); } }, true);
 document.querySelectorAll(".selhit").forEach(b => { const s = $(b.dataset.for); s.tabIndex = -1; b.onclick = () => { if (b.dataset.for === "sz") $("szw").classList.remove("hey"); openSheet(s, b); }; });
 $("helpBtn").onclick = () => $("help").showModal();
+$("heardReset").onclick = () => {
+  if (!confirm("聴いた曲の記録を消して、0曲に戻しますか？")) return;
+  heard = new Set(); try { localStorage.removeItem("pk_heard"); } catch (e) {}
+  ol.querySelectorAll("li.heard").forEach(li => li.classList.remove("heard")); heardUI();
+};
 // AI評価バッジの表示・非表示(この端末に覚えておく)
 const setGrade = on => { document.body.classList.toggle("nograde", !on); $("gradeBtn").setAttribute("aria-pressed", on); try { localStorage.setItem("pk_grade", on ? "1" : "0"); } catch (e) {} };
 let gradeOn = true; try { gradeOn = localStorage.getItem("pk_grade") !== "0"; } catch (e) {}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.41.00">
+<meta name="app-version" content="ver. 0.41.01">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.00">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.00">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -172,7 +172,7 @@ body.inrow .away{display:flex}
 /* 番号と再生の丸は同じ場所(ver. 0.39.00〜)。選んでいない曲は番号だけ、選んだ曲は番号の代わりに丸。丸は場所を測るので消さずに見えなくする */
 li .ps,li .r{grid-column:1;grid-row:1}
 /* 番号は幅の狭い半角の書体(ver. 0.40.01〜)。順に iPhone・Mac / Android / Windows。どれも無い端末ではふつうの書体 */
-li .r{justify-self:center;text-align:center;font-size:13.2px;font-family:"Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow","Bahnschrift",sans-serif;font-stretch:condensed;font-variant-numeric:tabular-nums}
+li .r{justify-self:center;text-align:center;font-size:13.5px;font-weight:400;font-family:"Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow","Bahnschrift",sans-serif;font-stretch:condensed;font-variant-numeric:tabular-nums}
 li:not(.cur) .ps,li.cur .r{visibility:hidden}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
 /* 選んだ曲の丸: 止まっている間は ▶、流れている間は ❚❚(次に押すとどうなるかの印。ver. 0.37.01〜。前は ♪)。字だと端末で絵文字になることがあるので線で描く */
@@ -325,7 +325,7 @@ li{touch-action:manipulation}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.01</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -367,7 +367,7 @@ li{touch-action:manipulation}
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.00</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.01</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

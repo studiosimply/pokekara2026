@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.41.02">
+<meta name="app-version" content="ver. 0.41.03">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.02">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.03">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.02">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.03">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -173,6 +173,10 @@ body.inrow .away{display:flex}
 li .ps,li .r{grid-column:1;grid-row:1}
 /* 番号は、同じ行の日付(.d)と同じ大きさ・書体・太さ(ver. 0.41.02〜) */
 li .r{justify-self:center;text-align:center;font-size:12px;font-weight:400}
+/* Androidにはヒラギノ(iPhone)もSegoe UI(Windows)も無いので、番号と日付の数字だけ似た書体を入れる(ver. 0.41.03〜)。
+   Noto Sans JP DemiLight(SIL Open Font License)の 0〜9 と / だけ。元は tools/font/pknum.woff */
+@font-face{font-family:"PkNum";src:url(data:font/woff;base64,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) format("woff");unicode-range:U+2F-39;font-display:block}
+li .r,li .d{font-family:"Segoe UI","Hiragino Sans","PkNum","Meiryo",sans-serif}
 li:not(.cur) .ps,li.cur .r{visibility:hidden}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
 /* 選んだ曲の丸: 止まっている間は ▶、流れている間は ❚❚(次に押すとどうなるかの印。ver. 0.37.01〜。前は ♪)。字だと端末で絵文字になることがあるので線で描く */
@@ -325,7 +329,7 @@ li{touch-action:manipulation}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.02</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.03</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -367,7 +371,7 @@ li{touch-action:manipulation}
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.02</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.03</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

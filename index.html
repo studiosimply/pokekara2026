@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.34.04">
+<meta name="app-version" content="ver. 0.35.00">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.34.04">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.35.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.34.04">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.35.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -240,6 +240,8 @@ body.vall .selw.v3{display:inline-flex}
 .hk{display:inline-block;width:7px;height:7px;box-sizing:border-box;border:1px solid var(--heard);border-radius:50%;margin-right:5px;vertical-align:1px}
 li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同じ青(ver. 0.34.01〜。0.32.02〜0.34.00 は横の文字と同じ色) */
 </style>
+<!-- アクセス数(GoatCounter。https://studiosimply.goatcounter.com で見る。個人がわかる情報は集めない。ver. 0.35.00〜) -->
+<script data-goatcounter="https://studiosimply.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="app">
@@ -265,7 +267,7 @@ li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.34.04</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.35.00</span></footer>
   </aside>
 </div>
 <dialog id="help"><div class="in">
@@ -290,8 +292,9 @@ li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる青と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。<button type="button" id="heardReset" style="margin-left:6px;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer">記録を消す</button></p>
-  <p style="margin-top:10px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.34.04</p>
+  <p style="margin-top:10px;color:var(--sub);font-size:12px">このページを開いた回数と、「聴きました」に数えた曲の回数を、GoatCounter で数えています(誰が聴いたかはわからない形です)。</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right">ver. 0.35.00</p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -360,6 +363,8 @@ function heardAdd(it) {
   try { localStorage.setItem("pk_heard", JSON.stringify([...heard])); } catch (e) {}
   ol.querySelectorAll(`li[data-u="${id}"]`).forEach(li => li.classList.add("heard"));
   heardUI();
+  // GoatCounter に「聴いた」として1回送る(同じ端末・同じ曲は1回だけ。集計画面の Pages に「heard/曲のID」で出る)
+  try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "heard/" + id, title: `聴いた: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {}
 }
 function showList(k) {
   view = k;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.40.02">
+<meta name="app-version" content="ver. 0.41.00">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.40.02">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.40.02">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -68,7 +68,7 @@ body:not(.big) .transport{display:none}
 aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 aside .head{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-li{display:grid;grid-template-columns:31px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 @media (hover:hover){li:hover{background:#252532}}
 li.cur{background:linear-gradient(90deg,rgba(255,95,162,.22),transparent)}
 li .r{font-size:.85em;font-weight:700;color:var(--sub);text-align:right}
@@ -97,7 +97,7 @@ footer a{color:var(--sub)}
   ol{flex:0 1 270px;height:270px;min-height:162px}
   .transport button,.transport a{min-height:40px;font-size:14px} /* スマホでは前/次などのボタンを少し低く(46→40px。ver. 0.32.03〜) */
   aside .head{padding:6px 14px;font-size:12px}
-  li{height:54px;padding:4px 12px;gap:8px;grid-template-columns:31px 1fr auto}
+  li{height:54px;padding:4px 12px;gap:8px;grid-template-columns:34px 1fr auto}
   footer{padding:5px 14px calc(5px + env(safe-area-inset-bottom))}
 }
 .tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--accent);position:relative}
@@ -168,15 +168,15 @@ body.inrow .cue{display:none}
 .away{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;cursor:pointer;touch-action:manipulation}
 .away small{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--text)}
 body.inrow .away{display:flex}
-.ps{width:31px;height:31px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
+.ps{width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
 /* 番号と再生の丸は同じ場所(ver. 0.39.00〜)。選んでいない曲は番号だけ、選んだ曲は番号の代わりに丸。丸は場所を測るので消さずに見えなくする */
 li .ps,li .r{grid-column:1;grid-row:1}
 /* 番号は幅の狭い半角の書体(ver. 0.40.01〜)。順に iPhone・Mac / Android / Windows。どれも無い端末ではふつうの書体 */
-li .r{justify-self:center;text-align:center;font-size:12px;font-family:"Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow","Bahnschrift",sans-serif;font-stretch:condensed;font-variant-numeric:tabular-nums}
+li .r{justify-self:center;text-align:center;font-size:13.2px;font-family:"Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow","Bahnschrift",sans-serif;font-stretch:condensed;font-variant-numeric:tabular-nums}
 li:not(.cur) .ps,li.cur .r{visibility:hidden}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
 /* 選んだ曲の丸: 止まっている間は ▶、流れている間は ❚❚(次に押すとどうなるかの印。ver. 0.37.01〜。前は ♪)。字だと端末で絵文字になることがあるので線で描く */
-li.cur .ps::before{content:"";width:0;height:0;margin-left:2px;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}
+li.cur .ps::before{content:"";width:0;height:0;margin-left:2px;border:solid transparent;border-width:5.5px 0 5.5px 9px;border-left-color:currentColor}
 body.np:not(.pau) li.cur .ps::before{display:none}
 body.inrow:not(.np) li.cur .ps::before,body.inrow:not(.noscr) li.cur .ps::before{display:none}
 /* 画面なし: 動画の枠をなくし、その分だけ一覧を広げる。公式ページは消すと再生できないので、選んだ曲の行の丸に重ねたままにする
@@ -280,10 +280,10 @@ body.inrow .seekg,body.noscr .seekg,body.seek .seekg{display:none}
 @media (max-width:860px){body:not(.big):not(.noscr) .seekg{top:calc(100% * 359 / 428);height:calc(100% * 64 / 428)}}
 /* 流れている曲の丸: 上下に伸び縮みする棒グラフ(ver. 0.38.00〜 試作。前は ❚❚ と ■)。音は公式ページの中なので曲とは連動しない飾り。
    一時停止中は出さず ▶ にする。速さは曲ごとに少し変える(--eqs) */
-.eq{display:none;align-items:center;gap:1.5px;height:15px}
+.eq{display:none;align-items:center;gap:1.65px;height:16.5px}
 body.np:not(.pau) li.cur .eq{display:flex}
 /* 5本・角丸・中心から上下に伸び縮み(ver. 0.38.01〜)。scaleY だと角の丸みがつぶれるので高さを変える */
-.eq i{width:2.5px;height:30%;border-radius:1.25px;background:currentColor;animation:eq1 calc(var(--eqs,1) * 1.1s) ease-in-out infinite}
+.eq i{width:2.75px;height:30%;border-radius:1.4px;background:currentColor;animation:eq1 calc(var(--eqs,1) * 1.1s) ease-in-out infinite}
 .eq i:nth-child(2){animation-name:eq2;animation-duration:calc(var(--eqs,1) * .9s)}
 .eq i:nth-child(3){animation-name:eq3;animation-duration:calc(var(--eqs,1) * 1.3s)}
 .eq i:nth-child(4){animation-name:eq2;animation-duration:calc(var(--eqs,1) * 1s);animation-delay:-.4s}
@@ -295,8 +295,8 @@ body.np:not(.pau) li.cur .eq{display:flex}
 /* 一時停止中(小さい画面・画面なし。画面なしは ver. 0.39.02〜): 棒グラフが最小で止まり、小さな ● が横に5つ並ぶ(ver. 0.39.00〜)。公式ページは透明にして丸に重ねたままなので、1回押せば再開する */
 body.np.pau li.cur .ps::before{display:none}
 body.np.pau li.cur .eq{display:flex}
-body.np.pau .eq i{animation:none;width:3px;height:3px;border-radius:50%}
-body.np.pau.inrow:not(.noscr) .phone{opacity:.01}
+body.np.pau .eq i{animation:none;width:3.3px;height:3.3px;border-radius:50%}
+body.np.pau.inrow:not(.noscr) .phone,body.hidp .phone{opacity:.01} /* hidp = 再開のタップから動画を上へ戻すまで(ver. 0.41.00〜) */
 li{touch-action:manipulation}
 </style>
 <script data-goatcounter="https://studiosimply.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -325,7 +325,7 @@ li{touch-action:manipulation}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.40.02</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.00</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -367,7 +367,7 @@ li{touch-action:manipulation}
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.40.02</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.00</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -569,10 +569,11 @@ $("away").onclick = () => { if (document.body.classList.contains("pau")) return 
 // 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
 const scr = document.querySelector(".screen");
 let inrow = false, placeQ = 0, moveT = 0;
-function setRow(on) { clearTimeout(moveT); moveT = 0; inrow = on; place(true); }
+// 一時停止からの再開(hidp)では、丸に重ねた公式ページを見せないまま上へ戻す。見せると、丸が一瞬大きくなったように見える(ver. 0.41.00〜)
+function setRow(on) { const h = document.body.classList.contains("hidp"); clearTimeout(moveT); moveT = 0; inrow = on; place(!h); document.body.classList.remove("hidp"); }
 // タップに気づいてすぐ公式ページを動かすと、そのタップが公式ページに届かず、印と実際が逆になる(Chromeで実際に押して確認)。
 // 届いてから動かす(ver. 0.39.01〜)
-function moveSoon(on) { clearTimeout(moveT); moveT = setTimeout(() => { moveT = 0; if (!document.body.classList.contains("noscr")) setRow(on); }, 400); }
+function moveSoon(on) { const b = document.body.classList; b.toggle("hidp", !on && b.contains("pau") && b.contains("inrow")); clearTimeout(moveT); moveT = setTimeout(() => { moveT = 0; if (document.body.classList.contains("noscr")) b.remove("hidp"); else setRow(on); }, 400); }
 // anim: 動画がタップされて上へ戻るときだけ動かして見せる。タブの切り替えやスクロールで外れるときは、すっと元へ戻す
 function place(anim) {
   const li = ol.children[i], b = document.body;
@@ -587,8 +588,8 @@ function place(anim) {
       const rp = w * 0.074, k = (s.width / 2 - 2) / rp;
       phone.style.transform = `translate(${s.left + s.width / 2 - px}px,${s.top + s.height / 2 - py}px) scale(${k})`;
       phone.style.transformOrigin = `50% ${cy * 100}%`;
-      // 丸は小さい(31px)ので、公式ページが見えない間(np)だけは、押せる所を44px分に広げる(ver. 0.40.00〜)
-      const cp = b.classList.contains("np") ? Math.max(rp, 22 / k) : rp;
+      // 丸は小さい(34px)ので、公式ページが見えない間(np)だけは、押せる所を44px分に広げる(ver. 0.40.00〜)
+      const cp = b.classList.contains("np") && ["noscr", "pau", "hidp"].some(c => b.classList.contains(c)) ? Math.max(rp, 22 / k) : rp;
       phone.style.clipPath = `circle(${cp}px at 50% ${cy * 100}%)`;
     }
   }
@@ -624,7 +625,7 @@ function load(it) {
   try { f.contentWindow.location.replace(it.url); } catch (e) { f.src = it.url; }
   clearTimeout(hT); hT = 0; clearTimeout(gT); gT = 0; gSent = false;
   clearTimeout(endT); endT = 0; paused = true; played = 0; document.body.classList.remove("pau"); $("stop").disabled = true; seekOff(); $("awayT").textContent = AWAY0; $("awayS").innerHTML = AWAYS;
-  showCue(); resetPtip(); clearTimeout(moveT); moveT = 0; inrow = true; placeSoon(); document.body.classList.remove("np");
+  showCue(); resetPtip(); clearTimeout(moveT); moveT = 0; document.body.classList.remove("hidp"); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   release();
   info(it);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.36.09">
+<meta name="app-version" content="ver. 0.37.01">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.09">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.37.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.09">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.37.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -170,8 +170,10 @@ body.inrow .away{display:flex}
 .ps{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
 .ps::before{content:"\25A0";font-size:12px} /* 選んでいない曲は「■」(停止中)。▶ は選んだ曲の行にだけ出る本物 */
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
-li.cur .ps::before{content:"\266A";font-size:13px}
-body.inrow li.cur .ps::before{content:""}
+/* 選んだ曲の丸: 止まっている間は ▶、流れている間は ❚❚(次に押すとどうなるかの印。ver. 0.37.01〜。前は ♪)。字だと端末で絵文字になることがあるので線で描く */
+li.cur .ps::before{content:"";width:0;height:0;margin-left:3px;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:currentColor}
+body.np:not(.pau) li.cur .ps::before{width:12px;height:14px;margin-left:0;box-sizing:border-box;border:solid currentColor;border-width:0 4px}
+body.inrow:not(.np) li.cur .ps::before{display:none}
 /* 画面なし: 動画の枠をなくし、その分だけ一覧を広げる。公式ページは消すと再生できないので、選んだ曲の行の丸に重ねたままにする
    (丸の中の ▶ で再生、もう一度タップで一時停止。行が見えないときは見えなくするだけで、音は止まらない) */
 body.noscr .app{display:flex;flex-direction:column;overflow:hidden}
@@ -186,7 +188,6 @@ body.noscr ol{flex:1 1 auto;height:auto}
    小さい画面は動画を上へ戻すが、画面なしは公式ページを丸の中に置いたまま透明にし(小窓の動画は不気味なため)、丸に ♪ を出す。
    透明でもタップは公式ページに届くので、丸のタップで一時停止・再開できる */
 body.noscr.np .phone{opacity:0}
-body.noscr.inrow.np li.cur .ps::before{content:"\266A";font-size:13px}
 .upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .upd.on{display:flex}
 .upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -293,14 +294,21 @@ li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.36.09</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.37.01</span></footer>
   </aside>
 </div>
 <div class="ahint" id="ahint" role="status"><span>&#127908; 全投稿のタブで、<b>歌手を選んで絞り込めます</b></span><button type="button" id="ahGo">やってみる</button><button type="button" class="x" id="ahX" aria-label="閉じる">&#10005;</button></div>
 <dialog id="help" tabindex="-1" autofocus><div class="in">
   <h2>このページの見方</h2>
   <h3>再生のしかた</h3>
-  <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
+  <p>1. 一覧で、聴きたい曲をタップします。</p>
+  <p>2. 曲の左に出るピンクの丸の「▶」をタップすると、歌が流れます。</p>
+  <p>3. 止めるときは、上の動画をタップします。もう一度タップすると続きから流れます(「画面なし」では、丸の「❚❚」をタップします)。</p>
+  <h3>丸とタブの印</h3>
+  <p>・<b>■</b> … 選んでいない曲<br>・<b>▶</b> … 選んだ曲(止まっています)<br>・<b>❚❚</b> … 流れている曲<br>・タブの <b>♪</b> … 今の曲を選んだ一覧</p>
+  <h3>うまくいかないとき</h3>
+  <p>・歌が流れても動画が出ないとき(iPhoneなど)は、上の空いた場所をタップしてください。</p>
+  <p>・動画の時間のバーを動かすと、「▶」と「❚❚」が逆になることがあります。曲を選び直すと直ります。</p>
   <h3>ポケカラと「応援」</h3>
   <p>ポケカラは、カラオケで歌った動画を投稿できるアプリです。聴いた人は、気に入った歌に「ペンライト」や「マイク」を贈って応援できます。</p>
   <p>このページの「応援」は、聴いてくれた他のユーザーから贈られた応援のことです。ペンライト1本を1、マイク1本を10として数えています。</p>
@@ -311,17 +319,21 @@ li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   <h3>AI採点(上位30)</h3>
   <p>ポケカラのAIが歌を採点した点数が高い順です。曲の下の「AI 95.58点」がその点数で、ポケカラのアプリの曲のページの「チャレンジ」に出る点数と同じものです(小数第2位までにしています)。並べるときはもっと細かい点数で比べています。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順です。上位30曲を載せています。採点しない形で投稿した曲は入っていません。</p>
   <h3>全投稿</h3>
-  <p>2026年に投稿した全曲です。ランキングではありません。最初は新しい順に並んでいます。一覧の上の「新しい順」の所で、古い順・総合ベスト順・曲名順・歌手名順に並べ替えられます。「総合ベスト順」は総合ベストのタブと同じ考え方の順で、AIの点数も出ます(採点のない曲はAIを平均として数えます。再生0回の曲はいちばん下)。「A→ん」は、英字の名前が先(A→Z)、日本語の名前がそのあと(あ→ん。漢字は読みで)です。「ん→A」はその逆です。同じ歌手の中は曲名 A→ん の順、同じ曲名の中は総合ベスト順です。その左の「歌手: すべて」で、ひとりの歌手の曲だけに絞り込めます(かっこの中は曲数)。絞り込むと曲名 A→ん の順になります(ほかの順にも変えられます。歌手名順は選べません)。絞り込みをやめると元の並び順に戻ります。選んだ並び順と絞り込みはこの端末に覚えておきます。</p>
+  <p>2026年に投稿した全曲です。ランキングではありません。最初は新しい順です。一覧の上の2つのボタンで、見たい曲を探せます。</p>
+  <p>・<b>歌手: すべて</b> … ひとりの歌手の曲だけに絞り込みます(かっこの中は曲数)。絞り込むと曲名 A→ん の順になり、やめると元の並び順に戻ります。</p>
+  <p>・<b>新しい順</b> … 古い順・総合ベスト順・曲名順・歌手名順に並べ替えます(絞り込み中は歌手名順を選べません)。「A→ん」は、英字(A→Z)が先、日本語(あ→ん。漢字は読み)があとです。総合ベスト順では、再生0回の曲はいちばん下になります。</p>
+  <p>選んだ並び順と絞り込みは、この端末に覚えておきます。</p>
   <h3>画面の大きさ</h3>
-  <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きい画面のときだけ、下に「前」「公式で開く」「次」のボタンが出ます(小さい画面・画面なしでは、一覧の曲をタップして選びます)。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
-  <h3>画面なし</h3>
-  <p>「画面の大きさ」で「画面なし」を選ぶと、動画の枠がなくなり、そのぶん一覧が広く見えます。再生は、選んだ曲の左のピンクの丸の中の「▶」をタップします。再生が始まると動画は見えなくなり、丸が「♪」になります。もう一度丸をタップすると一時停止・再開できます。「小さい画面」で元に戻ります。</p>
+  <p>上の「&#128241; 画面の大きさ」で選べます。</p>
+  <p>・<b>画面なし</b> … 動画を出さず、一覧を広く見せます。歌が流れている間は丸が「❚❚」になり、タップすると一時停止、もう一度タップで再開します。</p>
+  <p>・<b>小さい画面</b> … 上に動画、下に一覧が出ます(最初はこれです)。「❚❚」をタップすると、動画をタップする案内が出ます。</p>
+  <p>・<b>大きい画面</b> … 動画が画面いっぱいに広がり、下に「前」「公式で開く」「次」のボタンが出ます。一時停止している間は「ここをタップで再生」が出ます。タブを押しても今の曲はそのままで、曲名の所にその一覧の1位が出ます。続けて「前」か「次」を押すと、その1位に移ります。</p>
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
   <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(2026年の投稿にC・Dの曲はありません)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
   <h3>聴いた曲の数</h3>
-  <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
+  <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.36.09</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.37.01</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -443,11 +455,13 @@ function revealCur() {
 // 再生ボタンの目印。曲が変わるたびに出し、動画の場所がタップされたら消す
 // (別サイトの中のタップは直接わからないので、このページから操作の中心が動画に移ったこと=blurで見分ける)
 const cue = $("cue"); let cueT = 0;
-function showCue() { cue.hidden = false; clearTimeout(cueT); cueT = setTimeout(hideCue, 15000); }
+// 動画へのタップに気づける端末(det)では、タップされるまで出したままにする。気づけない端末では15秒で消す(再生中に出たままになるので)
+let det = false; try { det = localStorage.getItem("pk_det") === "1"; } catch (e) {}
+function showCue() { cue.hidden = false; clearTimeout(cueT); if (!det) cueT = setTimeout(hideCue, 15000); }
 function hideCue() { cue.hidden = true; clearTimeout(cueT); }
 // 一時停止の案内(曲ごとに1回、動画がタップされた直後に4秒)
 const ptip = $("ptip"); let ptipT = 0, ptipDone = false;
-function showPtip() { if (ptipDone) return; ptipDone = true; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
+function showPtip() { if (ptipDone) return; ptipDone = true; ptip.innerHTML = paused && document.body.classList.contains("pau") ? "動画をタップで再生" : "動画をタップで一時停止<br>もう一度タップで再開"; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); }
 function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeout(ptipT); }
 // 動画がタップされたら(Androidなど): 目印を消し、行に重ねていた動画を上へ戻す
 // np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
@@ -457,15 +471,46 @@ const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it))) r
 let gT = 0, gSent = false;
 const playSoon = () => { const it = now; if (!it || gT || gSent) return; gT = setTimeout(() => { gT = 0; if (hid(now) !== hid(it)) return; gSent = true; try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "play/" + hid(it), title: `再生: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {} }, 10000); };
 const tapped = () => { hideCue(); document.body.classList.add("np"); heardSoon(); playSoon(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
-window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
+// 一時停止中かどうか(ver. 0.37.00〜)。公式ページは再生中かを教えてくれないが、動画の所のタップは必ず 再生⇔一時停止 の切り替えなので、
+// タップを数えて判断する。大きい画面では、一時停止中はずっと「ここをタップで再生」を出す。
+// 1回気づくたびに操作の中心をこのページへ戻し(release)、次のタップにも気づけるようにする。
+// 限界: 再生中に動画の下の時間のバーを動かすと(そのまま再生が続くので)判断が逆になる。曲を選び直すと元に戻る
+let paused = true, held = false, tabAt = 0, seenAt = 0, endT = 0, playAt = 0, played = 0;
+function setPaused(on) {
+  if (!paused) played += Date.now() - playAt;
+  paused = on; clearTimeout(endT); endT = 0;
+  document.body.classList.toggle("pau", on); // 一覧の丸を ▶ / ❚❚ に
+  // 曲が終わると公式ページは自分で一時停止に戻るので、曲の長さだけ流れたら一時停止中とみなす
+  if (!on) { playAt = Date.now(); if (now && now.dur) endT = setTimeout(() => { setPaused(true); played = 0; }, Math.max(0, now.dur * 1000 - played) + 2000); }
+  cueSync();
+}
+function cueSync() {
+  const b = document.body.classList; if (!b.contains("np")) return;
+  cue.hidden = !(paused && b.contains("big"));
+  if (paused) ptip.classList.remove("on");
+}
+function release() { if (document.activeElement === f) { f.blur(); window.focus(); } if (document.activeElement !== f) held = false; }
+function seen() {
+  if (held) return;
+  held = true;
+  if (Date.now() - tabAt < 700) return; // Tabキーで動画に移っただけ(タップではない)
+  seenAt = Date.now();
+  if (!det) { det = true; try { localStorage.setItem("pk_det", "1"); } catch (e) {} }
+  const p = document.body.classList.contains("np") ? !paused : false;
+  tapped(); setPaused(p);
+  setTimeout(release, 300);
+}
+document.addEventListener("keydown", e => { if (e.key === "Tab") tabAt = Date.now(); }, true);
+// 「開く」などで別の画面へ移ったタップは、再生・一時停止ではないので取り消す
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && Date.now() - seenAt < 1500) { seenAt = 0; setPaused(!paused); } });
+window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) seen(); }, 0));
 // blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる
-// (まだタップを待っている間だけ。小さい画面では行に重ねている間、画面なしでは ♪ になる前)
 setInterval(() => {
-  const waiting = document.body.classList.contains("noscr") ? !document.body.classList.contains("np") : inrow;
-  if (waiting && document.visibilityState === "visible" && document.activeElement === f) tapped();
+  if (document.activeElement !== f) held = false;
+  else if (document.visibilityState === "visible") seen();
 }, 500);
 // iPhoneのSafariは公式ページをタップしても合図が来ないので、上の空いた場所のタップで戻す
-$("away").onclick = tapped;
+$("away").onclick = () => { tapped(); setPaused(false); };
 // 公式ページの ▶ の所を、一覧の今の曲の行の丸へ移して重ねる(再生が始まるまで)
 const scr = document.querySelector(".screen");
 let inrow = false, placeQ = 0;
@@ -513,9 +558,10 @@ function load(it) {
   // src を書き換えると、曲を選ぶたびにブラウザの「戻る」の履歴が増え、戻ると画面と中身の曲がずれる。置きかえなら増えない(ver. 0.36.07〜)
   try { f.contentWindow.location.replace(it.url); } catch (e) { f.src = it.url; }
   clearTimeout(hT); hT = 0; clearTimeout(gT); gT = 0; gSent = false;
+  clearTimeout(endT); endT = 0; paused = true; played = 0; document.body.classList.remove("pau");
   showCue(); resetPtip(); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
-  if (document.activeElement === f) { f.blur(); window.focus(); }
+  release();
   info(it);
 }
 // 今の曲の情報を出す(曲は読み込み直さない)
@@ -564,7 +610,7 @@ function fit() {
 new ResizeObserver(() => { fit(); placeSoon(); }).observe(phone);
 fit();
 // 動画の枠を画面いっぱいに広げる/戻す(枠の大きさが変わると fit() が自動で合わせる)
-const setBig = on => { document.body.classList.toggle("big", on); if (on) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); fit(); placeSoon(); };
+const setBig = on => { document.body.classList.toggle("big", on); if (on) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); fit(); placeSoon(); cueSync(); };
 window.addEventListener("resize", () => { if (document.body.classList.contains("big")) document.body.style.setProperty("--tabh", $("tabs").offsetHeight + "px"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("big") && !$("help").open) setMode("small"); });
 // 画面なし。公式ページは選んだ曲の行の丸に重ねたままにする

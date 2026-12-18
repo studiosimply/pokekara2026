@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.36.07">
+<meta name="app-version" content="ver. 0.36.09">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.07">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.09">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.07">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.36.09">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -258,6 +258,14 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
   aside,body.noscr aside{min-width:0;min-height:0;border-left:1px solid var(--line);border-top:none;padding-right:env(safe-area-inset-right)}
   ol,body.noscr ol{flex:1 1 0;height:auto;min-height:0}
 }
+/* 初めて触る人の目で点検して直した所(ver. 0.36.08〜): キーボードで選んだ行の印と、小さいボタンの押せる範囲を上下に広げる */
+li:focus{outline:none}
+li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#gradeBtn,#helpBtn{position:relative}
+#gradeBtn::after,#helpBtn::after{content:"";position:absolute;inset:-8px -3px}
+.selhit{inset:-8px -2px}
+.ahint button.x{padding:10px 12px}
+.meta .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script data-goatcounter="https://studiosimply.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -285,12 +293,15 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.36.07</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.36.09</span></footer>
   </aside>
 </div>
 <div class="ahint" id="ahint" role="status"><span>&#127908; 全投稿のタブで、<b>歌手を選んで絞り込めます</b></span><button type="button" id="ahGo">やってみる</button><button type="button" class="x" id="ahX" aria-label="閉じる">&#10005;</button></div>
 <dialog id="help" tabindex="-1" autofocus><div class="in">
   <h2>このページの見方</h2>
+  <h3>再生のしかた</h3>
+  <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
+  <h3>ポケカラと「応援」</h3>
   <p>ポケカラは、カラオケで歌った動画を投稿できるアプリです。聴いた人は、気に入った歌に「ペンライト」や「マイク」を贈って応援できます。</p>
   <p>このページの「応援」は、聴いてくれた他のユーザーから贈られた応援のことです。ペンライト1本を1、マイク1本を10として数えています。</p>
   <h3>総合ベスト(上位30)</h3>
@@ -301,8 +312,6 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
   <p>ポケカラのAIが歌を採点した点数が高い順です。曲の下の「AI 95.58点」がその点数で、ポケカラのアプリの曲のページの「チャレンジ」に出る点数と同じものです(小数第2位までにしています)。並べるときはもっと細かい点数で比べています。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順です。上位30曲を載せています。採点しない形で投稿した曲は入っていません。</p>
   <h3>全投稿</h3>
   <p>2026年に投稿した全曲です。ランキングではありません。最初は新しい順に並んでいます。一覧の上の「新しい順」の所で、古い順・総合ベスト順・曲名順・歌手名順に並べ替えられます。「総合ベスト順」は総合ベストのタブと同じ考え方の順で、AIの点数も出ます(採点のない曲はAIを平均として数えます。再生0回の曲はいちばん下)。「A→ん」は、英字の名前が先(A→Z)、日本語の名前がそのあと(あ→ん。漢字は読みで)です。「ん→A」はその逆です。同じ歌手の中は曲名 A→ん の順、同じ曲名の中は総合ベスト順です。その左の「歌手: すべて」で、ひとりの歌手の曲だけに絞り込めます(かっこの中は曲数)。絞り込むと曲名 A→ん の順になります(ほかの順にも変えられます。歌手名順は選べません)。絞り込みをやめると元の並び順に戻ります。選んだ並び順と絞り込みはこの端末に覚えておきます。</p>
-  <h3>再生のしかた</h3>
-  <p>一覧で選んだ曲の左に出る、ピンクの丸の中の「▶」をタップすると流れます(一覧にその曲が見えていないときは、動画の真ん中の「▶」をピンクの輪でお知らせします)。歌が流れ始めても動画が上に戻らないとき(iPhoneなど)は、上の空いた場所をタップすると動画が見られます。一時停止は、動画のどこかをタップするとできます(もう一度タップで再開)。</p>
   <h3>画面の大きさ</h3>
   <p>上のピンクの「&#128241; 画面の大きさ」で、「画面なし」「小さい画面」「大きい画面」を選べます。「大きい画面」にすると、動画の枠が画面いっぱいに広がり、動画の下に今の曲名が出ます。大きい画面のときだけ、下に「前」「公式で開く」「次」のボタンが出ます(小さい画面・画面なしでは、一覧の曲をタップして選びます)。大きく表示中もタブを押せます。押しても今の曲はそのまま流れ、曲名の所には押したタブの一覧の1位が出ます。そのあと「前」か「次」を押すと、その1位に移ります。「小さい画面」で元に戻ります。</p>
   <h3>画面なし</h3>
@@ -312,7 +321,7 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。曲の ▶ をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.36.07</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.36.09</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -322,7 +331,7 @@ const $ = id => document.getElementById(id);
 const f = $("f"), sel = {value: 0}, ol = $("ol");
 let L = null, i = 0;
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}"); } catch (e) {}
+try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}") || {}; } catch (e) {}
 const save = o => { try { localStorage.setItem("pk_share", JSON.stringify(o)); } catch (e) {} };
 
 let view = 0;
@@ -404,7 +413,8 @@ function showList(k) {
     d.appendChild(gbEl(it, false));
     d.appendChild(document.createTextNode([it.artist, it.date].filter(Boolean).join("・")));
     statEl(li.querySelector(".v"), it.stat);
-    li.onclick = () => { if (view !== +sel.value) { sel.value = view; L = DATA.lists[view]; } go(j); };
+    li.onclick = () => { if (view !== +sel.value) { sel.value = view; L = DATA.lists[view]; } if (same(it)) keep(it, j); else go(j); };
+    li.tabIndex = 0; li.onkeydown = e => { if (e.key === "Enter") li.click(); };
     ol.appendChild(li);
   });
   markCur();
@@ -443,9 +453,9 @@ function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeo
 // np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
 // 聴いた曲: ▶ のタップから同じ曲を選んだまま2分たったら数える(ver. 0.33.01〜。前は30秒)(公式ページの中の再生時間はこちらからわからないため)
 let hT = 0;
-const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (now === it) heardAdd(it); }, 120000); };
+const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (hid(now) === hid(it)) heardAdd(it); }, 120000); };
 let gT = 0, gSent = false;
-const playSoon = () => { const it = now; if (!it || gT || gSent) return; gT = setTimeout(() => { gT = 0; if (now !== it) return; gSent = true; try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "play/" + hid(it), title: `再生: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {} }, 10000); };
+const playSoon = () => { const it = now; if (!it || gT || gSent) return; gT = setTimeout(() => { gT = 0; if (hid(now) !== hid(it)) return; gSent = true; try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "play/" + hid(it), title: `再生: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {} }, 10000); };
 const tapped = () => { hideCue(); document.body.classList.add("np"); heardSoon(); playSoon(); if (document.body.classList.contains("noscr")) return; setRow(false); showPtip(); };
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) tapped(); }, 0));
 // blurが来ない端末(iPhoneなど)のために、0.5秒ごとにも「操作の中心が動画に移ったか」を確かめる
@@ -488,6 +498,11 @@ function place(anim) {
 const placeSoon = () => { cancelAnimationFrame(placeQ); placeQ = requestAnimationFrame(() => place()); };
 ol.addEventListener("scroll", placeSoon, {passive: true});
 window.addEventListener("resize", placeSoon);
+// 再生中の曲をもう一度タップしたとき: 読み込み直すと止まってしまうので、流したまま「動画をタップで一時停止」の案内を出す。
+// 別のタブの同じ曲なら、流したままその一覧へ移る(ver. 0.36.08〜)
+const same = it => now && document.body.classList.contains("np") && hid(now) === hid(it);
+function keep(it, j) { i = j; now = it; info(it); if (!document.body.classList.contains("noscr")) { ptipDone = false; showPtip(); } }
+
 function go(j) {
   const n = L.items.length;
   i = (j + n) % n;
@@ -501,6 +516,10 @@ function load(it) {
   showCue(); resetPtip(); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   if (document.activeElement === f) { f.blur(); window.focus(); }
+  info(it);
+}
+// 今の曲の情報を出す(曲は読み込み直さない)
+function info(it) {
   $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;
   titleG($("title"), it);
   bigTitle();
@@ -625,10 +644,11 @@ function resort() {
 }
 // 開いたとき: 前に選んでいた曲に戻る。曲のIDで探すので、順位の入れ替えや歌手の絞り込みで番号が変わっても同じ曲になる(ver. 0.36.07〜。前は番号だけ)
 {
-  const k = saved.list in DATA.lists ? +saved.list : 0, it = saved.id && DATA.lists[k].items.find(x => hid(x) === saved.id);
+  const num = x => Number.isInteger(x) && x > 0 ? x : 0; // 記録がこわれていても必ず開けるように
+  const k = num(saved.list) < DATA.lists.length ? num(saved.list) : 0, it = saved.id && DATA.lists[k].items.find(x => hid(x) === saved.id);
   const out = !it && k === 3 && saved.id && ORIG.find(x => hid(x) === saved.id); // 絞り込みで一覧にない曲
   if (out) { L = ALL; sel.value = 3; i = -1; load(out); showList(3); }
-  else setList(k, it ? DATA.lists[k].items.indexOf(it) : saved.id ? 0 : saved.idx || 0);
+  else setList(k, it ? DATA.lists[k].items.indexOf(it) : saved.id ? 0 : num(saved.idx));
 }
 
 // ボトムシート: .selhit を押したら、その <select> の選択肢をシートで出す。選んだら change を送る

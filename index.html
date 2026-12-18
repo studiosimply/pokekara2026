@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.43.00">
+<meta name="app-version" content="ver. 0.44.00">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.43.00">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.44.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.43.00">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.44.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -284,6 +284,7 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
 .side .v{font-size:12px;line-height:1.4;color:var(--sub)}
 .side .v span{display:block}
 @container (max-height:175px){.side{gap:2px!important}.side .t{-webkit-line-clamp:2;font-size:15px}.side .a{-webkit-line-clamp:1}}
+@container (max-height:150px){.away span{display:none}.away small{padding:4px;font-size:11px;line-height:1.4}}
 @container (max-height:125px){.side .t{-webkit-line-clamp:1}}
 @media (max-width:860px) and (max-height:620px){.screen{min-height:110px}ol{min-height:108px}}
 @media (max-width:960px) and (orientation:landscape) and (max-height:500px){
@@ -306,7 +307,29 @@ li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
    1回目のタップで板を外し(body.seek)、次のタップを「バー」として数える。位置は公式ページの実測(横45〜288・縦361〜421 / 幅375) */
 .seekg{position:absolute;left:12%;width:65%;top:calc(100% * 359 / 494);height:calc(100% * 64 / 494);z-index:3;cursor:pointer}
 body.inrow .seekg,body.noscr .seekg,body.seek .seekg{display:none}
-@media (max-width:860px){body:not(.big):not(.noscr) .seekg{top:calc(100% * 359 / 428);height:calc(100% * 64 / 428)}}
+/* 公式ページの中で、タップしても 再生⇔一時停止 にならない所にも透明な板を置く(ver. 0.44.00〜。前はここのタップも数えてしまい、再生中に「ここをタップで再生」が出た)。
+   g1=上の帯(開く) g2=時間の数字 g3=下の帯(フォローなど)。g1・g3 は1回目で板を外し(body.lnk)、次のタップで中のボタンを押せる。
+   vg は板を外している間だけ動画を覆い、動画のタップと取り違えないようにする。位置は公式ページの実測(幅375) */
+.phone{--vh:494}
+.gd{position:absolute;left:0;right:0;z-index:3;cursor:pointer}
+.g1{top:0;height:calc(100% * 56 / var(--vh))}
+.g2{left:77%;top:calc(100% * 353 / var(--vh));height:calc(100% * 70 / var(--vh))}
+.g3{top:calc(100% * 423 / var(--vh));bottom:0}
+.g4{top:calc(100% * 352 / var(--vh));height:calc(100% * 8 / var(--vh))} /* 動画とバーの境目。ここも切り替わらない */
+.v1{top:calc(100% * 56 / var(--vh));height:calc(100% * 297 / var(--vh))}
+.v2{right:88%;top:calc(100% * 353 / var(--vh));height:calc(100% * 70 / var(--vh))}
+.vg,body.lnk .g1,body.lnk .g3,body.inrow .gd,body.noscr .gd{display:none}
+body.seek:not(.inrow):not(.noscr) .vg,body.lnk:not(.inrow):not(.noscr) .vg{display:block}
+/* 公式ページの準備中は「ここをタップで再生」をまだ出さない */
+body.ldg .cue b{visibility:hidden}
+/* 使い始めの案内(ver. 0.44.00〜): 1 は選んだ曲の曲名の上、2 は ▶ の丸の下。指の操作は下へ通す。出す条件は guide() */
+.gb1,.gb2{position:fixed;left:0;top:0;z-index:45;display:none;padding:5px 12px;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;line-height:20px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.6);pointer-events:none;animation:gbob 1.2s ease-in-out infinite alternate}
+.gb1.on,.gb2.on{display:block}
+.gb1::after,.gb2::after{content:"";position:absolute;left:var(--ax,17px);margin-left:-7px;border:7px solid transparent}
+.gb1::after{top:100%;border-top-color:var(--accent);border-bottom:0}
+.gb2::after{bottom:100%;border-bottom-color:var(--accent);border-top:0}
+@keyframes gbob{from{margin-top:-1px}to{margin-top:2px}}
+@media (max-width:860px){body:not(.big):not(.noscr) .phone{--vh:428}body:not(.big):not(.noscr) .seekg{top:calc(100% * 359 / 428);height:calc(100% * 64 / 428)}}
 /* 流れている曲の丸: 上下に伸び縮みする棒グラフ(ver. 0.38.00〜 試作。前は ❚❚ と ■)。音は公式ページの中なので曲とは連動しない飾り。
    一時停止中は出さず ▶ にする。速さは曲ごとに少し変える(--eqs) */
 .eq{display:none;align-items:center;gap:1.65px;height:16.5px}
@@ -342,7 +365,7 @@ body.ldg.inrow li.cur .ps{border-color:rgba(255,95,162,.25);border-top-color:var
       <h1><img class="mark" src="data:image/webp;base64,UklGRoIOAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSEwDAAABCjrStimSo8yq6tENWBYdYWxhu2K1q4iBI4z6FAJf8slDc3mit5cZLsC7YrOrKiM6myrzXzC/7/8jwmEAtG1jUJGxku5h9QN0RVERAPaeHt4YffZLaEnQdHRjeHrv/M3KCV/SAYcv3B39FVbAXyO1w9Eofb4sOjvvvA0k29oatLMDDcxmbsNb3YlG6XNl2n/0OpD1xFquAJgaydeP+mWWRIG1jW8CuXBtxSWS32ysOZSJ3cL1Nr6LtxvsDBjI77TnCp/W7Y8D64aJACPH/YSmr9zBe/NZyuTeQVelMQtg8EtowMQAaAOHIklZdStwwgxQ0qoEVYbju0uOSnzQ7nFXdY715/NuHvM5OtIweBEjJw2daNgmG2YFyG1nnaKeRmZaBxqusG6ZHTDqiiyw/qJBEADA1l2xSvgjFqYhgrQjfjl9qeNQUwiMY1UsL7rFCcVAaUtrSlyJIYlXUC4p2vtn20gaaP9UXyzWh/NFcmp0oShOxJBGLKAv9nw+68mybE/h5/VaVHlyDTqvP0eVJz9PZaEKFl/9GFWiWOVn9EwMmTwTRfFM5pw0PoPCuwOvW8gcgB5wvueuc0KhUF5Hr3TvSZ2TRjidztlKHeB0inNR5co54I7cFVJ5B9WnoZE7wE9t33O5KySodrKZhmA2J4eSK0nj8Lb0gY8lV5KgjqUP+4WyS2gUD/zLB/n/ZyL/RPLf1/I/l+R/rsr/XpD/vSb/e1n+7wrxv4v+Ab/r5P8ulf+7Wv6+QP6+Rvy+TP6+Uvq++B+wr5fflxDfV5HfFxLf1xLfl5PfVxTfFxXf15XflxbfV//n/S8AVLgSagHfQDBqLFqR26yzpzBux+hAZiY4Gx04eJH3SpWGGJ24/jwnlc8RoyOP72Y7BYy7xzsHUMJuMY+ppFUo0R0FMPglNMlNgDaINzoFfOUO3guJD4KR9w66yrtEUKA/TpnAyHHfQZEOvnC9je8C2xSfIzCQ32nPFXNuQnNt45tATroZMCX5zcbaAjelqQ7af/Q6kPWKSzA1kq8f9eMtjG6WBId33nk7ey+swdyhaGA2cxve6s5hN5/lSYpoXLg7+muVi79GatEppllOsCIA7D09vDH6bKZHApqObgxP752/WR0BVlA4IBALAABwLQCdASpgAGAAPjEWiUOiISERzAYAIAMEtgBRqPY/APwz6TS+fRvxI/b3+9fKLTH5R9vv3e/zeuAfaB8T3iH51/f/zV/uXaP8xD+AfwP/Df1n+q/rL3APMB+uH7FdgD7TfgA/lP95/+HYC+gB+y3qwf5P9hfgY/Zb/0/7P4Av55/b/+J+f/yAegB6iX8A7FL+q/g14c/4LosfY5/Z+b4f9hjex7Ad8riA4t/9T/wPEG8Y/xnuAfoPzxP+j+9ecf5//6n+S+AT+Uf0X/t/3v2kPXj+yXsc/rWx0qud/0+LXrND/66/nDc88eCEDHzGNZf3RbJX5E4yv4GMioEagMViWcn3n0K+cmB0FO2aGVww3SO05+84G2aP4zm5xUB9BEldNr7bjaaxUWa9GRCTKV+VBw6mB8zQ5QpUWSKExK2pkiQhtxxQnGnYIJbbxQ5LIxGsIvCcdJ8LeKGucINQwTfi9zStudkrqrP/kTkX/w5LN2CarAAA/v6vvUfid26Kbdhi4k52jqNI3eKSa4A2yMt+OmoSQEM1Vo85hQBc+v68KcOXQKgwoH6NlLdWzkYuRmV055fevgebZc7973IQw/8dMf4hXDbb7RXuipn88l2/4kRX4hsmtCn6vH2OQRTtl5nRvQyCwQL0/YWLbwoqcAB5BlsjLzCPbRMOqhsRWPNOAXNN5ufxKlkD1QGmevVH858x+wrZBeOiAhVaKed1x5Vuds7euRKppbn+sb3zGueicfvlAPLiqwiafqo1HIwsL8dqbkXV89QIsoIAwqG6yiEqqyzyG55a+ftoMOs4/8tkGfnk0mmCXCKkgu59SMT9DS7uIu88PYVEuKEXJqfu/R1mE5LFbQRw+JZFgZDfzHtbhrYd/Jav8yICAzGAoCaWGZy9pD4mp3eZ3u+r4rD2j9NmSZ+xZMEdTZv/Jwqo/jeor92XjJnFczFup9GDJhLwXSmWzBE5oK0MTsGIr5Umw1nEICU1AsCC/dmsJ94Tyc+mwVWjaHM54qsfDVem2U2k90iLu5GIESuzqnpQ17ZbWTE4FVMMJ8mzA0XsVF6Q3JsVR+dqm0YRBAkhPc7H+af/NM5+h1tcNy3zMIEXEcD+DPL7rJaoMutEnCyKXULeYIRf/kB10ewCBMSE3K1BM9yPhG7rpn85BHST9rdieSsnNPcuuyLe4A4t7Xf7EMBb9KMA8Ij2Pd7LiRi5uwRF6LdxpBY+z7qeYp148cwvzQuro9PdhpLj7HsxkrO9vR3wssNiIS5q/wexBidmh09Z0CusptabcjBEsQqrFbSjHXdAdCvsmzmfltyCuvfdtdPCwMqu0dF9ji5jVgIAWpkEp+swo8oNGfo64Uonrxo6JY7AJ55to0X64CWVuF8ZdUWBeO5kQ9rdNiOVyHy4a3+set+8/C1ABDPR4RuR8WYSoot8GdcIov3oXc28TP9NeCS00xtZt4mgHiYd5HDPfD924Z8eGkpfR+cfwv0W+cad86iImqSy/620wl57mtySdw8yrHv0cbAjU/Bf/df2h60UW1RWEMaWR/EwtJ706pY3FPqYVbb2ZpmD/SGEnIIwknXuxeYTNwr39FdNVezzWfymdJf5zH+DV4Tw3t+Zvt4/fi+yjKkNRGggE+GLLD/t5pjRPoU5mv42AArB7DO24AX35Y7i4YPg1WaNb0/R8zpBkATrVi8Oi8B+cmWBKCFQ4sr4X1G1oEk0XtiKzJ+oQBsjCbFsFlcXDMDeBX8ehwzwW4y3N60/+1k9syRChZz9SMJC/+reGh2wTE8JhWw3WbcNmddpMFoa7/Eqx4Zd8K15yoESqjdYzMNIFqwfNqf3PuH8OuuytE09UcrvaBWHv3hytcF5oxod68cGVue/Mc8uAnmifH8anW2jHVS7kGR3DxDqvG9WRyfHiAzSZcMCWXV5xRWdfTUWP+w1Op2iIqi5eb/PUCtSjvmg3aGNVUesuDmHEWn1F6pm+afRCX+OS+iOFPzfn2fGM8GMYF6T7ueUCm7Nv+k91yA2S+fKmSSOFO+WTHbgdf/C5T7S0YedU1IQulDvs74F4nNWPdna3/i2mTOMWzL4AvGjMEjSSO/IpTzTQTuZfP3b5352nwGeTn5vrHeJAe2CrUSiL7cOK2ofnRM4AEL3pwaekBuh/L/TUJUJHHL4EjP1gltMyeuBsem6QASeUnfq4a9vyF177RowUx8vbpvUZ2Xygj9MsGbqljTX/qGJVpJUpEyyx3HNdQ10Cw37tXoOM0jZJxIzTpHBjU4gmdI/rndaJ7NVZlR1IU9cI96tP2oTDBRtu4B+WxKKVeMf83w9l6BiiARAEme6xPgS6LDfY2MZ8Zv+5n5mAjivNpOd8YOAr2q1VuTsri/zaG00apPpfck4ogRsEoBYHRM8dsWLumoyee/1Fabrpx8DRbxdQY12Eac8JSZ2uAczZs+Z/gyhfOiU8a5VH+Z1W8JXEJhn6ADjzPPMwiWRJWbQZYh2tnYhForCOZMlpblB2bQyuU4kyXHYnN+1zs/0dIBl1W66UfrndESEJDQ+d0iPpctsN6MjzolAIhBRzK2gPED17gDKri3woJp8ib5RHAPr28PXlOGjxIGBAPbMXYsXAwYbDEnmBpr9YBFvWZmfgPMLPPL9O9aynPwJky1n1QwObBeCK0V3h3A7JJjGkfVoZe8s5jKgFDQRmiH8ZuL4xDklQEQyNtNzj/dGKvOe0ZjxaxKe4dkC4XwSlYGuvRzeW3yUnMpTXMkUvf3U9uXLFiuyUWtl5PdTdJmEMmPU9+pOkrRdyVlXLGV+If8zNKXpY70ZVsxb3rRth67gtJyOCmwNSstSh/tiZ4Md2i7Tcn33/FzxvsOLqFy8QcHwaCGJEluKPG3eGfTvsfl5lKGfPZ/1sRW21+YDTFFipJW0fDDryuqX8SmY2fPjX83t7E0dkArwsx+kaRS1Tcb3XBlPKCldt2X5A+AblVDXBk54tu8iVS5wiyLN7bbWzVfdulv3u6nOgnAQvvc5vNaoxtRThKg5UuDN0TlT8VoPbZB3NfrNbzsTCNurgKDzaQ2rgNeJBEILJe11/fpFO347NOVcZgOQV+xcTrHuXQQyrwqmhTsvdbPaMLVRMobbcDHLBXkCbrTMpz2q37/W96XAfVqBWkM+xHZ5+6THlUlMQrbgceWTzGHYfysg8Xe5VCDmv11/Zsa8MUR9w6Tfcmc/5schKCbW1DYdvpl++/gyuxzYBwrkKF1tYaMioAXLMMwyaNukDKViO1dPXrpw8MOMJIV/CpywcXyc5Pu1DJyTDPMrtEwMa4wBKVmYPvGev/CqeH9BD0sbdaNJWhUl88LJJ5ft11AHj2tUPfrW7H3g00YF9z0K7oDjxvXrGuK4dygHYlQ27BXDq6TvXMkD0LaHRJ04NyNYO+PQdlysue+wL2+IhyT1m8QtqG4vp15Qc7NehPK+Low8nJYvhouFrcH85b0Qy9cMyehcnvV3TiywJJOZ1JidybSELFOryV3PlOLnWp6tl6IxhHWd58I8AcxOdFYQ68RPtGWdWxMZYLSuJIP1HQIyDKbzOcEiU8wFQ5wRc7Wb0YvxD4hKtAPACYwlibOfJrgjwrPGppN1ySzrRnR9Aw4pI+jBLWBSyabPTvQZSc4Y9BkgbTZni2O2Bml74XhD/o66LWcYsTkCiBLPHuouZ7GIAy8v2HfW+y1945L9flnAC6HfbdCBwYN0yKDiLqv2BAbsvy5PM4Qfl16+GnkOJY8EUkf9ycFQ/vf9Jv4bgK+W4wahXrGsoAaSKdRo8D0KxOYWAAA=" alt="" width="22" height="22">ポケカラ 2026</h1>
       <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select><button type="button" class="selhit" data-for="sz" data-title="画面の大きさ" aria-label="画面の大きさを選ぶ"></button></label>
     </div>
-    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small id="awayT">再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654; は下の一覧の<br>ピンクの丸をタップ</span><small id="awayT">再生が始まったら、ここをタップで動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -359,10 +382,12 @@ body.ldg.inrow li.cur .ps{border-color:rgba(255,95,162,.25);border-top-color:var
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.43.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.44.00</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
+<div class="gb1" id="gb1" role="status">1. 曲を選択する</div>
+<div class="gb2" id="gb2" role="status">2. ここの&#9654;ボタンで再生</div>
 <div class="ahint" id="ahint" role="status"><span>&#127908; 全投稿のタブで、<b>歌手を選んで絞り込めます</b></span><button type="button" id="ahGo">やってみる</button><button type="button" class="x" id="ahX" aria-label="閉じる">&#10005;</button></div>
 <dialog id="help" tabindex="-1" autofocus><div class="in">
   <h2>このページの見方</h2>
@@ -402,7 +427,7 @@ body.ldg.inrow li.cur .ps{border-color:rgba(255,95,162,.25);border-top-color:var
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.43.00</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.44.00</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -494,7 +519,7 @@ function showList(k) {
     d.appendChild(gbEl(it, false));
     d.appendChild(document.createTextNode([it.artist, it.date].filter(Boolean).join("・")));
     statEl(li.querySelector(".v"), it.stat);
-    li.onclick = () => { if (view !== +sel.value) { sel.value = view; L = DATA.lists[view]; } if (same(it)) keep(it, j); else if (ready(it)) point(it, j); else go(j); };
+    li.onclick = () => { gPicked = true; if (view !== +sel.value) { sel.value = view; L = DATA.lists[view]; } if (same(it)) keep(it, j); else if (ready(it)) point(it, j); else go(j); };
     li.tabIndex = 0; li.onkeydown = e => { if (e.key === "Enter") li.click(); };
     ol.appendChild(li);
   });
@@ -546,7 +571,22 @@ let hT = 0;
 const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (hid(now) === hid(it)) heardAdd(it); }, 120000); };
 let gT = 0, gSent = false;
 const playSoon = () => { const it = now; if (!it || gT || gSent) return; gT = setTimeout(() => { gT = 0; if (hid(now) !== hid(it)) return; gSent = true; try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "play/" + hid(it), title: `再生: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {} }, 10000); };
-const tapped = () => { hideCue(); document.body.classList.add("np"); $("stop").disabled = false; heardSoon(); playSoon(); if (document.body.classList.contains("noscr")) { setTimeout(placeSoon, 400); return; } moveSoon(false); showPtip(); };
+// 使い始めの案内(ver. 0.44.00〜)。開いてから最初に再生するまで(毎回)と、この端末で3曲再生するまでは曲を選ぶたびに出す。
+// 1 は自分で曲を選んだら消す。一覧の今の曲の行が見えていないとき・大きい画面・準備中は出さない(place() から呼ぶ)
+let gFirst = true, gPicked = false, gN = 0, gT2 = 0, gOff = false;
+try { gN = +(localStorage.getItem("pk_plays") || 0); } catch (e) {}
+function guide(s, li) {
+  const b = document.body.classList, on = !!s && !gOff && !b.contains("np") && !b.contains("ldg") && (gFirst || gN < 3), a = $("gb1"), c = $("gb2");
+  a.classList.toggle("on", on && !gPicked); c.classList.toggle("on", on);
+  // タップに気づけない端末では、再生中に出たままにならないよう15秒で消す
+  if (on && !det && !gT2) gT2 = setTimeout(() => { gT2 = 0; gOff = true; placeSoon(); }, 15000);
+  if (!on) return;
+  const x = s.left + s.width / 2, t = li.querySelector(".n").getBoundingClientRect(), r = li.getBoundingClientRect();
+  c.style.left = Math.max(6, x - 22) + "px"; c.style.setProperty("--ax", x - Math.max(6, x - 22) + "px"); c.style.top = s.bottom + 10 + "px";
+  a.style.left = t.left + "px"; a.style.top = r.top - a.offsetHeight - 5 + "px";
+}
+function played1() { if (document.body.classList.contains("np")) return; gFirst = false; if (gN < 3) { gN++; try { localStorage.setItem("pk_plays", gN); } catch (e) {} } $("gb1").classList.remove("on"); $("gb2").classList.remove("on"); }
+const tapped = () => { played1(); hideCue(); document.body.classList.add("np"); $("stop").disabled = false; heardSoon(); playSoon(); if (document.body.classList.contains("noscr")) { setTimeout(placeSoon, 400); return; } moveSoon(false); showPtip(); };
 // 一時停止中かどうか(ver. 0.37.00〜)。公式ページは再生中かを教えてくれないが、動画の所のタップは必ず 再生⇔一時停止 の切り替えなので、
 // タップを数えて判断する。大きい画面では、一時停止中はずっと「ここをタップで再生」を出す。
 // 1回気づくたびに操作の中心をこのページへ戻し(release)、次のタップにも気づけるようにする。
@@ -571,10 +611,18 @@ function cueSync() {
 }
 const AWAY0 = $("awayT").textContent, AWAYS = $("awayS").innerHTML;
 let seekT = 0;
+let lnkT = 0;
+const lnkOff = () => { clearTimeout(lnkT); document.body.classList.remove("lnk"); };
+const tipOn = t => { ptip.textContent = t; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000); };
+document.querySelectorAll(".g1,.g3").forEach(e => e.onclick = () => { seekOff(); document.body.classList.add("lnk"); clearTimeout(lnkT); lnkT = setTimeout(lnkOff, 6000); tipOn("もう一度タップすると押せます"); });
+document.querySelectorAll(".vg").forEach(e => e.onclick = () => { lnkOff(); ptip.classList.remove("on"); seekEnd(); });
 const seekOff = () => { clearTimeout(seekT); document.body.classList.remove("seek"); };
+// バーはタップだけでは何も変わらず、白い丸を動かすと再生になる。動かしても合図が来ないので、一時停止中にバーを使ったら再生になったとみなす(ver. 0.44.00〜)
+const seekEnd = () => { const on = document.body.classList.contains("seek"); seekOff(); if (on && paused && document.body.classList.contains("np")) { tapped(); setPaused(false); } };
 $("seekg").onclick = () => {
-  document.body.classList.add("seek"); clearTimeout(seekT); seekT = setTimeout(seekOff, 6000);
-  ptip.textContent = "もう一度バーをタップで動かせます"; ptip.classList.add("on"); clearTimeout(ptipT); ptipT = setTimeout(() => ptip.classList.remove("on"), 4000);
+  lnkOff();
+  document.body.classList.add("seek"); clearTimeout(seekT); seekT = setTimeout(seekEnd, 6000);
+  tipOn("バーの白い丸を動かせます");
 };
 // f.blur() だけだと、iPhoneのSafariでは操作の中心が公式ページに残り、次のタップ(一時停止)に気づけないことがあるので、
 // このページの見えない要素(#fz)へはっきり移す(ver. 0.39.01〜。iPhoneで効くかは未確認)
@@ -583,12 +631,14 @@ function seen() {
   if (held) return;
   held = true;
   if (Date.now() - tabAt < 700) return; // Tabキーで動画に移っただけ(タップではない)
+  if (document.body.classList.contains("seek")) { seekOff(); setTimeout(release, 80); return; } // バーのタップだけ
+  if (document.body.classList.contains("lnk")) { lnkOff(); setTimeout(release, 80); return; } // 「開く」「フォロー」など。再生・一時停止ではない
   seenAt = Date.now();
   if (!det) { det = true; try { localStorage.setItem("pk_det", "1"); } catch (e) {} }
-  const p = document.body.classList.contains("np") && !document.body.classList.contains("seek") ? !paused : false;
+  const p = document.body.classList.contains("np") ? !paused : false;
   seekOff();
   tapped(); setPaused(p);
-  setTimeout(release, 300);
+  setTimeout(release, 80); // 長く待つと、続けて押した2回目に気づけない(ver. 0.44.00〜。前は0.3秒)
 }
 document.addEventListener("keydown", e => { if (e.key === "Tab") tabAt = Date.now(); }, true);
 // 「開く」などで別の画面へ移ったタップは、再生・一時停止ではないので取り消す
@@ -630,6 +680,7 @@ function place(anim) {
       phone.style.clipPath = `circle(${cp}px at 50% ${cy * 100}%)`;
     }
   }
+  guide(vis ? li.querySelector(".ps").getBoundingClientRect() : null, li);
   const was = b.classList.contains("inrow");
   b.classList.toggle("inrow", vis);
   if (!vis) {
@@ -655,9 +706,9 @@ function keep(it, j) {
 // 20秒たっていれば読み込み直す(再生が始まったことに気づけない端末で、流れている曲を止められるように)
 let loadAt = 0, ldT = 0;
 const ready = it => now && hid(now) === hid(it) && Date.now() - loadAt < 20000;
-function point(it, j) { i = j; now = it; info(it); if (!document.body.classList.contains("big")) setRow(true); }
+function point(it, j) { i = j; now = it; info(it); placeSoon(); if (!document.body.classList.contains("big")) setRow(true); }
 // 公式ページの準備ができるまで待つ。load の合図のあと、曲の情報をもう1回取りに行ってから ▶ が使えるようになるので、その分も待つ(実測)
-function ldEnd() { clearTimeout(ldT); document.body.classList.remove("ldw"); ldT = setTimeout(() => { ldT = 0; document.body.classList.remove("ldg"); }, 150); }
+function ldEnd() { clearTimeout(ldT); document.body.classList.remove("ldw"); ldT = setTimeout(() => { ldT = 0; document.body.classList.remove("ldg"); placeSoon(); }, 150); }
 f.addEventListener("load", () => { if (!document.body.classList.contains("ldw")) return; const t = Date.now() - loadAt; clearTimeout(ldT); ldT = setTimeout(ldEnd, Math.min(2000, Math.max(200, t * 1.2))); });
 function go(j) {
   const n = L.items.length;
@@ -665,12 +716,12 @@ function go(j) {
   load(L.items[i]);
 }
 function load(it) {
-  now = it;
+  now = it; gOff = false; clearTimeout(gT2); gT2 = 0;
   loadAt = Date.now(); document.body.classList.add("ldg", "ldw"); clearTimeout(ldT); ldT = setTimeout(ldEnd, 6000);
   // src を書き換えると、曲を選ぶたびにブラウザの「戻る」の履歴が増え、戻ると画面と中身の曲がずれる。置きかえなら増えない(ver. 0.36.07〜)
   try { f.contentWindow.location.replace(it.url); } catch (e) { f.src = it.url; }
   clearTimeout(hT); hT = 0; clearTimeout(gT); gT = 0; gSent = false;
-  clearTimeout(endT); endT = 0; paused = true; played = 0; document.body.classList.remove("pau"); $("stop").disabled = true; seekOff(); $("awayT").textContent = AWAY0; $("awayS").innerHTML = AWAYS;
+  clearTimeout(endT); endT = 0; paused = true; played = 0; document.body.classList.remove("pau"); $("stop").disabled = true; seekOff(); lnkOff(); $("awayT").textContent = AWAY0; $("awayS").innerHTML = AWAYS;
   showCue(); resetPtip(); clearTimeout(moveT); moveT = 0; document.body.classList.remove("hidp"); inrow = true; placeSoon(); document.body.classList.remove("np");
   // 前の曲で動画に移った操作の中心をこのページに戻し、次のタップにも気づけるようにする
   release();
@@ -853,7 +904,7 @@ $("helpBtn").onclick = () => { const h = $("help"); h.showModal(); h.focus({prev
   const el = $("ahint"); let tm = 0;
   const hide = done => { el.classList.remove("on"); clearTimeout(tm); if (done) try { localStorage.setItem("pk_arthint", "1"); } catch (e) {} };
   let n = 0;
-  try { if (localStorage.getItem("pk_arthint") === "1") return; n = +(localStorage.getItem("pk_arthintn") || 0); if (n >= 3 || af) return; localStorage.setItem("pk_arthintn", n + 1); } catch (e) {}
+  try { if (localStorage.getItem("pk_arthint") === "1") return; n = +(localStorage.getItem("pk_arthintn") || 0); if (n >= 3 || af) return; } catch (e) {}
   $("ahX").onclick = () => hide(true);
   $("ahGo").onclick = () => {
     hide(true);
@@ -862,7 +913,15 @@ $("helpBtn").onclick = () => { const h = $("help"); h.showModal(); h.focus({prev
     setTimeout(() => { const b = document.querySelector('.selhit[data-for="art"]'); if (b) b.click(); }, 250);
   };
   $("art").addEventListener("change", () => hide(true));
-  setTimeout(() => { el.classList.add("on"); tm = setTimeout(() => hide(false), 12000); }, 1500);
+  // 使い始めの案内(1・2)と重ならないよう、最初の曲の再生が始まって5秒たってから出す(ver. 0.44.00〜。前は開いて1.5秒後)
+  let ok = 0;
+  const w = setInterval(() => {
+    if (localStorage.getItem("pk_arthint") === "1") return clearInterval(w);
+    if (!document.body.classList.contains("np") || document.body.classList.contains("big") || af) { ok = 0; return; }
+    if (++ok < 5) return;
+    clearInterval(w); try { localStorage.setItem("pk_arthintn", n + 1); } catch (e) {}
+    el.classList.add("on"); tm = setTimeout(() => hide(false), 12000);
+  }, 1000);
 })();
 {
   let n = 0, t0 = 0;

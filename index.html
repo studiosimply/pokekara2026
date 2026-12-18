@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.41.04">
+<meta name="app-version" content="ver. 0.41.06">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.04">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.06">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="2026年にポケカラへ投稿した全245曲をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全投稿の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.04">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.41.06">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -174,8 +174,9 @@ li .ps,li .r{grid-column:1;grid-row:1}
 /* 番号は、同じ行の日付(.d)と同じ大きさ・書体・太さ(ver. 0.41.02〜) */
 li .r{justify-self:center;text-align:center;font-size:12px;font-weight:400}
 /* Androidにはヒラギノ(iPhone)もSegoe UI(Windows)も無いので、番号と日付の数字だけ似た書体を入れる(ver. 0.41.03〜)。
-   Noto Sans JP DemiLight(SIL Open Font License)の 0〜9 と / だけ。「1」は足元の横棒を取った形に直した(ver. 0.41.04〜)。元は tools/font/pknum.woff */
-@font-face{font-family:"PkNum";src:url(data:font/woff;base64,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) format("woff");unicode-range:U+2F-39;font-display:block}
+   Noto Sans JP(SIL Open Font License)の 0〜9 と / を、iPhoneの画面で測った幅・高さ・線の太さに合わせて作り直したもの(ver. 0.41.05〜)。
+   作り方は tools/font/make_pknum.py */
+@font-face{font-family:"PkNum";src:url(data:font/woff;base64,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) format("woff");unicode-range:U+2F-39;font-display:block}
 li .r,li .d{font-family:"Segoe UI","Hiragino Sans","PkNum","Meiryo",sans-serif}
 li:not(.cur) .ps,li.cur .r{visibility:hidden}
 li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
@@ -329,7 +330,7 @@ li{touch-action:manipulation}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.04</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.41.06</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -371,7 +372,7 @@ li{touch-action:manipulation}
   <h3>聴いた曲の数</h3>
   <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/245曲 聴きました」は、2026年の全245曲のうち何曲を聴いたかです。「▶」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
   <p style="margin-top:6px;color:var(--sub);font-size:12px">同じ曲を何回か投稿している場合、ランキングにはいちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.04</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.41.06</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

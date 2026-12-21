@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.46.05">
+<meta name="app-version" content="ver. 0.46.06">
 <meta name="theme-color" content="#121218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.05">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.06">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.05">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.06">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
@@ -115,7 +115,14 @@ aside .head #count{flex:1;min-width:0}
 #help::backdrop{background:rgba(0,0,0,.6)}
 #help .in{padding:18px 20px 16px;font-size:14px;line-height:1.7;max-height:80vh;overflow:auto}
 #help h2{font-size:16px;margin:0 0 8px}
-#help h3{font-size:14px;margin:12px 0 2px;color:var(--accent)}
+#help h3{color:var(--accent)}
+#help h3{font-size:15px;margin:20px 0 6px;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.14)}
+#help h4{font-size:14px;margin:12px 0 2px}
+#help .b{padding-left:1em;margin-top:5px}
+#help .b::before{content:"・";display:inline-block;width:1em;margin-left:-1em}
+#help .b.n{padding-left:1.3em;text-indent:-1.3em}
+#help .b.n::before{content:none}
+#help .nt{margin-top:4px;font-size:12px;color:var(--sub)}
 #help p{margin:0}
 #help .x{display:block;margin:14px auto 0;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 28px;font:inherit;font-weight:600;cursor:pointer}
 .tabs button.playing:not(.on) b::before{content:"♪ ";color:var(--accent)}
@@ -395,7 +402,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.46.05</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.46.06</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -405,43 +412,59 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
 <dialog id="help" tabindex="-1" autofocus><div class="in">
   <h2>このページの見方</h2>
   <h3>再生のしかた</h3>
-  <p>1. 一覧で、聴きたい曲をタップします。</p>
-  <p>2. 曲の番号が、ピンクの丸に変わります。丸の「▶&#xFE0E;」をタップすると、歌が流れます。</p>
-  <p>3. 止めるときは、流れている曲の欄をもう一度タップします(次は最初から流れます)。</p>
-  <p>4. 一時停止は、上の動画をタップします。「画面なし」では、丸の中の動く棒グラフをタップします。もう一度丸をタップすると、続きから流れます。</p>
+  <p class="b n">1. <b>曲を選ぶ</b>：一覧から聴きたい曲をタップします。</p>
+  <p class="b n">2. <b>再生する</b>：番号がピンクの丸(▶&#xFE0E;)に変わります。その丸をタップすると再生が始まります。</p>
+  <p class="b n">3. <b>一時停止・再開</b>：上の動画をタップすると一時停止します(「画面なし」のときは、動く棒グラフをタップ)。丸をタップすると続きから再生します。</p>
+  <p class="b n">4. <b>停止する</b>：再生中の曲の欄をもう一度タップします(次は最初から再生)。</p>
   <h3>丸とタブの印</h3>
-  <p>・<b>1・2・3…</b> … 選んでいない曲<br>・<b>▶&#xFE0E;</b> … 選んだ曲(タップで最初から流れます)<br>・<b>動く棒グラフ</b> … 流れている曲(動きは飾りで、音とは連動していません)<br>・<b>小さな点が5つ</b> … 一時停止中<br>・タブの <b>♪</b> … 今の曲を選んだ一覧</p>
+  <p class="b"><b>1・2・3…</b>：選んでいない曲</p>
+  <p class="b"><b>▶&#xFE0E;</b>：選んだ曲(タップで最初から再生)</p>
+  <p class="b"><b>動く棒グラフ</b>：再生中の曲(動きは飾りで、音とは連動していません)</p>
+  <p class="b"><b>小さな点5つ</b>：一時停止中</p>
+  <p class="b"><b>タブの ♪</b>：今の曲を選んだ一覧</p>
   <h3>うまくいかないとき</h3>
-  <p>・丸がくるくる回っている間は準備中です。「▶&#xFE0E;」に変わってからタップしてください。</p>
-  <p>・歌が流れても動画が出ないとき(iPhoneなど)は、上の空いた場所をタップしてください。</p>
-  <p>・一時停止すると、動画は一覧の丸に移ります。止めたまま動画を見たいときは、上の空いた場所をタップしてください。</p>
-  <p>・動画の時間のバーは、1回タップして案内が出てから動かしてください。</p>
+  <p class="b"><b>丸が回っている</b>：準備中です。「▶&#xFE0E;」に変わってからタップしてください。</p>
+  <p class="b"><b>音は出るのに動画が出ない</b>(iPhoneなど)：画面の上の空いた場所をタップしてください。</p>
+  <p class="b"><b>止めたまま動画を見たい</b>：一時停止すると動画は一覧の丸の中に移ります。上の空いた場所をタップすると戻ります。</p>
+  <p class="b"><b>時間のバーを動かしたい</b>：動画の時間のバーを1回タップし、案内が出てから動かしてください。</p>
   <h3>ポケカラと「応援🎁」</h3>
-  <p>ポケカラは、カラオケで歌った動画を投稿できるアプリです。聴いた人は、気に入った歌に「ペンライト」や「マイク」を贈って応援できます。</p>
-  <p>このページの「応援🎁」は、聴いてくれた他のユーザーから贈られた応援のことです。ペンライト1本を1、マイク1本を10として数えています。一覧の「🎁 12」は、応援が12という意味です。「▶️ 11」は、聴かれた(再生された)回数が11回という意味です。</p>
-  <h3>総合ベスト(上位30)</h3>
-  <p>歌のうまさ(下の「AI採点」の点数)と、聴いた人の心への届き方(下の「応援の割合」)の両方が高い曲の順です。2つの数は目もりの大きさが違うので、それぞれ全曲の中でどれくらい上かにそろえてから、歌のうまさを2倍、応援の割合を1倍の重さで足し合わせています。採点しない形で投稿した曲は、歌のうまさを全曲の平均として数えています(AI評価のバッジは灰色の「−」)。</p>
-  <h3>応援の割合(上位30)</h3>
-  <p>聴かれた回数のわりに、他のユーザーからたくさん応援をもらえた曲の順です。再生の少ない曲がたまたま上位に来ないよう、全曲の平均に近づける補正をしています。</p>
-  <h3>AI採点(上位30)</h3>
-  <p>ポケカラのAIが歌を採点した点数が高い順です。「🧠AI 95.58」がその点数(95.58点)で、ポケカラのアプリの曲のページの「チャレンジ」に出る点数と同じものです(小数第2位までにしています)。並べるときはもっと細かい点数で比べています。同じ点の曲は同じ順位にして、その中は他のユーザーからの応援が多い順です。上位30曲を載せています。採点しない形で投稿した曲は入っていません。</p>
-  <h3>全投稿</h3>
-  <p>2026年時点の全作品(2023年〜の645曲)です。ランキングではありません。最初は新しい順です。一覧の上の2つのボタンで、見たい曲を探せます。</p>
-  <p>曲名順・歌手名順・総合ベスト順では、同じ曲を何回か投稿したものを1行にまとめます。いちばん上の回(総合ベスト順で上の回)を出し、「3回 ▾」をタップすると、ほかの回も出ます。番号は曲ごとに振るので、最後の番号(164)は作品の数(645)より少なくなります。閉じている回は「前」「次」で飛ばします。</p>
-  <p>・<b>歌手: すべて</b> … ひとりの歌手の曲だけに絞り込みます(かっこの中は曲数)。絞り込むと曲名 A→ん の順になり、やめると元の並び順に戻ります。</p>
-  <p>・<b>新しい順</b> … 古い順・総合ベスト順・曲名順・歌手名順に並べ替えます(絞り込み中は歌手名順を選べません)。「A→ん」は、英字(A→Z)が先、日本語(あ→ん。漢字は読み)があとです。総合ベスト順では、再生0回の曲はいちばん下になります。</p>
-  <p>選んだ並び順と絞り込みは、この端末に覚えておきます。</p>
+  <p>ポケカラは、カラオケ動画を投稿して楽しめるアプリです。お気に入りの歌には「ペンライト」や「マイク」を贈って応援できます。</p>
+  <p class="b"><b>🎁 12</b>：他のユーザーから贈られた応援の数(ペンライト＝1、マイク＝10として計算)</p>
+  <p class="b"><b>▶️ 11</b>：再生された回数</p>
+  <h3>ランキングと一覧の見方</h3>
+  <h4>総合ベスト(上位30曲)</h4>
+  <p>歌のうまさ(AI採点)と、聴いた人への届き方(応援の割合)の<b>両方が高い順</b>です。2つの数値は基準が違うので、それぞれ全体の中での位置づけをそろえてから、「AI採点 2：応援の割合 1」の重さで合わせています。</p>
+  <p class="nt">※採点なしで投稿した曲は、AI採点を全曲の平均として計算します。</p>
+  <h4>応援の割合(上位30曲)</h4>
+  <p><b>再生回数のわりに、多くの応援をもらえた順</b>です。</p>
+  <p class="nt">※再生の少ない曲がたまたま上位に来ないよう、全曲の平均に近づける補正をしています。</p>
+  <h4>AI採点(上位30曲)</h4>
+  <p><b>ポケカラのAIによる採点が高い順</b>です。「🧠AI 95.58」は、アプリの「チャレンジ」に出る点数と同じです(表示は小数第2位まで。順位はもっと細かい点数で比べています)。</p>
+  <p class="b">同点の曲は同じ順位になり、その中は応援が多い順に並びます。</p>
+  <p class="b">採点なしで投稿した曲は対象外です。</p>
+  <h4>全投稿</h4>
+  <p>2026年時点の全作品(2023年〜の645曲)の一覧です。ランキングではなく、最初は新しい順に並んでいます。一覧の上の2つのボタンで、絞り込みと並べ替えができます。</p>
+  <p class="b"><b>歌手: すべて</b>：ひとりの歌手の曲だけに絞り込みます(かっこの中は曲数)。絞り込み中は「曲名 A→ん」の順になり、解除すると元の並び順に戻ります。</p>
+  <p class="b"><b>新しい順</b>：古い順・総合ベスト順・曲名順・歌手名順に切り替えられます(絞り込み中は歌手名順を選べません)。「A→ん」は、英字(A→Z)→日本語(あ→ん)の順です。総合ベスト順では、再生0回の曲がいちばん下になります。</p>
+  <p class="b"><b>同じ曲のまとめ表示</b>：曲名順・歌手名順・総合ベスト順では、同じ曲の投稿が1行にまとまります(総合ベスト順でいちばん上の回を表示)。「3回 ▾」をタップすると、ほかの回も開きます。閉じている回は「前」「次」で飛ばします。</p>
+  <p class="nt">※番号は曲ごとに振るので、最後の番号(164)は作品の数(645)より少なくなります。</p>
+  <p class="nt">※選んだ並び順と絞り込みは、この端末に保存されます。</p>
   <h3>画面の大きさ</h3>
-  <p>上の「&#128241; 画面の大きさ」で選べます。</p>
-  <p>・<b>画面なし</b> … 動画を出さず、一覧を広く見せます。流れている曲の棒グラフをタップすると一時停止、曲の欄をタップすると停止します(一時停止中でも。次は最初から流れます)。</p>
-  <p>・<b>小さい画面</b> … 上に動画、下に一覧が出ます(最初はこれです)。流れている曲の欄か棒グラフをタップすると停止、動画をタップすると一時停止します。</p>
-  <p>・<b>大きい画面</b> … 動画が画面いっぱいに広がり、下に「前」「停止」「次」のボタンが出ます。動画をタップすると一時停止します。一時停止している間は「ここをタップで再生」が出ます。タブを押しても今の曲はそのままで、曲名の所にその一覧の1位が出ます。続けて「前」か「次」を押すと、その1位に移ります。</p>
+  <p>画面の上の「&#128241; 画面の大きさ」から切り替えられます。</p>
+  <p class="b"><b>画面なし</b>：動画を出さず、一覧を広く表示します。棒グラフのタップで一時停止、曲の欄のタップで停止します。</p>
+  <p class="b"><b>小さい画面</b>(最初の設定)：上に動画、下に一覧を表示します。動画のタップで一時停止、曲の欄か棒グラフのタップで停止します。</p>
+  <p class="b"><b>大きい画面</b>：動画を画面いっぱいに表示し、下に「前」「停止」「次」のボタンが出ます。動画のタップで一時停止します(一時停止中は「ここをタップで再生」と表示)。タブを切り替えても今の曲はそのままで、曲名の所にそのタブの1位が出ます。続けて「前」か「次」を押すと、その1位へ移ります。</p>
   <h3>AI評価(SSS・SS・S・A・B・C・D)</h3>
-  <p>ポケカラのAIが歌を採点した評価です。SSSがいちばん上で、SSS → SS → S → A → B → C → D の7段階です(C・Dは2023〜2024年の作品にあります)。採点しない形で投稿した曲は灰色の「−」です。上の「AI評価」ボタンで表示・非表示を切り替えられます。</p>
+  <p>ポケカラのAIによる<b>7段階評価</b>です(SSSが最高)。一覧の上の「AI評価」ボタンで、表示・非表示を切り替えられます。</p>
+  <p class="nt">※採点なしの曲は灰色の「−」です。C・Dは2023〜2024年の作品にあります。</p>
   <h3>聴いた曲の数</h3>
-  <p>タブのすぐ下の線に左から伸びる緑と、一覧の上の「12/645曲 聴きました」は、全645曲のうち何曲を聴いたかです。「▶&#xFE0E;」をタップしてから、その曲を選んだまま2分たった曲を数え、一覧の曲の左下の小さな丸が、聴く前は「○」、聴いた後は「●」になります。どのタブで聴いても同じ曲は1回だけ数えます。この端末に覚えておくので、次に開いたときも続きから数えます。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:12px">ランキングは2023〜2026年の全作品から選んでいます。同じ曲を何回か投稿している場合は、いちばん上の1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.46.05</span></p>
+  <p>タブのすぐ下の緑のバーと、一覧の上の「12/645曲 聴きました」は、これまでに聴いた曲の数です。</p>
+  <p class="b">「▶&#xFE0E;」をタップしてから、その曲を選んだまま<b>2分</b>たつと数えます。曲の左下の小さな丸が「○」から「●」に変わります。</p>
+  <p class="b">どのタブで聴いても、同じ曲は1回だけ数えます。</p>
+  <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
+  <h3>その他</h3>
+  <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.46.06</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>

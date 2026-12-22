@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.46.06">
-<meta name="theme-color" content="#121218">
+<meta name="app-version" content="ver. 0.47.00">
+<meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.06">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.47.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,10 +28,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.46.06">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.47.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
-:root{--bg:#121218;--panel:#1c1c26;--line:#2c2c3a;--text:#ececf2;--sub:#9a9ab0;--accent:#ff5fa2;--accent2:#7a6cff;--heard:#56b388} /* --heard: 聴いた曲のバーと○●の色。落ち着いたトーンの緑(ver. 0.34.04〜。0.34.03 は #50d396、0.34.02 は青 #61a3ff) */
+:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#f0686b;--accent2:#655f61;--heard:#d8d3d4;
+  --fill:#b01f24;--cue:#e8383e;--acr:240 104 107;--edge:#90898b;--tab:#d0cacc;--hov:#242021;--pop:#1e1b1b;--dim:#655f61;
+  --gS:#d0c470;--ong:#1a1710;--gA:#b9a6d0;--gB:#8cbad8;--gC:#8ab5a4;--gD:#b8b2b4}
+/* 配色は「黒×グレー×赤」(ver. 0.47.00〜。ユーザーが本の配色見本をもとに12案から選んだ。前はピンク #ff5fa2 と緑 #56b388)。
+   --accent: 字・線の赤(黒地で読めるよう明るめ) / --fill: 塗りつぶしの赤(上の字は白) / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
+   --heard: 聴いた曲のバーと○● / --gS〜--gD: AI評価のバッジ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
@@ -46,8 +51,8 @@ body{overscroll-behavior:none}
    指の操作は下の公式ページへそのまま通す(pointer-events:none) */
 .cue{position:absolute;left:50%;top:42.8%;z-index:2;width:0;height:0;pointer-events:none;transition:opacity .3s}
 .cue[hidden]{display:block;opacity:0}
-.cue i{position:absolute;left:0;top:0;width:19cqw;height:19cqw;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--accent);animation:cue 1.4s ease-out infinite}
-.cue b{position:absolute;left:0;top:12cqw;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:clamp(10px,4.3cqw,15px);font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.cue i{position:absolute;left:0;top:0;width:19cqw;height:19cqw;border:3px solid var(--cue);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--cue);animation:cue 1.4s ease-out infinite}
+.cue b{position:absolute;left:0;top:12cqw;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--fill);color:#fff;font-size:clamp(10px,4.3cqw,15px);font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 /* 再生を始めた直後(動画がタップされた直後)に、一時停止のしかたを4秒だけ出す。指の操作は通す */
 .ptip{position:absolute;left:50%;top:calc(42.8% + 12cqw);z-index:2;transform:translateX(-50%);padding:4px 12px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font-size:clamp(10px,4cqw,14px);font-weight:600;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
 .ptip.on{opacity:1}
@@ -58,7 +63,7 @@ iframe{position:absolute;left:0;top:0;width:375px;height:667px;border:0;display:
 /* 前/公式で開く/次 のボタンは「大きい画面」のときだけ出す(ver. 0.33.00〜。小さい画面・画面なしでは一覧を広く見せるため外した。曲は一覧から選ぶ) */
 body:not(.big) .transport{display:none}
 .transport button,.transport a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;white-space:nowrap;padding:0 8px}
-.transport button:active{background:#2a2a3a}
+.transport button:active{background:var(--hov)}
 .info{display:flex;align-items:center;gap:12px;min-width:0}
 .rank{font-size:26px;font-weight:800;color:var(--accent);white-space:nowrap}
 .meta{min-width:0;flex:1}
@@ -69,8 +74,8 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 aside .head{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer}
-@media (hover:hover){li:hover{background:#252532}}
-li.cur{background:linear-gradient(90deg,rgba(255,95,162,.22),transparent)}
+@media (hover:hover){li:hover{background:var(--hov)}}
+li.cur{background:linear-gradient(90deg,rgb(var(--acr) / .22),transparent)}
 li .r{font-size:.85em;font-weight:700;color:var(--sub);text-align:right}
 li.cur .r{color:var(--accent)}
 li .n{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -100,13 +105,13 @@ footer a{color:var(--sub)}
   li{height:54px;padding:4px 12px;gap:8px;grid-template-columns:34px 1fr auto}
   footer{padding:5px 14px calc(5px + env(safe-area-inset-bottom))}
 }
-.tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--accent);position:relative}
-/* 「聴いた曲」のプログレスバー: 聴いた割合(--hp)だけ、ピンクの線のすぐ下に左端から緑を太さ3px・角は四角で出す(ver. 0.44.04〜。前は線に重ねて右端を丸くしていた) */
+.tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--fill);position:relative}
+/* 「聴いた曲」のプログレスバー: 聴いた割合(--hp)だけ、赤い線のすぐ下に左端から明るいグレーを太さ3px・角は四角で出す(ver. 0.44.04〜。前は線に重ねて右端を丸くしていた) */
 .tabs::after{content:"";position:absolute;left:0;top:calc(100% + 1px);height:3px;width:var(--hp,0%);background:var(--heard);transition:width .4s;pointer-events:none}
-.tabs button{flex:1;min-width:0;background:rgba(255,255,255,.04);color:#c4c4d4;border:1px solid #8a8aa3;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 4px 6px;cursor:pointer;font:inherit;line-height:1.25;touch-action:manipulation}
+.tabs button{flex:1;min-width:0;background:rgba(255,255,255,.04);color:var(--tab);border:1px solid var(--edge);border-bottom:none;border-radius:10px 10px 0 0;padding:7px 4px 6px;cursor:pointer;font:inherit;line-height:1.25;touch-action:manipulation}
 .tabs button b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs button small{display:block;font-size:11px;opacity:.85}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button.on{background:var(--fill);border-color:var(--fill);color:#fff}
 @media (max-width:860px){.tabs{padding:6px 10px 0;gap:4px}.tabs button{padding:5px 2px 4px}.tabs button b{font-size:12px}.tabs button small{font-size:10px}}
 aside .head{display:flex;align-items:center;gap:8px}
 aside .head #count{flex:1;min-width:0}
@@ -124,12 +129,12 @@ aside .head #count{flex:1;min-width:0}
 #help .b.n::before{content:none}
 #help .nt{margin-top:4px;font-size:12px;color:var(--sub)}
 #help p{margin:0}
-#help .x{display:block;margin:14px auto 0;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 28px;font:inherit;font-weight:600;cursor:pointer}
+#help .x{display:block;margin:14px auto 0;background:var(--fill);color:#fff;border:none;border-radius:10px;padding:9px 28px;font:inherit;font-weight:600;cursor:pointer}
 .tabs button.playing:not(.on) b::before{content:"♪ ";color:var(--accent)}
-#gradeBtn{flex:none;background:transparent;color:var(--sub);border:1px solid #8a8aa3;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-#gradeBtn[aria-pressed="true"]{background:#f2c94c;border-color:#f2c94c;color:#1a1a22}
-.gb{display:inline-block;min-width:22px;margin-right:5px;padding:0 4px;border:1px solid currentColor;border-radius:4px;font-size:10px;font-weight:800;line-height:14px;text-align:center;letter-spacing:.02em;vertical-align:1px;color:#f2c94c}
-.gb.gA{color:#c77dff}.gb.gB{color:#7aa2ff}.gb.gC{color:#5fd0e6}.gb.gD{color:#c9c9d6}.gb.gN{color:#8a8aa3}
+#gradeBtn{flex:none;background:transparent;color:var(--sub);border:1px solid var(--edge);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+#gradeBtn[aria-pressed="true"]{background:var(--gS);border-color:var(--gS);color:var(--ong)}
+.gb{display:inline-block;min-width:22px;margin-right:5px;padding:0 4px;border:1px solid currentColor;border-radius:4px;font-size:10px;font-weight:800;line-height:14px;text-align:center;letter-spacing:.02em;vertical-align:1px;color:var(--gS)}
+.gb.gA{color:var(--gA)}.gb.gB{color:var(--gB)}.gb.gC{color:var(--gC)}.gb.gD{color:var(--gD)}.gb.gN{color:var(--edge)}
 body.nograde .gb{display:none}
 /* 今の曲の曲名(小さい画面の上・大きい画面の下)の右にもAI評価を出す。曲名が長いときは曲名だけ … で省く */
 .meta .t,.bigt .t{display:flex;align-items:center;gap:7px}
@@ -190,7 +195,7 @@ li .r{justify-self:center;text-align:center;font-size:12px;font-weight:400}
 li .d{font-family:"Segoe UI","Hiragino Sans","PkNum","Meiryo",sans-serif}
 li .r{font-family:"Segoe UI","Hiragino Sans","PkRank","Meiryo",sans-serif}
 li:not(.cur) .ps,li.cur .r{visibility:hidden}
-li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(255,95,162,.7)}
+li.cur .ps{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgb(var(--acr) / .7)}
 /* 選んだ曲の丸: 止まっている間は ▶、流れている間は ❚❚(次に押すとどうなるかの印。ver. 0.37.01〜。前は ♪)。字だと端末で絵文字になることがあるので線で描く */
 li.cur .ps::before{content:"";width:0;height:0;margin-left:3px;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:currentColor}
 body.np:not(.pau) li.cur .ps::before{display:none}
@@ -212,19 +217,19 @@ body.noscr ol{flex:1 1 auto;height:auto}
    透明でもタップは公式ページに届くので、丸のタップで一時停止・再開できる */
 /* 0 だとChromeは公式ページにタップを渡さない(実際に押して確認)。見えないくらいの 0.01 にする(ver. 0.39.04〜) */
 body.noscr.np .phone{opacity:.01}
-.upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
+.upd{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border:1px solid var(--accent);border-radius:12px;background:var(--pop);color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .upd.on{display:flex}
-.upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .upd button.x{padding:7px 9px;background:transparent;color:var(--sub);font-weight:400}
-/* 画面の大きさ(画面なし/小さい画面/大きい画面)のセレクトボックス。見落とされないよう、ピンクの細い枠とピンクの文字にし、
+/* 画面の大きさ(画面なし/小さい画面/大きい画面)のセレクトボックス。見落とされないよう、細い赤の枠と赤の文字にし、
    一度も選んだことのない端末では、開いたときに3回だけ軽く光らせる(localStorage pk_szseen) */
-.sz{margin-left:auto;display:flex;align-items:center;gap:4px;padding:1px 1px 1px 9px;border:1px solid rgba(255,95,162,.7);border-radius:999px;background:transparent;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-.sz select{-webkit-appearance:none;appearance:none;margin:0;padding:4px 22px 4px 6px;border:none;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23ff5fa2'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sz{margin-left:auto;display:flex;align-items:center;gap:4px;padding:1px 1px 1px 9px;border:1px solid rgb(var(--acr) / .7);border-radius:999px;background:transparent;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sz select{-webkit-appearance:none;appearance:none;margin:0;padding:4px 22px 4px 6px;border:none;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23f0686b'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .sz select option{background:#fff;color:#121218}
 .sz.hey{animation:szhey 1.8s ease-in-out 3}
-@keyframes szhey{0%,100%{box-shadow:0 0 0 0 rgba(255,95,162,0)}50%{box-shadow:0 0 8px rgba(255,95,162,.6)}}
+@keyframes szhey{0%,100%{box-shadow:0 0 0 0 rgb(var(--acr) / 0)}50%{box-shadow:0 0 8px rgb(var(--acr) / .6)}}
 /* 全投稿の並べ替え(全投稿タブを表示中だけ出す) */
-#sort,#art{display:none;flex:none;-webkit-appearance:none;appearance:none;margin:0;max-width:11em;padding:3px 22px 3px 10px;border:1px solid #8a8aa3;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23b8b8cc'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-overflow:ellipsis}
+#sort,#art{display:none;flex:none;-webkit-appearance:none;appearance:none;margin:0;max-width:11em;padding:3px 22px 3px 10px;border:1px solid var(--edge);border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23a8a1a3'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-overflow:ellipsis}
 #sort option,#art option{background:var(--panel);color:var(--text)}
 body.vall #sort,body.vall #art{display:block}
 body.vall aside .head{flex-wrap:wrap;row-gap:6px;column-gap:6px}
@@ -244,17 +249,17 @@ body.vall .selw.v3{display:inline-flex}
 .sheet.on{visibility:visible;transition:none}
 .sheet .sbg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .22s}
 .sheet.on .sbg{opacity:1}
-.spanel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(255,95,162,.45);border-bottom:none;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .22s ease-out}
+.spanel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgb(var(--acr) / .45);border-bottom:none;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .22s ease-out}
 .sheet.on .spanel{transform:none}
-.spanel::before{content:"";flex:none;width:38px;height:4px;margin:8px auto 0;border-radius:2px;background:#4a4a5e}
+.spanel::before{content:"";flex:none;width:38px;height:4px;margin:8px auto 0;border-radius:2px;background:var(--dim)}
 .shead{flex:none;display:flex;align-items:center;padding:8px 12px 6px 20px}
 .shead b{flex:1;font-size:15px;color:var(--text)}
 .sx{background:none;border:none;color:var(--sub);font:inherit;font-size:18px;line-height:1;padding:8px 10px;cursor:pointer}
 .sopts{overflow:auto;overscroll-behavior:contain;padding:2px 10px 12px}
 .sopt{display:flex;align-items:center;width:100%;min-height:48px;margin:0;padding:0 14px;border:none;border-radius:12px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.sopt.on{color:var(--accent);font-weight:700;background:rgba(255,95,162,.12)}
+.sopt.on{color:var(--accent);font-weight:700;background:rgb(var(--acr) / .12)}
 .sopt.on::after{content:"\2713";margin-left:auto;padding-left:10px}
-.sopt:disabled{color:#5c5c70;cursor:default}
+.sopt:disabled{color:var(--dim);cursor:default}
 .sopt:disabled::after{content:"絞り込み中は選べません";margin-left:auto;padding-left:10px;font-size:11px}
 .sopt:not(:disabled):active{background:rgba(255,255,255,.08)}
 /* 見出しの前の SiMPLY♡ のマーク(tools/logo/mark96.webp を円で切り抜いたもの。ver. 0.31.00〜) */
@@ -266,9 +271,9 @@ body.vall .selw.v3{display:inline-flex}
 li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同じ青(ver. 0.34.01〜。0.32.02〜0.34.00 は横の文字と同じ色) */
 /* 起動時の案内「歌手で絞り込めます」(ver. 0.36.00〜)。下に小さく出し、「やってみる」で全投稿の歌手の選択を開く。
    「やってみる」か「×」を押すか、歌手を選ぶと、この端末では出さない(pk_arthint)。押さなくても出すのは3回まで(pk_arthintn)、毎回12秒で消える */
-.ahint{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,12px);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px);padding:7px 7px 7px 13px;border:1px solid var(--accent);border-radius:12px;background:#1d1d26;color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.ahint{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,12px);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px);padding:7px 7px 7px 13px;border:1px solid var(--accent);border-radius:12px;background:var(--pop);color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .ahint.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.ahint button{flex:none;padding:6px 11px;border:none;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.ahint button{flex:none;padding:6px 11px;border:none;border-radius:8px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 .ahint button.x{padding:6px 8px;background:transparent;color:var(--sub);font-weight:400}
 body.own .top h1,body.own .top h1 *{color:#016df3}
 #help:focus{outline:none}
@@ -333,12 +338,12 @@ body.seek:not(.inrow):not(.noscr) .vg,body.lnk:not(.inrow):not(.noscr) .vg{displ
 /* 公式ページの準備中は「ここをタップで再生」をまだ出さない */
 body.ldg .cue b{visibility:hidden}
 /* 使い始めの案内(ver. 0.44.00〜): 1 は選んだ曲の曲名の上、2 は ▶ の丸の下。指の操作は下へ通す。出す条件は guide() */
-.gb1,.gb2{position:fixed;left:0;top:0;z-index:45;display:none;padding:5px 12px;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;line-height:20px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.6);pointer-events:none;animation:gbob 1.2s ease-in-out infinite alternate}
+.gb1,.gb2{position:fixed;left:0;top:0;z-index:45;display:none;padding:5px 12px;border-radius:10px;background:var(--fill);color:#fff;font-size:13px;font-weight:700;line-height:20px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.6);pointer-events:none;animation:gbob 1.2s ease-in-out infinite alternate}
 .gb1.on,.gb2.on{display:block}
 .gb1::after,.gb2::after{content:"";position:absolute;left:var(--ax,17px);margin-left:-7px;border:7px solid transparent}
-.gb1::after{top:100%;border-top-color:var(--accent);border-bottom:0}
+.gb1::after{top:100%;border-top-color:var(--fill);border-bottom:0}
 .gb2 i{display:inline-block;margin:0 3px;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:#fff}
-.gb2::after{bottom:100%;border-bottom-color:var(--accent);border-top:0}
+.gb2::after{bottom:100%;border-bottom-color:var(--fill);border-top:0}
 @keyframes gbob{from{margin-top:-1px}to{margin-top:2px}}
 @media (max-width:860px){body:not(.big):not(.noscr) .phone{--vh:428}body:not(.big):not(.noscr) .seekg{top:calc(100% * 359 / 428);height:calc(100% * 64 / 428)}}
 /* 流れている曲の丸: 上下に伸び縮みする棒グラフ(ver. 0.38.00〜 試作。前は ❚❚ と ■)。音は公式ページの中なので曲とは連動しない飾り。
@@ -364,13 +369,13 @@ li{touch-action:manipulation}
 /* 公式ページの準備中(ver. 0.42.00〜): 早く押しても流れないので、▶ の代わりに輪を回し、押せないようにする */
 body.ldw .phone{pointer-events:none} /* ldw は ldg より少し先に外す。切り替えた直後はタップが届かないので、届くようになってから ▶ を見せる */
 body.ldg.inrow .phone{opacity:.01}
-body.ldg.inrow li.cur .ps{border-color:rgba(255,95,162,.25);border-top-color:var(--accent);box-shadow:none;animation:spin .8s linear infinite}
+body.ldg.inrow li.cur .ps{border-color:rgb(var(--acr) / .25);border-top-color:var(--accent);box-shadow:none;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 同じ曲のまとまり(全投稿の曲名順・歌手名順・総合ベスト順。ver. 0.45.00〜)。代表の行の「3回 ▾」で、ほかの回を出す */
 li[hidden]{display:none}
 .gx{position:relative;display:inline-flex;align-items:center;height:16px;margin-right:5px;padding:0 5px 0 6px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font:inherit;font-size:10.5px;line-height:1;vertical-align:1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gx::after{content:"";width:0;height:0;margin-left:3px;border:solid transparent;border-width:4px 3.5px 0;border-top-color:currentColor}
-.gx.op{background:var(--accent);color:#fff}
+.gx.op{background:var(--fill);color:#fff}
 .gx.op::after{border-width:0 3.5px 4px;border-top-color:transparent;border-bottom-color:currentColor}
 li.sub{background:rgba(255,255,255,.035)}
 li.sub .n{padding-left:12px;font-size:13px;color:var(--sub)}
@@ -385,7 +390,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
       <h1><img class="mark" src="data:image/webp;base64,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" alt="" width="22" height="22">ポケカラ 2026</h1>
       <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select><button type="button" class="selhit" data-for="sz" data-title="画面の大きさ" aria-label="画面の大きさを選ぶ"></button></label>
     </div>
-    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654;&#xFE0E; は下の一覧の<br>ピンクの丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654;&#xFE0E; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654;&#xFE0E; は下の一覧の<br>赤い丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654;&#xFE0E; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -402,7 +407,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.46.06</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.47.00</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -413,7 +418,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
   <h2>このページの見方</h2>
   <h3>再生のしかた</h3>
   <p class="b n">1. <b>曲を選ぶ</b>：一覧から聴きたい曲をタップします。</p>
-  <p class="b n">2. <b>再生する</b>：番号がピンクの丸(▶&#xFE0E;)に変わります。その丸をタップすると再生が始まります。</p>
+  <p class="b n">2. <b>再生する</b>：番号が赤い丸(▶&#xFE0E;)に変わります。その丸をタップすると再生が始まります。</p>
   <p class="b n">3. <b>一時停止・再開</b>：上の動画をタップすると一時停止します(「画面なし」のときは、動く棒グラフをタップ)。丸をタップすると続きから再生します。</p>
   <p class="b n">4. <b>停止する</b>：再生中の曲の欄をもう一度タップします(次は最初から再生)。</p>
   <h3>丸とタブの印</h3>
@@ -458,13 +463,13 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
   <p>ポケカラのAIによる<b>7段階評価</b>です(SSSが最高)。一覧の上の「AI評価」ボタンで、表示・非表示を切り替えられます。</p>
   <p class="nt">※採点なしの曲は灰色の「−」です。C・Dは2023〜2024年の作品にあります。</p>
   <h3>聴いた曲の数</h3>
-  <p>タブのすぐ下の緑のバーと、一覧の上の「12/645曲 聴きました」は、これまでに聴いた曲の数です。</p>
+  <p>タブのすぐ下の明るいグレーのバーと、一覧の上の「12/645曲 聴きました」は、これまでに聴いた曲の数です。</p>
   <p class="b">「▶&#xFE0E;」をタップしてから、その曲を選んだまま<b>2分</b>たつと数えます。曲の左下の小さな丸が「○」から「●」に変わります。</p>
   <p class="b">どのタブで聴いても、同じ曲は1回だけ数えます。</p>
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.46.06</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.47.00</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -652,7 +657,7 @@ function cueSync() {
   // 小さい画面で一時停止したら、公式の本物の ▶ を一覧の丸に重ねる。押せば続きから流れ、動画は上へ戻る(ver. 0.37.02〜)
   if (paused && !b.contains("big") && !b.contains("noscr") && (!inrow || moveT)) moveSoon(true);
   $("awayT").innerHTML = paused ? "ここをタップで<wbr>動画を表示" : AWAY0;
-  $("awayS").innerHTML = paused ? "一時停止中<br>下のピンクの丸をタップで再開" : AWAYS;
+  $("awayS").innerHTML = paused ? "一時停止中<br>下の赤い丸をタップで再開" : AWAYS;
 }
 const AWAY0 = $("awayT").innerHTML, AWAYS = $("awayS").innerHTML;
 let seekT = 0;

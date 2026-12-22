@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.47.00">
+<meta name="app-version" content="ver. 0.48.00">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.47.00">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.48.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,14 +28,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.47.00">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.48.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
-:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#f0686b;--accent2:#655f61;--heard:#d8d3d4;
-  --fill:#b01f24;--cue:#e8383e;--acr:240 104 107;--edge:#90898b;--tab:#d0cacc;--hov:#242021;--pop:#1e1b1b;--dim:#655f61;
+:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--accent2:#655f61;--heard:#d8d3d4;
+  --fill:#626d1c;--cue:#b3c24a;--acr:179 192 98;--edge:#90898b;--tab:#d0cacc;--hov:#242021;--pop:#1e1b1b;--dim:#655f61;
   --gS:#d0c470;--ong:#1a1710;--gA:#b9a6d0;--gB:#8cbad8;--gC:#8ab5a4;--gD:#b8b2b4}
-/* 配色は「黒×グレー×赤」(ver. 0.47.00〜。ユーザーが本の配色見本をもとに12案から選んだ。前はピンク #ff5fa2 と緑 #56b388)。
-   --accent: 字・線の赤(黒地で読めるよう明るめ) / --fill: 塗りつぶしの赤(上の字は白) / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
+/* 配色は「黒×グレー×オリーブ」(ver. 0.47.00〜。ユーザーが本の配色見本をもとに12案から選んだ。ver. 0.48.00 で赤をオリーブに。0.47.00 は赤 #f0686b / #b01f24、その前はピンク #ff5fa2 と緑 #56b388)。
+   --accent: 字・線の黄緑(黒地で読めるよう明るめ) / --fill: 塗りつぶしのオリーブ(上の字は白) / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
    --heard: 聴いた曲のバーと○● / --gS〜--gD: AI評価のバッジ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
@@ -106,7 +106,7 @@ footer a{color:var(--sub)}
   footer{padding:5px 14px calc(5px + env(safe-area-inset-bottom))}
 }
 .tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--fill);position:relative}
-/* 「聴いた曲」のプログレスバー: 聴いた割合(--hp)だけ、赤い線のすぐ下に左端から明るいグレーを太さ3px・角は四角で出す(ver. 0.44.04〜。前は線に重ねて右端を丸くしていた) */
+/* 「聴いた曲」のプログレスバー: 聴いた割合(--hp)だけ、オリーブの線のすぐ下に左端から明るいグレーを太さ3px・角は四角で出す(ver. 0.44.04〜。前は線に重ねて右端を丸くしていた) */
 .tabs::after{content:"";position:absolute;left:0;top:calc(100% + 1px);height:3px;width:var(--hp,0%);background:var(--heard);transition:width .4s;pointer-events:none}
 .tabs button{flex:1;min-width:0;background:rgba(255,255,255,.04);color:var(--tab);border:1px solid var(--edge);border-bottom:none;border-radius:10px 10px 0 0;padding:7px 4px 6px;cursor:pointer;font:inherit;line-height:1.25;touch-action:manipulation}
 .tabs button b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -221,10 +221,10 @@ body.noscr.np .phone{opacity:.01}
 .upd.on{display:flex}
 .upd button{flex:none;padding:7px 12px;border:none;border-radius:8px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .upd button.x{padding:7px 9px;background:transparent;color:var(--sub);font-weight:400}
-/* 画面の大きさ(画面なし/小さい画面/大きい画面)のセレクトボックス。見落とされないよう、細い赤の枠と赤の文字にし、
+/* 画面の大きさ(画面なし/小さい画面/大きい画面)のセレクトボックス。見落とされないよう、細い黄緑の枠と黄緑の文字にし、
    一度も選んだことのない端末では、開いたときに3回だけ軽く光らせる(localStorage pk_szseen) */
 .sz{margin-left:auto;display:flex;align-items:center;gap:4px;padding:1px 1px 1px 9px;border:1px solid rgb(var(--acr) / .7);border-radius:999px;background:transparent;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-.sz select{-webkit-appearance:none;appearance:none;margin:0;padding:4px 22px 4px 6px;border:none;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23f0686b'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sz select{-webkit-appearance:none;appearance:none;margin:0;padding:4px 22px 4px 6px;border:none;border-radius:999px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0h9L4.5 5z' fill='%23b3c062'/%3E%3C/svg%3E") no-repeat right 9px center;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .sz select option{background:#fff;color:#121218}
 .sz.hey{animation:szhey 1.8s ease-in-out 3}
 @keyframes szhey{0%,100%{box-shadow:0 0 0 0 rgb(var(--acr) / 0)}50%{box-shadow:0 0 8px rgb(var(--acr) / .6)}}
@@ -390,7 +390,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
       <h1><img class="mark" src="data:image/webp;base64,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" alt="" width="22" height="22">ポケカラ 2026</h1>
       <label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span>&#128241; 画面の大きさ</span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select><button type="button" class="selhit" data-for="sz" data-title="画面の大きさ" aria-label="画面の大きさを選ぶ"></button></label>
     </div>
-    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654;&#xFE0E; は下の一覧の<br>赤い丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654;&#xFE0E; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS">&#9654;&#xFE0E; は下の一覧の<br>黄緑の丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b>&#9654;&#xFE0E; ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
       <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
@@ -407,7 +407,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新しい順</option><option value="old">古い順</option><option value="s">総合ベスト順</option><option value="t">曲名 A→ん</option><option value="t_r">曲名 ん→A</option><option value="a">歌手名 A→ん</option><option value="a_r">歌手名 ん→A</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.47.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.48.00</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -418,7 +418,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
   <h2>このページの見方</h2>
   <h3>再生のしかた</h3>
   <p class="b n">1. <b>曲を選ぶ</b>：一覧から聴きたい曲をタップします。</p>
-  <p class="b n">2. <b>再生する</b>：番号が赤い丸(▶&#xFE0E;)に変わります。その丸をタップすると再生が始まります。</p>
+  <p class="b n">2. <b>再生する</b>：番号が黄緑の丸(▶&#xFE0E;)に変わります。その丸をタップすると再生が始まります。</p>
   <p class="b n">3. <b>一時停止・再開</b>：上の動画をタップすると一時停止します(「画面なし」のときは、動く棒グラフをタップ)。丸をタップすると続きから再生します。</p>
   <p class="b n">4. <b>停止する</b>：再生中の曲の欄をもう一度タップします(次は最初から再生)。</p>
   <h3>丸とタブの印</h3>
@@ -469,7 +469,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.47.00</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.48.00</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる">&#10005;</button></div>
@@ -657,7 +657,7 @@ function cueSync() {
   // 小さい画面で一時停止したら、公式の本物の ▶ を一覧の丸に重ねる。押せば続きから流れ、動画は上へ戻る(ver. 0.37.02〜)
   if (paused && !b.contains("big") && !b.contains("noscr") && (!inrow || moveT)) moveSoon(true);
   $("awayT").innerHTML = paused ? "ここをタップで<wbr>動画を表示" : AWAY0;
-  $("awayS").innerHTML = paused ? "一時停止中<br>下の赤い丸をタップで再開" : AWAYS;
+  $("awayS").innerHTML = paused ? "一時停止中<br>下の黄緑の丸をタップで再開" : AWAYS;
 }
 const AWAY0 = $("awayT").innerHTML, AWAYS = $("awayS").innerHTML;
 let seekT = 0;

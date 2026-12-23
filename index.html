@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.52.01">
+<meta name="app-version" content="ver. 0.52.02">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.52.01">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.52.02">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.52.01">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.52.02">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--accent2:#655f61;--heard:#d8d3d4;
@@ -408,12 +408,14 @@ button .ic,.overlay .ic{stroke:currentColor}
 /* 幅の狭いスマホで、上の段の右のボタンが切れないように */
 @media (max-width:374px){.top{gap:5px}.fbtn{padding:5px 9px}.sz{padding-left:6px}}
 @media (max-width:350px){body.vall aside .head{column-gap:3px}#sort,#art{padding-left:8px;padding-right:18px}#gradeBtn{padding:3px 7px}.fs .fm button{padding:0 2px;font-size:11.5px}.top h1{font-size:14px}.fbtn{padding:5px 7px}.fbtn .ic{margin-right:2px}.sz{padding-left:2px}.sz select{padding-right:18px}}
-.fs .spanel{max-height:88vh;max-height:88dvh}
-.fbody{overflow:auto;overscroll-behavior:contain;padding:2px 16px 18px;display:flex;flex-direction:column;gap:12px}
-.fcard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fs .spanel{max-height:94vh;max-height:94dvh}
+.fbody{overflow:auto;overscroll-behavior:contain;padding:0 16px 14px;display:flex;flex-direction:column;gap:9px}
+.fcard{padding:11px 16px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .fcard h3{margin:0;font-size:15px;font-weight:700;color:var(--accent);display:flex;align-items:baseline;gap:8px}
 .fcard h3 small{font-size:12px;font-weight:400;color:var(--sub)}
-.fr{margin-top:10px;min-height:142px}
+.fr{margin-top:8px;min-height:116px}
+#fT{min-height:0}
+.fr .sw{display:flex;flex-wrap:wrap;column-gap:14px} /* 点数などと「聴いた曲」を1行に(スマホでシートの下が切れないように。ver. 0.52.02〜) */
 .fr .t{font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .fr .t .gb{margin-left:8px;vertical-align:3px}
 .fr .a{margin-top:3px;font-size:13px;color:var(--text)}
@@ -431,8 +433,8 @@ li .yr1{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.fr.pop{animation:none}}
 /* スマホ横向き: 2つを左右に並べて、ガチャのボタンも見えるように */
 @media (orientation:landscape) and (max-height:500px){.fs .spanel{max-width:760px;max-height:96vh;max-height:96dvh}.fbody{flex-direction:row}.fcard{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 14px}.fcard .fb{margin-top:auto;padding-top:8px}}
-.fb{display:flex;gap:8px;margin-top:10px}
-.fb button{flex:1;min-height:46px;padding:0 10px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.fb{display:flex;gap:8px;margin-top:9px}
+.fb button{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
 .fb button.p{border-color:var(--fill);background:var(--fill);color:#fff}
 .fb button:disabled{opacity:.45;cursor:default}
 .fb button[hidden]{display:none}
@@ -470,7 +472,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.52.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.52.02</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -543,7 +545,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.52.01</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.52.02</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1137,7 +1139,7 @@ $("help").addEventListener("click", e => { if (e.target === $("help")) $("help")
   const today = d => { const c = Math.floor(d / G.length), key = a => hash(c + ":" + hid(a.reduce((x, y) => x.o > y.o ? x : y))); return G.map(a => [key(a), a[0]]).sort((a, b) => a[0] - b[0])[d % G.length][1]; };
   const show = (el, it, roll) => {
     el.className = "fr" + (roll ? " roll" : "");
-    el.innerHTML = '<div class="t"><span></span></div><div class="a"></div><div class="s"></div><div class="w"><i></i><span></span></div>';
+    el.innerHTML = '<div class="t"><span></span></div><div class="a"></div><div class="sw"><div class="s"></div><div class="w"><i></i><span></span></div></div>';
     el.querySelector(".t span").textContent = it.title;
     if (roll) { el.querySelector(".w").remove(); return; }
     el.querySelector(".t").appendChild(gbEl(it, true));

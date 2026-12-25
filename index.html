@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.53.01">
+<meta name="app-version" content="ver. 0.53.02">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.01">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.02">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,14 +28,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.01">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.02">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
-:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--accent2:#655f61;--heard:#d8d3d4;
+:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
   --fill:#626d1c;--cue:#b3c24a;--acr:179 192 98;--edge:#90898b;--tab:#d0cacc;--hov:#242021;--pop:#1e1b1b;--dim:#655f61;
   --gS:#d0c470;--ong:#1a1710;--gA:#b9a6d0;--gB:#8cbad8;--gC:#8ab5a4;--gD:#b8b2b4}
 /* 配色は「黒×グレー×オリーブ」(ver. 0.47.00〜。ユーザーが本の配色見本をもとに12案から選んだ。ver. 0.48.00 で赤をオリーブに。0.47.00 は赤 #f0686b / #b01f24、その前はピンク #ff5fa2 と緑 #56b388)。
-   --accent: 字・線の黄緑(黒地で読めるよう明るめ) / --fill: 塗りつぶしのオリーブ(上の字は白) / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
+   --accent: 字・線の黄緑(黒地で読めるよう明るめ) / --fill: 塗りつぶしのオリーブ(上の字は白) / --fav: お気に入りのハートの赤 / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
    --heard: 聴いた曲のバーと○● / --gS〜--gD: AI評価のバッジ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
@@ -396,7 +396,8 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
 .ic.f{fill:currentColor;stroke:currentColor}
 .nw{text-decoration:none;white-space:nowrap}
 /* お気に入りのハート(ver. 0.53.00〜)。押すと塗りつぶし、もう一度押すと線だけに戻る */
-.fav{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-4px 0;padding:0;border:none;background:transparent;color:var(--accent);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fav{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-4px 0;padding:0;border:none;background:transparent;color:var(--fav);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ic.hh{color:var(--fav);stroke:var(--fav)}
 .fav::after{content:"";position:absolute;inset:-7px}
 .fav .ic{width:25px;height:25px;margin:0;stroke-width:1.7}
 .fav[aria-pressed="true"] .ic{fill:currentColor}
@@ -404,7 +405,7 @@ li.sub .n::before{content:"";display:inline-block;width:6px;height:7px;margin:0 
 @keyframes favpop{40%{transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.fav.pop .ic{animation:none}}
 .fav:focus-visible,#favBtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:999px}
-li .lk{width:13px;height:13px;margin:0 5px 0 0;vertical-align:-2px;color:var(--accent)}
+li .lk{width:13px;height:13px;margin:0 5px 0 0;vertical-align:-2px;color:var(--fav)}
 #favBtn{position:relative;flex:none;margin-left:auto;background:transparent;color:var(--accent);border:1px solid var(--edge);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 #favBtn::after{content:"";position:absolute;inset:-8px -3px}
 #favBtn .ic{margin-right:4px}
@@ -489,7 +490,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.53.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.53.02</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -525,7 +526,7 @@ li .yr1{color:var(--accent)}
   <p class="b"><b>この曲を聴く</b>：一覧でその曲が選ばれるので、丸の「<svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg>」をタップすると再生が始まります。</p>
   <p class="nt">※ボタンの黄色い点は、その日の「今日の1曲」をまだ見ていない印です。</p>
   <h3>お気に入り</h3>
-  <p class="b"><b>ハート <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></b>：曲を選んで、曲名の近くのハートをタップすると、塗りつぶされてお気に入りに入ります。もう一度タップすると外れます。</p>
+  <p class="b"><b>ハート <svg class="ic hh" aria-hidden="true"><use href="#i-heart"/></svg></b>：曲を選んで、曲名の近くのハートをタップすると、塗りつぶされてお気に入りに入ります。もう一度タップすると外れます。</p>
   <p class="b"><b>お気に入りだけを聴く</b>：「全投稿」の「お気に入り」をタップすると、その曲だけの一覧になります。もう一度タップすると戻ります。歌手の絞り込みとも一緒に使えます。</p>
   <p class="nt">※同じ曲でも、投稿ごとに付けられます。ほかの端末やブラウザには引き継がれません。</p>
   <h3>ポケカラと「応援<svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>」</h3>
@@ -566,7 +567,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.53.01</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.53.02</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -645,7 +646,7 @@ try { heard = new Set(JSON.parse(localStorage.getItem("pk_heard") || "[]")); } c
 let fav = new Set();
 const favGet = k => { try { const a = JSON.parse(localStorage.getItem(k) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } };
 fav = favGet("pk_fav");
-const HEART = '<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>';
+const HEART = '<svg class="ic hh" aria-hidden="true"><use href="#i-heart"/></svg>';
 const favN = () => [...fav].filter(id => HIDS.has(id)).length;
 function favSync(b) { const on = fav.has(b.dataset.f); b.setAttribute("aria-pressed", on); b.title = on ? "お気に入りから外す" : "お気に入りに入れる"; }
 function favEl(it) {

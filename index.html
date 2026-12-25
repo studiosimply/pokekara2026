@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.53.00">
+<meta name="app-version" content="ver. 0.53.01">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.00">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全645曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.00">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.53.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--accent2:#655f61;--heard:#d8d3d4;
@@ -489,7 +489,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.53.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.53.01</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -566,7 +566,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.53.00</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.53.01</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -595,10 +595,12 @@ function titleG(el, it) {
   el.innerHTML = "<span class=\"tt\"></span>"; el.firstChild.textContent = it.title;
   el.appendChild(gbEl(it, true));
 }
+// 今の曲の番号。全投稿で、絞り込みなどで今の曲が一覧にないときは出さない(ver. 0.53.01〜)
+const rkS = (M, it) => M.unit ? it.rank + M.unit : M === ALL && M === L && i < 0 ? "" : "#" + it.rank;
 function bigTitle() {
   const M = pend >= 0 ? DATA.lists[pend] : L, it = pend >= 0 ? M.items[0] : now; if (!it) return;
   $("bigt").innerHTML = "<b></b><div><div class=\"t\"></div><div class=\"s\"></div></div>"; $("bigt").appendChild(favEl(it));
-  $("bigt").querySelector("b").textContent = M.unit ? it.rank + M.unit : "#" + it.rank;
+  $("bigt").querySelector("b").textContent = rkS(M, it);
   titleG($("bigt").querySelector(".t"), it);
   txt($("bigt").querySelector(".s"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
 }
@@ -933,7 +935,7 @@ function load(it) {
 }
 // 今の曲の情報を出す(曲は読み込み直さない)
 function info(it) {
-  $("rank").textContent = L.unit ? it.rank + L.unit : "#" + it.rank;
+  $("rank").textContent = rkS(L, it);
   titleG($("title"), it); $("favI").replaceChildren(favEl(it));
   bigTitle();
   txt($("sub"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
@@ -1046,6 +1048,11 @@ function gToggle(g) {
 // 前/次: 閉じたまとまりの中の作品は飛ばす(今の曲は別)
 const shown = k => { const it = L.items[k]; return !(L === ALL && grp && it && it.sub && !gOpen.has(it.g) && it !== now); };
 function step(dd) { const n = L.items.length; if (i < 0) return 0; let j = i; for (let c = 0; c < n; c++) { j = (j + dd + n) % n; if (shown(j)) return j; } return (i + dd + n) % n; }
+// 並べ替え・絞り込みで変わった番号と数を、今の曲の情報(小さい画面・大きい画面)にも入れる(ver. 0.53.01〜)
+function numUI() {
+  $("rank").textContent = rkS(L, now); txt($("sub"), [now.artist, pdate(now), now.stat].filter(Boolean).join("・")); $("sRank").textContent = $("rank").textContent; statEl($("sV"), now.stat);
+  bigTitle();
+}
 function sortAll() {
   const m = af ? (sf[0] === "a" ? "t" : sf) : sm;
   [...$("sort").options].forEach(o => o.disabled = !!af && o.value[0] === "a");
@@ -1070,7 +1077,7 @@ function sortAll() {
     ALL.items = out;
   }
   let rk = 0; ALL.items.forEach(it => { if (!it.sub) rk++; it.rank = rk; it.stat = m === "s" && it.as ? `${it.as}・${it.st0}` : it.st0; });
-  if (cur) i = ALL.items.indexOf(cur);
+  if (cur) { i = ALL.items.indexOf(cur); numUI(); }
   TAB3(); fitSel($("sort")); fitSel($("art"));
 }
 // ver. 0.52.00 でなくした並び順(old・y_r・t_r・a_r)を覚えている端末は、同じ種類の順にする
@@ -1086,9 +1093,8 @@ $("art").onchange = () => { af = $("art").value; sf = "t"; try { localStorage.se
 $("sort").onchange = () => { const v = $("sort").value; if (af) sf = v; else sm = v; try { localStorage.setItem(af ? "pk_sortf" : "pk_sort", v); } catch (e) {} resort(); };
 function resort() {
   sortAll();
-  if (L === ALL && i >= 0) { save({list: 3, idx: i, id: hid(now)}); $("rank").textContent = "#" + now.rank; txt($("sub"), [now.artist, pdate(now), now.stat].filter(Boolean).join("・")); }
+  if (L === ALL && i >= 0) { save({list: 3, idx: i, id: hid(now)}); }
   showList(3);
-  if (document.body.classList.contains("big")) bigTitle();
 }
 // 開いたとき: 前に選んでいた曲に戻る。曲のIDで探すので、順位の入れ替えや歌手の絞り込みで番号が変わっても同じ曲になる(ver. 0.36.07〜。前は番号だけ)
 {

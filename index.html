@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.57.01">
+<meta name="app-version" content="ver. 0.57.04">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.01">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.04">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.01">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.04">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
@@ -511,13 +511,13 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.57.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.57.04</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
 <div class="gb1" id="gb1" role="status">1. 曲を選択する</div>
 <div class="gb2" id="gb2" role="status">2. ここの<i></i>ボタンで再生</div>
-<div class="ahint" id="newb" role="status"><svg class="newm" aria-hidden="true"><use href="#i-new"/></svg><span>新作が<b id="nbN"></b>曲追加されました</span><button type="button" id="nbGo">聴く</button><button type="button" class="x" id="nbX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="ahint" id="newb" role="status"><svg class="newm" aria-hidden="true"><use href="#i-new"/></svg><span>新作が<b id="nbN"></b>曲追加されました</span><button type="button" class="x" id="nbX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div class="ahint" id="ahint" role="status"><span><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg> 全投稿のタブで、<b>歌手を選んで絞り込めます</b></span><button type="button" id="ahGo">やってみる</button><button type="button" class="x" id="ahX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div class="sheet fs" id="fs"><div class="sbg"></div><div class="spanel" role="dialog" aria-modal="true" aria-label="今日の1曲"><div class="shead"><b>今日の1曲<small id="fDay"></small></b><button type="button" class="sx" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="fbody">
 <section class="fcard"><div class="fr" id="fT"></div><div class="fb"><button type="button" class="p" id="fTgo">この曲を聴く</button></div></section>
@@ -569,9 +569,9 @@ li .yr1{color:var(--accent)}
   <p class="b">同点の曲は同じ順位になり、その中は応援が多い順に並びます。</p>
   <p class="b">採点なしで投稿した曲は対象外です。</p>
   <h4>全投稿</h4>
-  <p>2026年時点の全作品(2023年〜の651曲)の一覧です。ランキングではなく、最初は新着順(投稿が新しい順)に並んでいます。一覧の上の2つのボタンで、絞り込みと並べ替えができます。</p>
+  <p>2026年時点の全作品(2023年〜の651曲)の一覧です。ランキングではなく、最初は発表年順(曲が世に出た年の古い順)に並んでいます。一覧の上の2つのボタンで、絞り込みと並べ替えができます。</p>
   <p class="b"><b>歌手: すべて</b>：ひとりの歌手の曲だけに絞り込みます(かっこの中は曲数)。絞り込み中は曲名順になり、解除すると元の並び順に戻ります。</p>
-  <p class="b"><b>新着順</b>：総合ベスト順・発表年順・曲名順・歌手名順に切り替えられます(絞り込み中は歌手名順を選べません)。曲名順と歌手名順は、英字(A→Z)→日本語(あ→ん)の順です。総合ベスト順では、再生0回の曲がいちばん下になります。</p>
+  <p class="b"><b>発表年順</b>：新着順(投稿が新しい順)・総合ベスト順・曲名順・歌手名順に切り替えられます(絞り込み中は歌手名順を選べません)。曲名順と歌手名順は、英字(A→Z)→日本語(あ→ん)の順です。総合ベスト順では、再生0回の曲がいちばん下になります。</p>
   <p class="b"><b>発表年順</b>：曲が世に出た年の、古い順です。「1990年代」のような見出しで区切ります。この順のときは、一覧の行に発表年を出し、投稿日は出しません。カバー曲は、表示している歌手の版が出た年を基本にしています。</p>
   <p class="b"><b>同じ曲のまとめ表示</b>：曲名順・歌手名順・総合ベスト順・発表年順では、同じ曲の投稿が1行にまとまります(総合ベスト順でいちばん上の回を表示)。「3回<svg class="ic f" aria-hidden="true"><use href="#i-down"/></svg>」をタップすると、ほかの回も開きます。閉じている回は「前」「次」で飛ばします。</p>
   <p class="nt">※番号は曲ごとに振るので、最後の番号(163)は作品の数(651)より少なくなります。</p>
@@ -591,7 +591,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.57.01</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.57.04</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -607,7 +607,6 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}") || {}; } catch (e) {}
 const save = o => { try { localStorage.setItem("pk_share", JSON.stringify(o)); } catch (e) {} };
 
-let goTo = null; // 全投稿のその曲へ移る(「今日の1曲」の pick。新作の案内でも使う)
 let view = 0, vSave = false; // vSave = 開いたときの処理が終わり、見ているタブを覚えてよい(pk_view)
 let now = null; // 今の曲そのもの。歌手の絞り込みで一覧から外れて i = -1 になっても覚えておき、一覧に戻ったら ♪ を付け直す(ver. 0.36.04〜)
 let ff = false, favDirty = false; // お気に入りだけを出しているか(開き直すと全部に戻る)
@@ -1153,8 +1152,9 @@ function sortAll() {
 }
 // ver. 0.52.00 でなくした並び順(old・y_r・t_r・a_r)を覚えている端末は、同じ種類の順にする
 const sfix = v => v === "old" ? "new" : v.replace(/_r$/, "");
-let sm = "new"; try { sm = sfix(localStorage.getItem("pk_sort") || "new"); } catch (e) {}
-if (![...$("sort").options].some(o => o.value === sm)) sm = "new";
+// 全投稿の並びは、自分で選ぶまで発表年順(ver. 0.57.04〜)。前の版が自動で入れた「新着順」は選んだものとみなさない(pk_sortv がない端末で1回だけ)
+let sm = ""; try { sm = sfix(localStorage.getItem("pk_sort") || ""); if (localStorage.getItem("pk_sortv") !== "2") { if (sm === "new") { sm = ""; localStorage.removeItem("pk_sort"); } localStorage.setItem("pk_sortv", "2"); } } catch (e) {}
+if (![...$("sort").options].some(o => o.value === sm)) sm = "y";
 let sf = "t"; try { sf = sfix(localStorage.getItem("pk_sortf") || "t"); } catch (e) {}
 if (![...$("sort").options].some(o => o.value === sf)) sf = "t";
 try { af = localStorage.getItem("pk_art") || ""; } catch (e) {}
@@ -1216,23 +1216,16 @@ window.addEventListener("keydown", e => { if (!sheet.classList.contains("on")) r
 document.querySelectorAll(".selhit").forEach(b => { const s = $(b.dataset.for); s.tabIndex = -1; b.onclick = () => { if (b.dataset.for === "sz") $("szw").classList.remove("hey"); openSheet(s, b); }; });
 // 開くと最初のボタン(いちばん下の「閉じる」)に移動して文末が出てしまうので、見方そのものを選んで先頭から見せる(ver. 0.36.06〜)
 $("helpBtn").onclick = () => { const h = $("help"); h.showModal(); h.focus({preventScroll: true}); h.scrollTop = 0; h.querySelectorAll("*").forEach(x => { if (x.scrollTop) x.scrollTop = 0; }); };
-// 新作の案内(ver. 0.56.00〜)。前に開いたときのいちばん新しい投稿のID(pk_known)より新しい作品の数を出す。
-// 「聴く」か「×」を押すまで、開くたびに出す(1回20秒)。初めての人には出さない。ID を覚えていない前からの人は、1週間以内の作品を新作とする
+// 新作の件数の案内(ver. 0.57.04〜)。前に開いたときのいちばん新しい投稿のID(pk_known)より新しい作品の数だけを知らせる。
+// 8秒で消える。最後まで出たか「×」を押したら、次に増えるまで出さない。初めての人には出さない。ID を覚えていない前からの人は、1週間以内の作品を新作とする
 (() => {
   const el = $("newb"), gt = (a, b) => a.length !== b.length ? a.length > b.length : a > b, top = a => a.reduce((m, it) => gt(hid(it), m) ? hid(it) : m, "");
   let old = "", tm = 0; try { old = localStorage.getItem("pk_known") || ""; } catch (e) {}
   if (!/^\d+$/.test(old)) old = saved.id ? top(ORIG.filter(it => !isNew(it))) : top(ORIG);
-  const N = ORIG.filter(it => gt(hid(it), old)), done = () => { try { localStorage.setItem("pk_known", top(ORIG)); } catch (e) {} };
-  if (!N.length) return done();
-  const hide = () => { el.classList.remove("on"); clearTimeout(tm); };
-  $("nbN").textContent = N.length;
-  $("nbX").onclick = () => { hide(); done(); };
-  $("nbGo").onclick = () => { // 全投稿の新着順にして、いちばん新しい作品へ
-    hide(); done(); ff = false; af = ""; $("art").value = ""; sm = "new";
-    try { localStorage.setItem("pk_art", ""); localStorage.setItem("pk_sort", "new"); } catch (e) {}
-    sortAll(); goTo(ALL.items[0]);
-  };
-  setTimeout(() => { el.classList.add("on"); tm = setTimeout(hide, 20000); }, 1000);
+  const n = ORIG.filter(it => gt(hid(it), old)).length, done = () => { el.classList.remove("on"); clearTimeout(tm); try { localStorage.setItem("pk_known", top(ORIG)); } catch (e) {} };
+  if (!n) return done();
+  $("nbN").textContent = n; $("nbX").onclick = done;
+  setTimeout(() => { el.classList.add("on"); tm = setTimeout(done, 8000); }, 1000);
 })();
 // 起動時の案内「歌手で絞り込めます」
 (() => {
@@ -1345,7 +1338,6 @@ $("help").addEventListener("click", e => { if (e.target === $("help")) $("help")
   }
   function close() { if (!fs.classList.contains("on")) return; if (rT) reset(); fs.classList.remove("on"); btn.focus({preventScroll: true}); }
   // 選んだ曲を全投稿の一覧で選ぶ。歌手の絞り込みで一覧にない曲なら、絞り込みを外す
-  goTo = pick;
   function pick(it) {
     close(); if (!it) return;
     if (ff && !fav.has(hid(it))) { ff = false; sortAll(); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.55.01">
+<meta name="app-version" content="ver. 0.55.04">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.55.01">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.55.04">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.55.01">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.55.04">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
@@ -384,6 +384,9 @@ li .newm{margin-right:5px}
 .tt + .newm,.fr .t .newm{width:33px;height:16px}
 .fr .t .newm{margin-left:8px;vertical-align:-1px}
 .mqon{text-overflow:clip!important}
+.tt.mqon{flex:1 1 auto}
+.mqc{display:none}
+.mq.on .mqc{display:inline;padding-left:36px}
 .mq.on{display:inline-block;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent)}
 .mq.on .mqi{display:inline-block;will-change:transform}
 .mq.on .mqi::after{content:attr(data-t);padding-left:36px}
@@ -503,7 +506,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.55.01</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.55.04</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -581,7 +584,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.55.01</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.55.04</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -594,7 +597,7 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem("pk_share") || "{}") || {}; } catch (e) {}
 const save = o => { try { localStorage.setItem("pk_share", JSON.stringify(o)); } catch (e) {} };
 
-let view = 0;
+let view = 0, vSave = false; // vSave = 開いたときの処理が終わり、見ているタブを覚えてよい(pk_view)
 let now = null; // 今の曲そのもの。歌手の絞り込みで一覧から外れて i = -1 になっても覚えておき、一覧に戻ったら ♪ を付け直す(ver. 0.36.04〜)
 let ff = false, favDirty = false; // お気に入りだけを出しているか(開き直すと全部に戻る)
 let af = ""; // 全投稿で絞り込んでいる歌手("" = すべて)
@@ -610,7 +613,7 @@ let pend = -1; // 大きく表示中に押したタブ。次に 前/次 を押�
 // 曲名 + AI評価のバッジ(採点なしの曲は灰色の「−」。ver. 0.30.00〜。「AI評価」ボタンで一覧のバッジと一緒に消える)
 function gbEl(it, big) { const g = document.createElement("span"), v = it.grade || "N"; g.className = "gb" + (big ? " gbig" : "") + " g" + v; g.textContent = it.grade || "−"; g.title = it.grade ? "AI評価 " + it.grade : "AI採点なし"; return g; }
 function titleG(el, it) {
-  el.innerHTML = "<span class=\"tt\"></span>"; el.firstChild.textContent = it.title;
+  el.innerHTML = "<span class=\"tt\"></span>"; mqAdd(el.firstChild, it.title); mqSoon(); // 入りきらない曲名は一覧と同じように流す(ver. 0.55.02〜)
   if (isNew(it)) el.insertAdjacentHTML("beforeend", NEW);
   el.appendChild(gbEl(it, true));
 }
@@ -621,7 +624,7 @@ function bigTitle() {
   $("bigt").innerHTML = "<b></b><div><div class=\"t\"></div><div class=\"s\"></div></div>"; $("bigt").appendChild(favEl(it));
   $("bigt").querySelector("b").textContent = rkS(M, it);
   titleG($("bigt").querySelector(".t"), it);
-  txt($("bigt").querySelector(".s"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
+  mqTx($("bigt").querySelector(".s"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
 }
 const TABS = ["総合ベスト", "応援の割合", "AI採点", "全投稿"];
 DATA.lists.forEach((l, k) => {
@@ -714,6 +717,11 @@ function mqAdd(el, s) {
   const a = document.createElement("span"), b = document.createElement("span"), c = document.createElement("span");
   a.className = "mq"; b.className = "mqi"; b.dataset.t = c.textContent = s; b.appendChild(c); a.appendChild(b); el.appendChild(a);
 }
+// 印(線画)の入った文字を流す用。後ろに続く同じ文字は、同じものをもう1つ入れておく(.mqc。流れるときだけ出す。ver. 0.55.03〜)
+function mqTx(el, s) {
+  el.textContent = ""; mqAdd(el, ""); const b = el.querySelector(".mqi"), c = b.firstChild; txt(c, s);
+  const d = c.cloneNode(true); d.className = "mqc"; d.setAttribute("aria-hidden", "true"); b.appendChild(d); mqSoon();
+}
 function mqFit(lis) {
   const W = [];
   lis.forEach(li => li.querySelectorAll(".mq").forEach(m => W.push([m, m.firstChild.firstChild.getBoundingClientRect().width, m.parentNode.getBoundingClientRect().right - m.getBoundingClientRect().left])));
@@ -728,17 +736,17 @@ function mqFit(lis) {
   });
 }
 const mqOff = li => li.querySelectorAll(".mq.on").forEach(m => { m.an.cancel(); m.an = null; m.mk = ""; m.classList.remove("on"); m.parentNode.classList.remove("mqon"); m.style.width = ""; });
-const mqSoon = () => { if (!mqR) mqR = requestAnimationFrame(() => { mqR = 0; mqFit(mqV); }); };
+const mqSoon = () => { if (!mqR) mqR = requestAnimationFrame(() => { mqR = 0; mqFit([...mqV, $("title").parentNode, $("bigt")]); }); };
 const mqIO = new IntersectionObserver(es => {
   const a = []; es.forEach(e => { if (e.isIntersecting) { mqV.add(e.target); a.push(e.target); } else if (mqV.delete(e.target)) mqOff(e.target); });
   mqFit(a);
 }, {root: $("ol")});
-new ResizeObserver(mqSoon).observe($("ol"));
+{ const o = new ResizeObserver(mqSoon); ["ol", "title", "bigt"].forEach(x => o.observe($(x))); }
 $("gradeBtn").addEventListener("click", mqSoon);
 mqRM.addEventListener?.("change", mqSoon);
 document.fonts?.ready.then(mqSoon);
 function showList(k) {
-  view = k;
+  view = k; if (vSave) try { localStorage.setItem("pk_view", k); } catch (e) {}
   if (k === 3 && favDirty) sortAll();
   [...$("tabs").children].forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); b.classList.toggle("playing", j === +sel.value); });
   txt($("count"), k === 3 && ff ? `全作品より${af ? `「${af}」の` : "、"}お気に入り${favN() && DATA.lists[3].items.length}曲` : k === 3 && af ? `全作品より「${af}」の${DATA.lists[3].items.length}曲` : DATA.lists[k].note);
@@ -988,7 +996,7 @@ function info(it) {
   $("rank").textContent = rkS(L, it);
   titleG($("title"), it); $("favI").replaceChildren(favEl(it));
   bigTitle();
-  txt($("sub"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
+  mqTx($("sub"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
   // スマホの小さい画面では、同じ内容を動画の右に出す(.side)
   $("sRank").textContent = $("rank").textContent; $("sG").replaceChildren(gbEl(it, true)); $("sN").innerHTML = isNew(it) ? NEW : ""; $("sF").replaceChildren(favEl(it)); $("sT").textContent = it.title;
   $("sA").textContent = [it.artist, pdate(it)].filter(Boolean).join("・"); statEl($("sV"), it.stat);
@@ -1044,22 +1052,22 @@ const setNoscr = on => {
   inrow = on || (inrow && (!document.body.classList.contains("np") || paused));
   fit(); placeSoon(); revealCur(true);
 };
-// 画面の大きさ(画面なし/小さい画面/大きい画面)。画面なし・小さい画面はこの端末に覚える(大きい画面は開き直すと小さい画面)
+// 画面の大きさ(画面なし/小さい画面/大きい画面)。この端末に覚える(大きい画面も。ver. 0.55.04〜)
 const setMode = m => {
   if (m !== "big" && document.body.classList.contains("big")) setBig(false);
   if (m !== "none" && document.body.classList.contains("noscr")) setNoscr(false);
   if (m === "big") setBig(true); else if (m === "none") setNoscr(true);
   $("sz").value = m;
-  try { localStorage.setItem("pk_scr", m === "none" ? "none" : "small"); } catch (e) {}
+  try { localStorage.setItem("pk_scr", m); } catch (e) {}
 };
 $("sz").onchange = () => {
   setMode($("sz").value); $("sz").blur();
   $("szw").classList.remove("hey"); try { localStorage.setItem("pk_szseen", "1"); } catch (e) {}
 };
-// 最初は「小さい画面」(ver. 0.29.01〜。0.26.00〜0.29.00 は画面なし)。画面なしは、自分で選んだことのある端末(pk_szseen)で pk_scr が none のときだけ。
+// 最初は「小さい画面」(ver. 0.29.01〜。0.26.00〜0.29.00 は画面なし)。画面なし・大きい画面は、自分で選んだことのある端末(pk_szseen)で pk_scr がそのときだけ。
 // (0.26.00〜は開いただけで pk_scr=none が入っているので、選んだことのない端末はそれを使わない)
 let m0 = "small";
-try { m0 = localStorage.getItem("pk_szseen") === "1" && localStorage.getItem("pk_scr") === "none" ? "none" : "small"; if (localStorage.getItem("pk_szseen") !== "1") $("szw").classList.add("hey"); } catch (e) {}
+try { m0 = localStorage.getItem("pk_szseen") === "1" && ["none", "big"].includes(localStorage.getItem("pk_scr")) ? localStorage.getItem("pk_scr") : "small"; if (localStorage.getItem("pk_szseen") !== "1") $("szw").classList.add("hey"); } catch (e) {}
 setMode(m0);
 
 // 全投稿の並べ替え。曲名・歌手名は読み(ty/ay)で比べる。英字は A→Z で先、日本語はそのあと あ→ん。同じ名前の中は新しい順
@@ -1101,7 +1109,7 @@ const shown = k => { const it = L.items[k]; return !(L === ALL && grp && it && i
 function step(dd) { const n = L.items.length; if (i < 0) return 0; let j = i; for (let c = 0; c < n; c++) { j = (j + dd + n) % n; if (shown(j)) return j; } return (i + dd + n) % n; }
 // 並べ替え・絞り込みで変わった番号と数を、今の曲の情報(小さい画面・大きい画面)にも入れる(ver. 0.53.01〜)
 function numUI() {
-  $("rank").textContent = rkS(L, now); txt($("sub"), [now.artist, pdate(now), now.stat].filter(Boolean).join("・")); $("sRank").textContent = $("rank").textContent; statEl($("sV"), now.stat);
+  $("rank").textContent = rkS(L, now); mqTx($("sub"), [now.artist, pdate(now), now.stat].filter(Boolean).join("・")); $("sRank").textContent = $("rank").textContent; statEl($("sV"), now.stat);
   bigTitle();
 }
 function sortAll() {
@@ -1131,20 +1139,34 @@ function sortAll() {
   if (cur) { i = ALL.items.indexOf(cur); numUI(); }
   TAB3(); fitSel($("sort")); fitSel($("art"));
 }
-// 開くたびに、全投稿の新着順・絞り込みなしから始める(ver. 0.55.00〜。並び順と歌手は端末に覚えない)。絞り込んだときの並び順(sf)は曲名順から
-let sm = "new", sf = "t";
+// ver. 0.52.00 でなくした並び順(old・y_r・t_r・a_r)を覚えている端末は、同じ種類の順にする
+const sfix = v => v === "old" ? "new" : v.replace(/_r$/, "");
+let sm = "new"; try { sm = sfix(localStorage.getItem("pk_sort") || "new"); } catch (e) {}
+if (![...$("sort").options].some(o => o.value === sm)) sm = "new";
+let sf = "t"; try { sf = sfix(localStorage.getItem("pk_sortf") || "t"); } catch (e) {}
+if (![...$("sort").options].some(o => o.value === sf)) sf = "t";
+try { af = localStorage.getItem("pk_art") || ""; } catch (e) {}
+if (!ARTS.includes(af)) af = "";
 $("art").value = af; sortAll();
-$("art").onchange = () => { af = $("art").value; sf = "t"; resort(); };
-$("sort").onchange = () => { const v = $("sort").value; if (af) sf = v; else sm = v; resort(); };
+$("art").onchange = () => { af = $("art").value; sf = "t"; try { localStorage.setItem("pk_art", af); localStorage.setItem("pk_sortf", sf); } catch (e) {} resort(); };
+$("sort").onchange = () => { const v = $("sort").value; if (af) sf = v; else sm = v; try { localStorage.setItem(af ? "pk_sortf" : "pk_sort", v); } catch (e) {} resort(); };
 function resort() {
   sortAll();
   if (L === ALL && i >= 0) { save({list: 3, idx: i, id: hid(now)}); }
   showList(3);
 }
-// 開いたとき: 全投稿の新着順を先頭から見せる(ver. 0.55.00〜)。前に選んでいた曲は選んだままにする(曲のIDで探す。なければいちばん新しい曲)
+// 開いたとき: 初めての人は小さい画面の総合ベスト。2回目からは前のタブ・並び順・歌手・画面の大きさ・曲で開く(ver. 0.55.04〜)。
+// 前に選んでいた曲に戻る。曲のIDで探すので、順位の入れ替えや歌手の絞り込みで番号が変わっても同じ曲になる(ver. 0.36.07〜。前は番号だけ)
 {
-  setList(3, Math.max(0, saved.id ? ALL.items.findIndex(x => hid(x) === saved.id) : 0));
-  ol.scrollTop = 0;
+  const num = x => Number.isInteger(x) && x > 0 ? x : 0; // 記録がこわれていても必ず開けるように
+  const k = num(saved.list) < DATA.lists.length ? num(saved.list) : 0, it = saved.id && DATA.lists[k].items.find(x => hid(x) === saved.id);
+  const out = !it && k === 3 && saved.id && ORIG.find(x => hid(x) === saved.id); // 絞り込みで一覧にない曲
+  if (out) { L = ALL; sel.value = 3; i = -1; load(out); showList(3); }
+  else setList(k, it ? DATA.lists[k].items.indexOf(it) : saved.id ? 0 : num(saved.idx));
+  // 前に見ていたタブ(曲を選んだタブと違うとき)
+  let t = -1; try { t = parseInt(localStorage.getItem("pk_view") ?? "-1", 10); } catch (e) {}
+  if (saved.id && DATA.lists[t] && t !== view) showList(t);
+  vSave = true;
 }
 
 // ボトムシート: .selhit を押したら、その <select> の選択肢をシートで出す。選んだら change を送る

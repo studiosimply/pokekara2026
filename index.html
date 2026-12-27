@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.58.04">
+<meta name="app-version" content="ver. 0.59.00">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.04">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.04">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.00">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
@@ -157,17 +157,17 @@ body.big{overflow:hidden}
 /* 大きく表示中、動画・ボタン以外を隠す幕。.app はスマホで position:fixed(重なりの単位になる)なので、幕も .app の中に置く(ver. 0.29.03〜。body に置くと全部を覆って真っ暗になった) */
 body.big .app::before{content:"";position:fixed;inset:0;z-index:49;background:var(--bg)}
 /* 大きく表示中は、動画の枠の下・操作ボタンの上に今の曲を出す(小さい画面の曲名の所と同じ書き方: 順位/曲名/歌手名・月日・応援・再生) */
-.bigt{display:none;position:fixed;left:0;right:0;bottom:calc(62px + var(--sab));z-index:51;height:56px;padding:0 calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));background:var(--bg);align-items:center;gap:12px}
+.bigt{display:none;position:fixed;left:0;right:0;bottom:calc(62px + var(--sab));z-index:51;height:62px;padding:0 calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));background:var(--bg);align-items:center;gap:12px}
 .bigt b{font-size:24px;font-weight:800;color:var(--accent);white-space:nowrap}
 .bigt div{min-width:0;flex:1}
 .bigt .t{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bigt .s{font-size:12px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.big .top .hint{display:none}
 body.big .bigt{display:flex}
-body.big .screen{bottom:calc(118px + var(--sab))}
+body.big .screen{bottom:calc(124px + var(--sab))}
 /* 大きく表示中もタブを動画と曲名の間に出す。押しても今の曲はそのまま。次に 前/次 を押すとその一覧の1位へ */
-body.big .tabs{position:fixed;left:0;right:0;bottom:calc(118px + var(--sab));z-index:51;margin:0;padding:6px calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));background:var(--bg)}
-body.big .screen{bottom:calc(118px + var(--tabh, 44px) + var(--sab))}
+body.big .tabs{position:fixed;left:0;right:0;bottom:calc(124px + var(--sab));z-index:51;margin:0;padding:6px calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));background:var(--bg)}
+body.big .screen{bottom:calc(124px + var(--tabh, 44px) + var(--sab))}
 /* 公式ページの下(説明文・「素敵な歌声」・フォローの帯)は切り落とし、上から494px(375×494。説明文の上端が496)だけを見せて動画を大きくする(小さく・大きく共通)。
    ▶ の位置は公式ページの高さ667に対して上から31.7%(輪)・32.1%(中心の実測)なので、見せる高さ494では 42.8%・43.3% になる */
 /* 一覧の行の再生ボタン: 公式ページの枠を丸く切り抜いて ▶ の所だけを拡大し、選んだ曲の行の左の丸に重ねる
@@ -283,7 +283,7 @@ li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同
 .ahint button{flex:none;padding:6px 11px;border:none;border-radius:8px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 .ahint button.x{padding:6px 8px;background:transparent;color:var(--sub);font-weight:400}
 /* 大きい画面では曲名とタブの上に出す */
-body.big #newb{bottom:calc(128px + var(--tabh,54px) + var(--sab))}
+body.big #newb{bottom:calc(134px + var(--tabh,54px) + var(--sab))}
 body.own .top h1,body.own .top h1 *{color:#016df3}
 #help:focus{outline:none}
 /* 点検で直した所(ver. 0.36.07〜): 幅の狭い端末・縦の短い画面・スマホ横向きで、下や右が切れないように */
@@ -307,8 +307,11 @@ body.own .top h1,body.own .top h1 *{color:#016df3}
 .side .a{font-size:12px;line-height:1.4;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .side .v{font-size:12px;line-height:1.4;color:var(--sub)}
 .side .v span{display:block}
+@container (max-height:200px){.side{gap:1px!important}}
 @container (max-height:175px){.side{gap:2px!important}.side .t{-webkit-line-clamp:2;font-size:15px}.side .a{-webkit-line-clamp:1}}
 @container (max-height:150px){.away span{display:none}.away small{padding:4px;font-size:11px;line-height:1.4}}
+.side .k,.side .t,.side .a,.side .v,.side .ds{flex:none}.side .ds{margin-top:0}
+@container (max-height:145px){.side .ds{display:none}}
 @container (max-height:125px){.side .t{-webkit-line-clamp:1}}
 @media (max-width:860px) and (max-height:620px){.screen{min-height:110px}ol{min-height:108px}}
 @media (max-width:960px) and (orientation:landscape) and (max-height:500px){
@@ -391,6 +394,11 @@ li .newm{margin-right:5px}
 .mqon{text-overflow:clip!important}
 .tt.mqon{flex:1 1 auto}
 .mqc{display:none}
+/* 今の曲の発表年と短い説明(ver. 0.59.00〜) */
+.ds{margin-top:1px;font-size:12px;line-height:1.4;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds[hidden]{display:none}
+.ds b,.bigt .ds b{margin-right:6px;font-size:inherit;font-weight:700;color:var(--accent)}
+.bigt .t{line-height:22px}.bigt .s,.bigt .ds{margin-top:0;line-height:17px}
 .mq.on .mqc{display:inline;padding-left:36px}
 .mq.on{display:inline-block;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent)}
 .mq.on .mqi{display:inline-block;will-change:transform}
@@ -496,10 +504,10 @@ li .yr1{color:var(--accent)}
       <h1><img class="mark" src="data:image/webp;base64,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" alt="" width="22" height="22">ポケカラ 2026</h1>
       <button type="button" class="fbtn" id="find" title="今日の1曲と曲ガチャ"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>今日の1曲</button><label class="sz" id="szw" title="動画の枠の大きさを選ぶ"><span><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="szl"> 画面の大きさ</span></span><select id="sz" aria-label="画面の大きさ"><option value="none">画面なし</option><option value="small">小さい画面</option><option value="big">大きい画面</option></select><button type="button" class="selhit" data-for="sz" data-title="画面の大きさ" aria-label="画面の大きさを選ぶ"></button></label>
     </div>
-    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span><span id="sN"></span><span id="sF"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS"><svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg> は下の一覧の<br>黄緑の丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b><svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg> ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
+    <div class="screen"><div class="side" id="side"><div class="k"><b id="sRank"></b><span id="sG"></span><span id="sN"></span><span id="sF"></span></div><div class="t" id="sT"></div><div class="a" id="sA"></div><div class="ds" id="sD"></div><div class="v" id="sV"></div></div><div class="away" id="away" role="button"><span id="awayS"><svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg> は下の一覧の<br>黄緑の丸をタップ</span><small id="awayT">再生が始まったら、<wbr>ここをタップで<wbr>動画を表示</small></div><div class="phone"><div class="cue" id="cue" aria-hidden="true"><i></i><b><svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg> ここをタップで再生</b></div><div class="ptip" id="ptip" aria-hidden="true">動画をタップで一時停止<br>もう一度タップで再開</div><div class="seekg" id="seekg" aria-hidden="true"></div><div class="gd g1" aria-hidden="true"></div><div class="gd g2" aria-hidden="true"></div><div class="gd g3" aria-hidden="true"></div><div class="gd g4" aria-hidden="true"></div><div class="gd vg v1" aria-hidden="true"></div><div class="gd vg v2" aria-hidden="true"></div><iframe id="f" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Pokekara"></iframe></div></div>
     <div class="info">
       <div class="rank" id="rank"></div>
-      <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
+      <div class="meta"><div class="t" id="title"></div><div class="s" id="sub"></div><div class="ds" id="ds"></div></div>
       <span id="favI"></span>
     </div>
     <div class="bigt" id="bigt" aria-live="polite"></div>
@@ -514,7 +522,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.58.04</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.59.00</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -594,7 +602,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.58.04</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.59.00</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -634,10 +642,10 @@ function titleG(el, it) {
 const rkS = (M, it) => M.unit ? it.rank + M.unit : M === ALL && M === L && i < 0 ? "" : "#" + it.rank;
 function bigTitle() {
   const M = pend >= 0 ? DATA.lists[pend] : L, it = pend >= 0 ? M.items[0] : now; if (!it) return;
-  $("bigt").innerHTML = "<b></b><div><div class=\"t\"></div><div class=\"s\"></div></div>"; $("bigt").appendChild(favEl(it));
+  $("bigt").innerHTML = "<b></b><div><div class=\"t\"></div><div class=\"s\"></div><div class=\"ds\"></div></div>"; $("bigt").appendChild(favEl(it));
   $("bigt").querySelector("b").textContent = rkS(M, it);
   titleG($("bigt").querySelector(".t"), it);
-  mqTx($("bigt").querySelector(".s"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
+  mqTx($("bigt").querySelector(".s"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・")); dsTx($("bigt").querySelector(".ds"), it);
 }
 const TABS = ["総合ベスト", "応援の割合", "AI採点", "全投稿"];
 DATA.lists.forEach((l, k) => {
@@ -739,6 +747,13 @@ function mqTx(el, s) {
   el.textContent = ""; mqAdd(el, ""); const b = el.querySelector(".mqi"), c = b.firstChild; txt(c, s);
   const d = c.cloneNode(true); d.className = "mqc"; d.setAttribute("aria-hidden", "true"); b.appendChild(d); mqSoon();
 }
+// 今の曲の発表年と短い説明(「1991年の曲 ドラマ『…』の主題歌」。ver. 0.59.00〜)。わからない曲は行ごと出さない
+function dsTx(el, it) {
+  el.textContent = ""; el.hidden = !it.yr; if (!it.yr) return;
+  mqAdd(el, ""); const b = el.querySelector(".mqi"), c = b.firstChild;
+  c.append(Object.assign(document.createElement("b"), {textContent: it.yr + "年の曲"}), it.ds || "");
+  const d = c.cloneNode(true); d.className = "mqc"; d.setAttribute("aria-hidden", "true"); b.appendChild(d); mqSoon();
+}
 function mqFit(lis) {
   const W = [];
   lis.forEach(li => li.querySelectorAll(".mq").forEach(m => W.push([m, m.firstChild.firstChild.getBoundingClientRect().width, m.parentNode.getBoundingClientRect().right - m.getBoundingClientRect().left])));
@@ -753,12 +768,12 @@ function mqFit(lis) {
   });
 }
 const mqOff = li => li.querySelectorAll(".mq.on").forEach(m => { m.an.cancel(); m.an = null; m.mk = ""; m.classList.remove("on"); m.parentNode.classList.remove("mqon"); m.style.width = ""; });
-const mqSoon = () => { if (!mqR) mqR = requestAnimationFrame(() => { mqR = 0; mqFit([...mqV, $("title").parentNode, $("bigt")]); }); };
+const mqSoon = () => { if (!mqR) mqR = requestAnimationFrame(() => { mqR = 0; mqFit([...mqV, $("title").parentNode, $("bigt"), $("side")]); }); };
 const mqIO = new IntersectionObserver(es => {
   const a = []; es.forEach(e => { if (e.isIntersecting) { mqV.add(e.target); a.push(e.target); } else if (mqV.delete(e.target)) mqOff(e.target); });
   mqFit(a);
 }, {root: $("ol")});
-{ const o = new ResizeObserver(mqSoon); ["ol", "title", "bigt"].forEach(x => o.observe($(x))); }
+{ const o = new ResizeObserver(mqSoon); ["ol", "title", "bigt", "side"].forEach(x => o.observe($(x))); }
 $("gradeBtn").addEventListener("click", mqSoon);
 mqRM.addEventListener?.("change", mqSoon);
 document.fonts?.ready.then(mqSoon);
@@ -1013,10 +1028,10 @@ function info(it) {
   $("rank").textContent = rkS(L, it);
   titleG($("title"), it); $("favI").replaceChildren(favEl(it));
   bigTitle();
-  mqTx($("sub"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・"));
+  mqTx($("sub"), [it.artist, pdate(it), it.stat].filter(Boolean).join("・")); dsTx($("ds"), it);
   // スマホの小さい画面では、同じ内容を動画の右に出す(.side)
   $("sRank").textContent = $("rank").textContent; $("sG").replaceChildren(gbEl(it, true)); $("sN").innerHTML = isNew(it) ? NEW : ""; $("sF").replaceChildren(favEl(it)); $("sT").textContent = it.title;
-  $("sA").textContent = [it.artist, pdate(it)].filter(Boolean).join("・"); statEl($("sV"), it.stat);
+  $("sA").textContent = [it.artist, pdate(it)].filter(Boolean).join("・"); dsTx($("sD"), it); statEl($("sV"), it.stat);
   document.title = it.title + " - ポケカラ 2026";
   markCur();
   if (view === +sel.value) revealCur();

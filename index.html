@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.58.03">
+<meta name="app-version" content="ver. 0.58.04">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.03">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.04">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.03">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.04">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
@@ -479,7 +479,7 @@ li .yr1{color:var(--accent)}
 .fm{display:flex;flex:none;margin-top:10px;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
 .fm button+button{border-left:1px solid var(--edge)}
 .fm button small{display:block;font-size:11px;font-weight:400;line-height:1.2}
-.fm button{flex:1 1 auto;min-height:44px;padding:3px 6px;white-space:nowrap;line-height:1.35;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.fm button{flex:1 1 0;min-width:0;min-height:44px;padding:3px 6px;white-space:nowrap;line-height:1.35;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .fm button.on{background:rgb(var(--acr) / .2);color:var(--accent)}
 @media (orientation:landscape) and (max-height:500px){.fm{margin-top:5px}.fm button{min-height:36px;padding:1px 6px;line-height:1.2}.fcard .fr{min-height:0}.fcard .fb{padding-top:4px}}
 .fbody button:focus-visible,.fbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -514,7 +514,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.58.03</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.58.04</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -594,7 +594,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.58.03</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.58.04</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>

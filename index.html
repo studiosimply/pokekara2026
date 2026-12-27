@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.57.05">
+<meta name="app-version" content="ver. 0.58.01">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.05">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651曲(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.57.05">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.58.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
 :root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
@@ -476,9 +476,12 @@ li .yr1{color:var(--accent)}
 .fb button.p{border-color:var(--fill);background:var(--fill);color:#fff}
 .fb button:disabled{opacity:.45;cursor:default}
 .fb button[hidden]{display:none}
-.fm{display:flex;margin-top:10px;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
-.fm button{flex:1;min-height:36px;padding:0 8px;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.fm{display:flex;flex:none;margin-top:10px;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.fm button+button{border-left:1px solid var(--edge)}
+.fm button small{display:block;font-size:11px;font-weight:400;line-height:1.2}
+.fm button{flex:1 1 auto;min-height:44px;padding:3px 6px;white-space:nowrap;line-height:1.35;border:none;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .fm button.on{background:rgb(var(--acr) / .2);color:var(--accent)}
+@media (orientation:landscape) and (max-height:500px){.fm{margin-top:5px}.fm button{min-height:36px;padding:1px 6px;line-height:1.2}.fcard .fr{min-height:0}.fcard .fb{padding-top:4px}}
 .fbody button:focus-visible,.fbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fm button:focus-visible{outline-offset:-3px}
 </style>
@@ -511,7 +514,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.57.05</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.58.01</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -521,7 +524,7 @@ li .yr1{color:var(--accent)}
 <div class="ahint" id="ahint" role="status"><span><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg> 全投稿のタブで、<b>歌手を選んで絞り込めます</b></span><button type="button" id="ahGo">やってみる</button><button type="button" class="x" id="ahX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div class="sheet fs" id="fs"><div class="sbg"></div><div class="spanel" role="dialog" aria-modal="true" aria-label="今日の1曲"><div class="shead"><b>今日の1曲<small id="fDay"></small></b><button type="button" class="sx" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="fbody">
 <section class="fcard"><div class="fr" id="fT"></div><div class="fb"><button type="button" class="p" id="fTgo">この曲を聴く</button></div></section>
-<section class="fcard"><h3>曲ガチャ <small>何が出るかはお楽しみ</small></h3><div class="fm" id="fM" role="group" aria-label="どの曲から出すか"><button type="button" data-m="new">まだ聴いていない曲</button><button type="button" data-m="all">すべての曲</button></div><div class="fr" id="fG" aria-live="polite"></div><div class="fb"><button type="button" class="p" id="fRoll">ガチャを回す</button><button type="button" class="p" id="fGgo" hidden>この曲を聴く</button></div></section>
+<section class="fcard"><h3>曲ガチャ <small>何が出るかはお楽しみ</small></h3><div class="fm" id="fM" role="group" aria-label="どの曲から出すか"><button type="button" data-m="new">まだ聴いていない曲<small></small></button><button type="button" data-m="all">すべての曲<small></small></button><button type="button" data-m="works">すべての作品<small></small></button></div><div class="fr" id="fG" aria-live="polite"></div><div class="fb"><button type="button" class="p" id="fRoll">ガチャを回す</button><button type="button" class="p" id="fGgo" hidden>この曲を聴く</button></div></section>
 </div></div></div>
 <dialog id="help" tabindex="-1" autofocus><div class="in">
   <h2>このページの見方</h2>
@@ -544,7 +547,7 @@ li .yr1{color:var(--accent)}
   <h3>今日の1曲と曲ガチャ</h3>
   <p>何を聴くか迷ったら、画面の上の「今日の1曲」をタップしてください。</p>
   <p class="b"><b>今日の1曲</b>：日替わりのおすすめです。同じ日なら、だれが開いても同じ曲です。発表年と短い説明も出ます。</p>
-  <p class="b"><b>曲ガチャ</b>：「まだ聴いていない曲」か「すべての曲」から、1曲が出ます。</p>
+  <p class="b"><b>曲ガチャ</b>：「まだ聴いていない曲」「すべての曲」「すべての作品」のどれかから、1曲が出ます。同じ曲を何度か歌っているとき、「曲」の2つではいちばん評価の高い作品(総合ベスト順)だけが、「すべての作品」では全部の回が対象です。「まだ聴いていない曲」を全部聴き終わったら、リセットしてもう一度回せます。</p>
   <p class="b"><b>この曲を聴く</b>：一覧でその曲が選ばれるので、丸の「<svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg>」をタップすると再生が始まります。</p>
   <p class="nt">※ボタンの黄色い点は、その日の「今日の1曲」をまだ見ていない印です。</p>
   <h3>お気に入り</h3>
@@ -591,7 +594,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.57.05</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.58.01</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -673,6 +676,9 @@ const hid = it => it.url.split("/").pop();
 const HIDS = new Set(DATA.lists[3].items.map(hid)), HTOTAL = HIDS.size;
 let heard = new Set();
 try { heard = new Set(JSON.parse(localStorage.getItem("pk_heard") || "[]")); } catch (e) {}
+// 曲ガチャの「まだ聴いていない曲」をリセットしたあとに聴いた曲(ver. 0.58.01〜。pk_gheard)。リセットしていなければ null。聴いた曲の記録(●)は消さない
+let gr = null; try { const a = JSON.parse(localStorage.getItem("pk_gheard")); if (Array.isArray(a)) gr = new Set(a); } catch (e) {}
+const grSave = () => { try { localStorage.setItem("pk_gheard", JSON.stringify([...gr])); } catch (e) {} };
 // お気に入り(この端末に覚える localStorage pk_fav。投稿のIDの並び。ver. 0.53.00〜)
 let fav = new Set();
 const favGet = k => { try { const a = JSON.parse(localStorage.getItem(k) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } };
@@ -711,6 +717,7 @@ function heardUI() {
 function heardAdd(it) {
   if (!it) return;
   const id = hid(it);
+  if (gr && !gr.has(id)) { gr.add(id); grSave(); }
   if (heard.has(id)) return;
   try { JSON.parse(localStorage.getItem("pk_heard") || "[]").forEach(x => heard.add(x)); } catch (e) {} // 別のタブで聴いた分を消さない
   heard.add(id);
@@ -842,7 +849,7 @@ function resetPtip() { ptipDone = false; ptip.classList.remove("on"); clearTimeo
 // np = この曲は再生が始まった(どの画面でも付ける。曲が変わると消す)。画面なしでは丸の中の公式ページを透明にして ♪ を出す
 // 聴いた曲: ▶ のタップから同じ曲を選んだまま2分たったら数える(ver. 0.33.01〜。前は30秒)(公式ページの中の再生時間はこちらからわからないため)
 let hT = 0;
-const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it))) return; hT = setTimeout(() => { hT = 0; if (hid(now) === hid(it)) heardAdd(it); }, 120000); };
+const heardSoon = () => { const it = now; if (!it || hT || heard.has(hid(it)) && (!gr || gr.has(hid(it)))) return; hT = setTimeout(() => { hT = 0; if (hid(now) === hid(it)) heardAdd(it); }, 120000); };
 let gT = 0, gSent = false;
 const playSoon = () => { const it = now; if (!it || gT || gSent) return; gT = setTimeout(() => { gT = 0; if (hid(now) !== hid(it)) return; gSent = true; try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "play/" + hid(it), title: `再生: ${it.title}(${[it.artist, it.date].filter(Boolean).join("・")})`, event: true}); } catch (e) {} }, 10000); };
 // 使い始めの案内(ver. 0.44.00〜)。開いてから最初に再生するまで(毎回)と、この端末で3曲再生するまでは曲を選ぶたびに出す。
@@ -1300,32 +1307,32 @@ $("help").addEventListener("click", e => { if (e.target === $("help")) $("help")
     const y = heard.has(hid(it)); el.querySelector(".w").classList.toggle("y", y); el.querySelector(".w span").textContent = y ? "聴いた曲" : "まだ聴いていない曲";
   };
   const say = (el, t) => { el.className = "fr"; el.innerHTML = '<div class="q"></div>'; el.firstChild.textContent = t; };
-  let T = null, R = null, D = 0, mode = "new", rT = 0, seenG = new Set();
-  try { if (localStorage.getItem("pk_fmode") === "all") mode = "all"; } catch (e) {}
-  // ガチャ: 「まだ聴いていない曲」は1回も聴いていない曲から。なくなったら、聴いていない回から
-  function pool() {
-    if (mode === "all") return G;
-    const a = G.filter(x => !x.some(it => heard.has(hid(it))));
-    return a.length ? a : G.map(x => x.filter(it => !heard.has(hid(it)))).filter(x => x.length);
-  }
+  let T = null, R = null, D = 0, mode = "new", rT = 0, seenG = new Set(), empty = false;
+  try { const m = localStorage.getItem("pk_fmode"); if (m === "all" || m === "works") mode = m; } catch (e) {}
+  // ガチャの3つのタブ(ver. 0.58.00〜)。「曲」の2つは、同じ曲を何度か歌っていれば総合ベストの値がいちばん高い作品だけ。「すべての作品」は全部の回から
+  // 「まだ聴いていない曲」は、どの回も聴いていない曲
+  const TOP = G.map(a => a[0]);
+  const pool = (m = mode) => m === "works" ? ORIG : m === "all" ? TOP : G.filter(a => !a.some(it => (gr || heard).has(hid(it)))).map(a => a[0]);
   function draw() {
     const p = pool(); if (!p.length) return null;
-    let q = p.filter(a => !seenG.has(a[0].g)); if (!q.length) { seenG.clear(); q = p; }
-    const a = q[Math.floor(Math.random() * q.length)]; seenG.add(a[0].g);
-    return mode === "all" ? a[Math.floor(Math.random() * a.length)] : a[0];
+    let q = p.filter(it => !seenG.has(hid(it))); if (!q.length) { seenG.clear(); q = p; }
+    const it = q[Math.floor(Math.random() * q.length)]; seenG.add(hid(it));
+    return it;
   }
+  const cnt = () => [...$("fM").children].forEach(b => { b.querySelector("small").textContent = `（${pool(b.dataset.m).length}）`; });
   function reset() {
-    clearTimeout(rT); rT = 0; R = null; $("fGgo").hidden = true; $("fRoll").disabled = false; $("fRoll").className = "p"; $("fRoll").textContent = "ガチャを回す";
-    [...$("fM").children].forEach(b => { b.classList.toggle("on", b.dataset.m === mode); b.setAttribute("aria-pressed", b.dataset.m === mode); });
-    if (pool().length) say($("fG"), mode === "new" ? "まだ聴いていない曲から、1曲が出ます。" : "すべての曲から、1曲が出ます。");
-    else { say($("fG"), "全部の曲を聴きました！ ありがとうございます。「すべての曲」で、もう一度めぐり会えます。"); $("fRoll").disabled = true; }
+    clearTimeout(rT); rT = 0; R = null; $("fGgo").hidden = true; $("fRoll").disabled = false; $("fRoll").className = "p"; $("fRoll").textContent = "ガチャを回す"; empty = false;
+    [...$("fM").children].forEach(b => { b.classList.toggle("on", b.dataset.m === mode); b.setAttribute("aria-pressed", b.dataset.m === mode); }); cnt();
+    if (pool().length) say($("fG"), {new: gr ? "もう1周しています。リセットしたあと、まだ聴いていない曲から1曲が出ます。" : "まだ聴いていない曲から、1曲が出ます。", all: "すべての曲から、1曲が出ます。", works: "同じ曲の歌い直しも入れた、すべての作品から出ます。"}[mode]);
+    else { say($("fG"), "全部の曲を聴きました！ ありがとうございます。リセットすると、もう一度全部の曲から回せます(聴いた曲の●は消えません)。"); $("fRoll").textContent = "リセットする"; empty = true; }
   }
   function roll() {
+    if (empty) { gr = new Set(); grSave(); seenG.clear(); return reset(); } // 「リセットする」
     const it = draw(); if (!it) return reset();
     $("fRoll").disabled = true; $("fGgo").hidden = true; R = null;
     const end = () => { rT = 0; R = it; show($("fG"), it); $("fG").classList.add("pop"); $("fRoll").disabled = false; $("fRoll").className = ""; $("fRoll").textContent = "もう1回"; $("fGgo").hidden = false; };
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) return end();
-    let n = 0; const tick = () => { if (++n > 11) return end(); show($("fG"), G[Math.floor(Math.random() * G.length)][0], true); rT = setTimeout(tick, 45 + n * 9); };
+    let n = 0; const tick = () => { if (++n > 11) return end(); show($("fG"), TOP[Math.floor(Math.random() * TOP.length)], true); rT = setTimeout(tick, 45 + n * 9); };
     tick();
   }
   const dot = () => { let v = ""; try { v = localStorage.getItem("pk_fday"); } catch (e) {} btn.classList.toggle("new", v !== String(day())); };
@@ -1333,7 +1340,7 @@ $("help").addEventListener("click", e => { if (e.target === $("help")) $("help")
     D = day(); T = today(D); show($("fT"), T);
     const d = new Date(D * 864e5); $("fDay").textContent = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
     try { localStorage.setItem("pk_fday", D); } catch (e) {} dot();
-    if (!R) reset(); else show($("fG"), R);
+    if (!R) reset(); else { show($("fG"), R); cnt(); }
     fs.classList.add("on"); fs.querySelector(".fbody").scrollTop = 0; $("fTgo").focus({preventScroll: true});
   }
   function close() { if (!fs.classList.contains("on")) return; if (rT) reset(); fs.classList.remove("on"); btn.focus({preventScroll: true}); }

@@ -1,7 +1,7 @@
 {
   "name": "ポケカラ 2026 ベスト30 | SiMPLY♡",
   "short_name": "ポケカラ2026",
-  "description": "2026年にポケカラへ投稿した全245曲をスマホで聴けます。",
+  "description": "ポケカラに投稿した全作品をスマホで聴けます。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

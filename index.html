@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="ver. 0.59.00">
+<meta name="app-version" content="ver. 0.59.01">
 <meta name="theme-color" content="#0b0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 <meta property="og:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta property="og:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
 <meta property="og:url" content="https://studiosimply.github.io/pokekara2026/">
-<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.00">
+<meta property="og:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.01">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokekara Best 30 / 2026年、たくさん聴いてくれてありがとうございました!">
@@ -28,15 +28,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ポケカラ 2026 ベスト30 | SiMPLY♡">
 <meta name="twitter:description" content="ポケカラに投稿した全651作品(2023〜2026年)をスマホで聴けます。総合ベスト・応援の割合・AI採点の3つのランキング(各上位30)と、全作品の一覧。アカウント不要。">
-<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.00">
+<meta name="twitter:image" content="https://studiosimply.github.io/pokekara2026/ogp.png?v=0.59.01">
 <meta name="apple-mobile-web-app-title" content="ポケカラ2026">
 <style>
-:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#d8d3d4;
+:root{--bg:#0b0a0a;--panel:#171515;--line:#2e2a2b;--text:#f4f2f2;--sub:#a8a1a3;--accent:#b3c062;--fav:#e06c5c;--accent2:#655f61;--heard:#a88bcf;
   --fill:#626d1c;--cue:#b3c24a;--acr:179 192 98;--edge:#90898b;--tab:#d0cacc;--hov:#242021;--pop:#1e1b1b;--dim:#655f61;
   --gS:#d0c470;--ong:#1a1710;--gA:#b9a6d0;--gB:#8cbad8;--gC:#8ab5a4;--gD:#b8b2b4}
 /* 配色は「黒×グレー×オリーブ」(ver. 0.47.00〜。ユーザーが本の配色見本をもとに12案から選んだ。ver. 0.48.00 で赤をオリーブに。0.47.00 は赤 #f0686b / #b01f24、その前はピンク #ff5fa2 と緑 #56b388)。
    --accent: 字・線の黄緑(黒地で読めるよう明るめ) / --fill: 塗りつぶしのオリーブ(上の字は白) / --fav: お気に入りのハートの赤 / --cue: 動画に重ねる輪 / --acr: --accent の数(半透明用)
-   --heard: 聴いた曲のバーと○● / --gS〜--gD: AI評価のバッジ */
+   --heard: 聴いた曲のバー・数・○●の紫(ver. 0.59.01〜。前は明るいグレー #d8d3d4) / --gS〜--gD: AI評価のバッジ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
 body{overscroll-behavior:none}
@@ -275,7 +275,7 @@ body.vall .selw.v3{display:inline-flex}
 .hd b{color:var(--heard);font-weight:700}
 .hd #helpBtn{margin-left:auto}
 .hk{display:inline-block;width:7px;height:7px;box-sizing:border-box;border:1px solid var(--heard);border-radius:50%;margin-right:5px;vertical-align:1px}
-li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同じ青(ver. 0.34.01〜。0.32.02〜0.34.00 は横の文字と同じ色) */
+li.heard .hk{background:var(--heard)} /* ○●ともタブの下のバーと同じ色(ver. 0.34.01〜。0.32.02〜0.34.00 は横の文字と同じ色) */
 /* 起動時の案内「歌手で絞り込めます」(ver. 0.36.00〜)。下に小さく出し、「やってみる」で全投稿の歌手の選択を開く。
    「やってみる」か「×」を押すか、歌手を選ぶと、この端末では出さない(pk_arthint)。押さなくても出すのは3回まで(pk_arthintn)、毎回12秒で消える */
 .ahint{position:fixed;left:50%;bottom:calc(64px + var(--sab));z-index:90;transform:translate(-50%,12px);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px);padding:7px 7px 7px 13px;border:1px solid var(--accent);border-radius:12px;background:var(--pop);color:var(--text);font-size:13px;line-height:1.4;box-shadow:0 4px 20px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
@@ -522,7 +522,7 @@ li .yr1{color:var(--accent)}
     <div class="tabs" id="tabs" role="tablist" aria-label="一覧の種類"></div>
     <div class="head"><span id="count"></span><span class="selw v3"><select id="art" aria-label="歌手で絞り込む" title="歌手で絞り込む"><option value="">歌手: すべて</option></select><button type="button" class="selhit" data-for="art" data-title="歌手で絞り込む" aria-label="歌手で絞り込む"></button></span><span class="selw v3"><select id="sort" aria-label="全投稿の並べ順" title="全投稿の並べ順"><option value="new">新着順</option><option value="s">総合ベスト順</option><option value="y">発表年順</option><option value="t">曲名順</option><option value="a">歌手名順</option></select><button type="button" class="selhit" data-for="sort" data-title="並べ替え" aria-label="並べ替え"></button></span><button type="button" id="gradeBtn" aria-pressed="true" title="AI評価の表示・非表示">AI評価</button><button type="button" id="helpBtn">？ 見方</button></div>
     <ol id="ol"></ol>
-    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.59.00</span></footer>
+    <footer>動画は <a href="https://www.pokekara.com/" target="_blank" rel="noopener">Pokekara</a> の公式共有ページを表示しています。<span style="float:right">ver. 0.59.01</span></footer>
   </aside>
 </div>
 <div id="fz" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;outline:none;pointer-events:none"></div>
@@ -602,7 +602,7 @@ li .yr1{color:var(--accent)}
   <p class="b">記録はこの端末に保存されるので、次に開いたときも続きから数えます。</p>
   <h3>その他</h3>
   <p>ランキングは2023〜2026年の全作品が対象です。同じ曲を何回か投稿している場合は、いちばん順位の高い1回だけを載せています。</p>
-  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.59.00</span></p>
+  <p style="margin-top:6px;color:var(--sub);font-size:11px;text-align:right"><span id="ver" style="display:inline-block;padding:8px 0 8px 16px;touch-action:manipulation;user-select:none;-webkit-user-select:none">ver. 0.59.01</span></p>
   <button class="x" type="button" id="helpClose">閉じる</button>
 </div></dialog>
 <div class="upd" id="upd" role="status"><span>新しい版が出ました</span><button type="button" id="updGo">読み込み直す</button><button type="button" class="x" id="updX" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
